@@ -68,19 +68,19 @@ button {
 .menulink {
   display: block;
   margin-bottom: 6px;
-  color: #5b5e6d;
+  color: #a08036;
   font-size: 1.1rem;
   text-decoration: none;
   padding: 2px;
 }
 
 .menulink:hover {
-  color: #444;
+  color: #785e24;
   transition: 0.3s;
 }
 
 .menulink:hover .headtag {
-  color: #a08036;
+  color: #785e24;
   transition: 0.2s;
 }
 
@@ -204,28 +204,31 @@ button {
   display: block;
   padding: 0.45rem 0.75rem;
   white-space: nowrap;
-  color: #5b5e6d;
+  color: #a08036;
   text-decoration: none;
 }
 
 .dropdown-link:hover {
   background: #f7f2e5;
-  color: #a08036;
+  color: #785e24;
   text-decoration: none;
 }
 
 a {
-  color: #444;
+  color: #a08036;
   text-decoration: none;
 }
 
-.weather-ai-section h3,
-.weather-ai-section a {
+.unit-header:hover {
+  color: #5c4719 !important;
+}
+
+.weather-ai-section h3 {
   color: blue;
 }
 
 .weather-ai-section a:hover {
-  color: blue;
+  color: #785e24;
   text-decoration: underline;
 }
 
@@ -235,7 +238,7 @@ a {
 
 a:hover {
   text-decoration: underline dotted;
-  color: #444;
+  color: #785e24;
   transition: 0.5s;
 }
 
@@ -602,12 +605,12 @@ h3.heading {
 
 /* Link Styling */
 .in-text {
-  color: #39c;
+  color: #a08036;
   text-decoration: none;
 }
 
 .in-text:hover {
-  color: #069;
+  color: #785e24;
 }
 
 /* Margin utilities */

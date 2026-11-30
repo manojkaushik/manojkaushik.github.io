@@ -141,6 +141,17 @@ details.qa p{font-size:.88rem;text-align:justify;margin:6px 0 0;color:var(--ink)
 .trow{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line)}
 .dn{text-decoration:line-through;color:var(--mute)}
 
+.discs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px;margin-top:8px}
+.discs.two{grid-template-columns:repeat(2,1fr);margin-bottom:10px}
+.disc{text-align:center}
+.disc svg{width:100%;max-width:96px;height:auto}
+.disc.big2 svg{max-width:128px}
+.disc .dpct{font-size:10px;font-weight:700;fill:var(--ink)}
+.disc .dl{font-size:.74rem;font-weight:600;line-height:1.2;margin-top:2px}
+.disc .ds{font-size:.7rem;color:var(--mute)}
+.disc[data-act]{cursor:pointer}
+@media(min-width:700px){.discs{grid-template-columns:repeat(7,1fr)}}
+
 </style></head><body>
 <header><h1>AP Interview Tracker: topics and knowledge</h1><div class="sub" id="hdrSub"></div>
 <div class="hrow"><span id="hTopicL"></span></div><div class="hbar"><i id="hTopic" style="width:0"></i></div>
@@ -153,19 +164,13 @@ const TOPICS = [];
 function T(id, g, d, t, pts, qa) { TOPICS.push({ id, g, d, t, pts, qa: qa || [] }); }
 
 /* ---------- DATA STRUCTURES ---------- */
-T("ds1","DS",0,"Arrays, linked lists, stacks, queues",[
- "Array: O(1) index, O(n) insert/delete in the middle. Linked list: O(1) insert at a known node, O(n) search.",
- "Stack from two queues and queue from two stacks; circular buffer for a fixed-size queue.",
- "Applications: expression evaluation, undo, BFS, scheduling.",
- "Floyd cycle detection (tortoise and hare) uses O(1) space."],
- [["Detect a cycle in a linked list in O(1) space and find where it starts","Floyd: slow moves 1 step, fast moves 2; they meet inside the cycle. Reset one pointer to the head and move both 1 step at a time - they meet at the cycle start (distance argument: head-to-start equals meeting-point-to-start modulo the cycle length)."]]);
-T("ds2","DS",0,"Amortised analysis, dynamic arrays, LRU cache",[
+T("ds2","ALGO",0,"Amortised analysis and dynamic arrays",[
  "Aggregate, accounting and potential methods.",
  "Doubling a dynamic array: n appends cost under 3n, so amortised O(1). Growing by +k gives O(n) amortised.",
  "LRU cache = hash map + doubly linked list, O(1) get and put."],
  [["Prove amortised O(1) for dynamic-array append","Doubling: copies happen at sizes 1, 2, 4, ..., n and sum to under 2n; total cost under 3n for n appends. Or potential function: Phi = 2*size - capacity."],
   ["Design an LRU cache with O(1) get and put","Hash map from key to node plus a doubly linked list ordered by recency. On access move the node to the front; on insert at capacity evict the tail. A singly linked list fails because removing a node needs its predecessor."]]);
-T("ds3","DS",0,"Hashing",[
+T("ds3","ALGO",0,"Hashing: hash tables and collision resolution",[
  "Load factor alpha; with chaining expected cost O(1 + alpha).",
  "Open addressing: linear probing (primary clustering), quadratic, double hashing; deletion needs tombstones.",
  "Universal hashing defeats adversarial inputs; rehash at about 0.75 load.",
@@ -189,10 +194,6 @@ T("ds6","DS",1,"Disjoint set union and graph representations",[
  "Adjacency list O(V+E) space versus matrix O(V squared); choose by density.",
  "Kruskal uses DSU for cycle detection."],
  [["Why use both path compression and union by rank?","Each alone gives O(log n) amortised; together O(alpha(n)), effectively constant (inverse Ackermann)."]]);
-T("ds7","DS",1,"B-tree and B+ tree (indexing link)",[
- "Order m: a node has at most m children and m-1 keys; non-root internal nodes have at least ceil(m/2) children.",
- "B+ tree: records only in leaves, leaves linked, so range queries are fast and internal nodes hold more keys.",
- "Node order from block size (B tree): p * block-pointer + (p-1) * (key + record-pointer) <= block size."]);
 T("ds8","DS",1,"File organization: heap, sequential, hashed files",[
  "Heap file: records placed wherever space exists, no order; insert fastest, search needs a full scan. It has nothing to do with the heap data structure or heap sort.",
  "Sequential file: records sorted on a search key; good for full scans and range queries, costly to keep sorted on insert.",
@@ -257,7 +258,6 @@ T("ds14","DS",2,"Hashing for files: static and extendable hashing",[
   ["Is hashing only theory?","No: Python dict, Java HashMap, hash joins, consistent hashing (Cassandra, DynamoDB). For disk indexes, B+ trees dominate because of range queries."]]);
 
 
-/* ---------- ALGORITHMS ---------- */
 T("al1","ALGO",2,"Asymptotics and recurrences",[
  "O, Omega, Theta definitions and common growth rates.",
  "Master theorem for T(n) = aT(n/b) + f(n); the basic form fails when f is not polynomially larger or smaller (for example n log n).",
@@ -297,13 +297,6 @@ T("al7","ALGO",4,"Shortest paths and minimum spanning trees",[
  "Cut property gives the correctness of Prim and Kruskal."],
  [["Prove Dijkstra. Where does a negative edge break it?","Invariant: when a vertex is extracted its distance is final, because any other path to it passes through an unextracted vertex whose distance is at least as large. A later negative edge can reduce it and violates the invariant. Counter-example: s->a 2, s->b 3, b->a -2."],
   ["Why does Kruskal produce an MST?","Cut property: the lightest edge crossing any cut is in some MST. Kruskal adds the lightest edge that does not form a cycle, which is the lightest edge across the cut between its two components."]]);
-T("al8","ALGO",5,"P, NP, reductions, approximation",[
- "P, NP, NP-hard, NP-complete; Cook-Levin; polynomial reductions (3-SAT to Clique or Vertex Cover).",
- "The halting problem is NP-hard but not in NP.",
- "Approximation: 2-approximation for vertex cover; approximation ratio and PTAS idea."],
- [["NP-hard vs NP-complete; is the halting problem NP-complete?","NP-complete means in NP and NP-hard. Halting is NP-hard but undecidable, so it is not in NP and hence not NP-complete."]]);
-
-/* ---------- PROBABILITY AND STATISTICS ---------- */
 T("ps1","PS",6,"Probability, conditional probability, Bayes",[
  "Axioms, total probability and Bayes theorem; independence versus mutual exclusivity.",
  "Base-rate fallacy; the frequency-tree method.",
@@ -324,24 +317,11 @@ T("ps4","PS",7,"Limit theorems",[
  "CLT: the standardised mean of i.i.d. finite-variance variables tends to a normal distribution.",
  "Use in ML: confidence intervals for accuracy over repeated runs."],
  [["State the CLT and say why it matters in ML evaluation","The standardised sample mean converges in distribution to N(0,1) for i.i.d. finite-variance data. It justifies confidence intervals for accuracy over repeated runs - which your thesis lists as future work."]]);
-T("ps5","PS",7,"Estimation: MLE, bias and variance",[
- "MLE maximises the likelihood; Bernoulli gives p-hat = k/n; normal gives the sample mean and a biased variance.",
- "MSE = bias squared + variance; Bessel's correction (n-1).",
- "MAP versus MLE (role of the prior)."],
- [["Derive the Bernoulli MLE","L = p^k (1-p)^(n-k); d/dp log L = k/p - (n-k)/(1-p) = 0 gives p-hat = k/n."],
-  ["Why divide by n-1 in the sample variance?","One degree of freedom is used up estimating the mean; dividing by n underestimates variance. Dividing by n-1 makes the estimator unbiased."]]);
 T("ps6","PS",8,"Confidence intervals and hypothesis testing",[
  "Interpretation of a confidence interval; z and t tests; chi-square test; ANOVA idea.",
  "p-value is P(data at least this extreme | H0), not P(H0).",
  "Type I and II errors, power, multiple comparisons."],
  [["What exactly is a p-value, and what is it not?","The probability of data as extreme as observed assuming H0 is true. It is not the probability that H0 is true and not an effect size."]]);
-T("ps7","PS",8,"Regression and comparing classifiers",[
- "OLS assumptions; R squared and adjusted R squared; multicollinearity leads to ridge or PLSR.",
- "McNemar test on the 2x2 table of disagreements; paired t-test or Wilcoxon across folds.",
- "Cross-validation and repeated runs for confidence intervals."],
- [["Two classifiers on the same test set: how do you test if one is better?","McNemar's test on the discordant pairs, or a paired t-test / Wilcoxon over repeated CV folds. Your thesis names McNemar as future work."]]);
-
-/* ---------- AI / ML / CNN / PATTERN RECOGNITION ---------- */
 T("ai1","AIML",9,"Agents and search: uninformed, informed, A*",[
  "PEAS and environment types (observable, deterministic, episodic, static, discrete, multi-agent).",
  "BFS, DFS, uniform cost, iterative deepening: completeness, optimality, time and space.",
@@ -411,45 +391,189 @@ T("dl3","AIML",12,"Transfer learning, attention, autoencoders, VAE, GAN",[
  "Autoencoder versus VAE; ELBO; reparameterisation z = mu + sigma*eps; GAN minimax game; diffusion in one line."],
  [["Autoencoder vs VAE","An autoencoder learns a deterministic code; a VAE learns a distribution q(z|x) regularised by KL towards a prior, so new data can be sampled. The reparameterisation trick keeps sampling differentiable."]]);
 
-/* ---------- RESPONSIBLE AND EXPLAINABLE AI ---------- */
-T("rx1","RXAI",13,"Ethics principles and governance",[
- "Fairness, accountability, transparency, privacy, safety, human oversight; NITI Aayog responsible-AI principles; OECD principles.",
- "India DPDP Act 2023; EU AI Act risk tiers.",
- "Model cards and datasheets for datasets."]);
-T("rx2","RXAI",13,"Bias sources and fairness metrics",[
- "Bias types: historical, sampling, measurement, label, aggregation, evaluation, deployment; feedback loops (COMPAS, hiring tools, face-recognition error gaps).",
- "Demographic parity, equal opportunity, equalised odds, predictive parity, calibration.",
- "Impossibility result: with different base rates, calibration and equal error rates cannot all hold (Kleinberg; Chouldechova)."],
- [["Can demographic parity, equalised odds and calibration all hold together?","Generally no, unless the classifier is perfect or base rates are equal. The metric is a value choice tied to the application."],
-  ["You removed the gender column. Is the model fair?","No - proxies (name, college, pin code) leak the attribute. Measure outcomes by group; auditing needs the attribute."]]);
-T("rx3","RXAI",13,"Bias mitigation and privacy",[
- "Pre-processing (reweighing, resampling), in-processing (constraints, adversarial debiasing), post-processing (thresholds); tools AIF360 and Fairlearn.",
- "Anonymisation, k-anonymity, re-identification; differential privacy (epsilon, Laplace mechanism, DP-SGD); federated learning."],
- [["Differential privacy in one sentence, and the role of epsilon","The output barely changes whether or not any one person's record is included; smaller epsilon means stronger privacy and more noise."]]);
-T("rx4","RXAI",14,"XAI taxonomy, LIME and SHAP",[
- "Intrinsic versus post-hoc; global versus local; model-specific versus model-agnostic.",
- "LIME: perturb, weight by proximity, fit a sparse linear surrogate; unstable and kernel-sensitive.",
- "SHAP: Shapley axioms (efficiency, symmetry, dummy, additivity); TreeSHAP exact for trees; KernelSHAP approximate.",
- "PLSR VIP scores and coefficients are an intrinsic explanation (your SOC work)."],
- [["How does LIME work and what is its weakness?","Perturb the instance, query the black box, weight samples by proximity and fit a sparse linear surrogate. Weakness: unstable, sensitive to kernel width and sampling, and can be fooled."],
-  ["Why SHAP over raw feature importance?","Local, consistent attributions with an axiomatic basis; TreeSHAP is exact and polynomial. Caveats: exponential in general (so approximations) and correlated features complicate interpretation."]]);
-T("rx5","RXAI",14,"Grad-CAM, Integrated Gradients, counterfactuals, evaluating explanations",[
- "Grad-CAM: CNN-specific heatmap from last-convolution-layer gradients.",
- "Integrated Gradients: path integral from a baseline; completeness; the baseline matters.",
- "Counterfactuals, surrogate trees, permutation importance, PDP and ICE.",
- "Evaluate explanations: faithfulness (deletion/insertion), stability, sanity checks; plausibility is not faithfulness."],
- [["An explanation looks sensible to a doctor. Does that make it correct?","No - plausibility is not faithfulness. Test with deletion/insertion curves and model-randomisation sanity checks."]]);
 
-/* ---------- PEDAGOGY ---------- */
-T("pd1","PED",15,"OBE, CO-PO mapping and course design",[
- "Course outcomes with Bloom's verbs, CO-PO/PSO mapping, direct versus indirect attainment, closing the loop (NBA and NAAC).",
- "Design Data Structures and RXAI courses: units, labs, assessments, mini-project (you built the TCS-349 course file).",
- "Weak students, plagiarism (variants, vivas, MOSS), responsible use of generative AI."],
- [["How would you design a Data Structures course for second-year B.Tech?","COs written with Bloom's verbs; CO-PO mapping; theory-lab alignment; weekly coding tasks; a mini-project; continuous evaluation; attainment measured and the loop closed. Mention TCS-302 at GEHU."]]);
-T("pd2","PED",15,"Teaching demos: one per subject",[
- "Heaps (DS), knapsack DP (Algorithms), Bayes theorem (P&S), CNN by hand or A* (AI), fairness metrics (RXAI).",
- "Structure: hook (2 min), concept (3), board example (4), edge case (1), class question (2).",
- "Record each demo once and fix the three biggest issues."]);
+/* ====== NEW / REWORKED TOPICS (GATE CS-IT and DA syllabus aligned) ====== */
+
+/* ---------- DATA STRUCTURES ---------- */
+T("ds15","DS",0,"Recursion (C): call stack, Tower of Hanoi, tail recursion",[
+ "Every recursive function needs a base case and a recursive case that moves towards it; each call adds a frame to the call stack, so space is O(depth).",
+ "Tower of Hanoi with n disks needs 2^n - 1 moves: T(n) = 2T(n-1) + 1.",
+ "Naive Fibonacci is O(2^n) because subproblems repeat; memoisation or iteration makes it O(n).",
+ "Tail recursion: the recursive call is the last action, so a compiler can reuse the frame; deep non-tail recursion risks stack overflow."],
+ [["Tower of Hanoi: moves for n disks and why?","Move n-1 disks aside, move the largest, move n-1 disks back: T(n) = 2T(n-1) + 1 with T(1) = 1 gives 2^n - 1."],
+  ["Space complexity of a recursive function that walks a list of n nodes?","O(n) call-stack frames, even if no extra array is used. An iterative loop uses O(1)."]]);
+
+T("ds16","DS",0,"Arrays: representation, address calculation, sparse matrices",[
+ "Index access is O(1) because elements are contiguous and equal in size: address = base + index * element size.",
+ "Row-major address of A[i][j] = base + ((i - lb1) * columns + (j - lb2)) * size; column-major swaps the roles of rows and columns.",
+ "Insert or delete in the middle is O(n) (shifting); at the end O(1) if space exists; at the start O(n).",
+ "Sparse matrix: store only non-zero entries as (row, column, value) triplets or linked lists.",
+ "Classic array problems: missing number in 1..n+1 by sum formula O(n) time O(1) space; two-sum on a sorted array with two pointers O(n); with a hash set on an unsorted array O(n) time and O(n) space."],
+ [["Why is array access O(1) but linked-list access O(n)?","Array: contiguous memory and equal element size give the address by one multiplication and one addition. Linked list: nodes are scattered, so reaching the i-th node means following i pointers."],
+  ["Find the missing number from 1 to n+1 in O(n) time and O(1) space","Expected sum (n+1)(n+2)/2 minus the actual sum. Example: values 1, 2, 4, 5 from 1..5: 15 - 12 = 3."],
+  ["Two numbers in a sorted array summing to a target","Left and right pointers: if the sum is small, move left right; if large, move right left. O(n) time, O(1) space. For an unsorted array use a hash set of seen values: O(n) time, O(n) space."]]);
+
+T("ds17","DS",0,"Stacks: operations, expression conversion, balanced brackets",[
+ "LIFO (also called FILO): push, pop, peek; overflow when full (array), underflow when empty.",
+ "Infix to postfix with an operator stack and precedence: A + B * C becomes A B C * +. Postfix evaluation: push operands, on an operator pop two, apply, push the result.",
+ "Balanced brackets: push each opening bracket; on a closing bracket pop and check it matches; a closing bracket on an empty stack means unbalanced; the stack must be empty at the end. O(n) time, O(n) space.",
+ "Queue from two stacks: enqueue always pushes to S1; dequeue pops from S2, and only when S2 is empty move all of S1 into S2. Enqueue O(1), dequeue amortised O(1).",
+ "Applications: recursion call stack, undo, DFS, expression parsing."],
+ [["Queue using two stacks: when do you transfer?","Only when S2 is empty. If S2 still has elements they are the oldest, so pop from S2 directly. Each element moves S1 to S2 at most once, hence amortised O(1)."],
+  ["What does amortised O(1) mean?","Total cost of a sequence divided by the number of operations; a guarantee on the whole sequence, with no randomness. One dequeue may cost O(n) but n enqueues plus n dequeues cost about 3n in total."],
+  ["Convert A + B * C - D to postfix","A B C * + D -"]]);
+
+T("ds18","DS",1,"Queues: linear, circular, deque, priority queue",[
+ "FIFO: enqueue at rear, dequeue at front. In a plain array queue the rear reaches the end while the front part is empty, wasting space.",
+ "Circular queue: rear = (rear + 1) mod max on enqueue, front = (front + 1) mod max on dequeue; both only move forward.",
+ "Full test with one slot left empty: (rear + 1) mod max == front, so the array holds max - 1 elements. Empty: front == rear (or front = rear = -1 by the other convention, reset when the last element leaves).",
+ "Deque: insert and delete at both ends. Priority queue: remove the highest priority element; efficient with a binary heap, O(log n).",
+ "Applications: scheduling, BFS, buffering."],
+ [["Why is a circular queue better than a linear array queue?","Freed slots at the front are reused by wrapping the indices with mod max, so overflow happens only when the array is truly full."],
+  ["How do you tell full from empty in a circular queue?","Keep one slot unused: full when (rear + 1) mod max == front, empty when front == rear. Or keep a count of elements."]]);
+
+T("ds19","DS",1,"Linked lists: singly, doubly, circular and classic problems",[
+ "Singly: node has data and next; insert or delete at a known node O(1), search O(n). Doubly: prev and next, so deletion of a given node is O(1). Circular: last points to first.",
+ "Reverse a list in one pass with three pointers previous, current, next: save next, point current to previous, advance both. O(n) time, O(1) space. The recursive version uses O(n) stack.",
+ "Middle node in one pass: slow moves 1, fast moves 2; when fast reaches the end slow is at the middle. For 10, 20, 30, 40 slow stops at 30 (upper middle).",
+ "Cycle detection (Floyd): slow 1 step, fast 2 steps; they meet if a cycle exists, because the gap shrinks by 1 each step so fast cannot jump over slow. Time O(n), space O(1); a hash set works with O(n) space.",
+ "Other: merge two sorted lists, polynomial addition, linked list in arrays, generalised lists."],
+ [["Reverse a singly linked list: the idea and complexity","Walk once; at each node save next, make current.next point to previous, then move previous and current forward. The old head ends as the tail with next null. O(n) time, O(1) space."],
+  ["Find the middle of a singly linked list in one pass","Slow and fast pointers from the head. When fast (or fast.next) is null, slow is at the middle. Time O(n), space O(1)."],
+  ["Why does fast always meet slow inside a cycle?","Inside the cycle fast gains exactly one node per step on slow, so the gap drops by one each step and must hit zero; it cannot skip over slow."]]);
+
+T("ds20","DS",1,"Trees: traversals, threaded trees, expression trees, Huffman",[
+ "Terminology: root, leaf, height, depth, degree; full, complete and perfect binary trees. A full binary tree with n leaves has n - 1 internal nodes; level i has at most 2^i nodes.",
+ "Traversals: preorder (root, left, right), inorder (left, root, right), postorder (left, right, root), level order with a queue. A tree is rebuilt from inorder plus preorder or postorder, not from preorder plus postorder alone in general.",
+ "Threaded binary tree: null child pointers store the inorder predecessor or successor, so inorder traversal needs no stack or recursion.",
+ "Expression tree: operands at leaves, operators internal; inorder gives infix, postorder gives postfix.",
+ "Huffman coding (greedy): repeatedly merge the two smallest-frequency nodes; gives an optimal prefix-free code, O(n log n) with a heap. Example frequencies 5, 9, 12, 13, 16, 45 merge as 14, 25, 30, 55, 100."],
+ [["BST built by inserting 10, 5, 15, 3, 7: shape and inorder?","Root 10, left 5 (children 3 and 7), right 15; inorder is 3, 5, 7, 10, 15 - the inorder of a BST is always sorted."],
+  ["What is the point of threading a binary tree?","Null pointers are reused to link inorder neighbours, so inorder traversal runs iteratively in O(n) time with O(1) extra space."],
+  ["Why is Huffman's algorithm correct?","Greedy choice: the two least frequent symbols can be siblings at the deepest level of some optimal tree, and merging them leaves a smaller problem of the same kind."]]);
+
+/* ---------- ALGORITHMS ---------- */
+T("al9","ALGO",2,"Searching: linear and binary search",[
+ "Linear search O(n), works on any list. Binary search O(log n) needs a sorted array with O(1) random access, so it does not help on a linked list.",
+ "Worst-case comparisons for n elements: about floor(log2 n) + 1; for n = 1000 about 10.",
+ "Iterative binary search uses O(1) space, recursive uses O(log n) stack.",
+ "Variants: first or last occurrence, search in a rotated sorted array, binary search on the answer."],
+ [["Why can binary search not be used on a sorted linked list?","Reaching the middle itself costs O(n), so there is no gain over linear search."],
+  ["How many comparisons does binary search need for 1,000,000 elements in the worst case?","About 20, because 2^20 is about one million."]]);
+
+/* ---------- PROBABILITY AND STATISTICS ---------- */
+T("ps8","PS",5,"Counting: permutations, combinations, inclusion-exclusion",[
+ "nPr = n! / (n-r)!, nCr = n! / (r! (n-r)!); arrangements with repeated items = n! / (n1! n2! ...).",
+ "Stars and bars: non-negative integer solutions of x1 + ... + xk = n number C(n+k-1, k-1).",
+ "Inclusion-exclusion for union of events; pigeonhole principle; circular arrangements (n-1)!."],
+ [["Arrangements of the letters of MISSISSIPPI","11! / (4! 4! 2!) = 34650 (four I, four S, two P, one M)."],
+  ["Number of non-negative integer solutions of x + y + z = 10","C(12, 2) = 66 by stars and bars."]]);
+
+T("ps9","PS",5,"Mean, median, mode, variance and standard deviation",[
+ "Mean is sensitive to outliers; median is robust; in a right-skewed distribution mean > median > mode.",
+ "Population variance = average of squared deviations; sample variance divides by n - 1; SD is the square root.",
+ "Adding a constant to all values shifts the mean and leaves SD unchanged; multiplying by c scales the SD by |c|.",
+ "Combined mean of two groups is the size-weighted average of group means."],
+ [["Data 2, 4, 4, 4, 5, 5, 7, 9: mean and population SD?","Mean 5; squared deviations sum to 32; variance 32/8 = 4; SD 2."],
+  ["Which is more robust to outliers, mean or median, and why?","Median: it depends only on the middle order statistic, while the mean uses every value linearly."]]);
+
+T("ps10","PS",6,"Joint, marginal and conditional distributions; conditional expectation",[
+ "Marginal from joint by summing or integrating out the other variable; independence means joint = product of marginals.",
+ "Conditional expectation E[X | Y]; law of total expectation E[X] = E[E[X | Y]].",
+ "Law of total variance: Var(X) = E[Var(X | Y)] + Var(E[X | Y]).",
+ "Correlation is covariance scaled to [-1, 1]; it measures linear dependence only."],
+ [["State the law of total expectation and use it","E[X] = sum over y of E[X | Y = y] P(Y = y). Example: with probability 1/2 the next die roll is from a fair die (mean 3.5) and with 1/2 from a die always showing 6; E = 0.5 * 3.5 + 0.5 * 6 = 4.75."]]);
+
+/* ---------- AI / ML / CNN / PR ---------- */
+T("ml8","AIML",10,"Bias-variance trade-off, regularisation and cross-validation",[
+ "Expected error = bias squared + variance + irreducible noise; underfitting is high bias, overfitting is high variance.",
+ "Ridge (L2) shrinks coefficients and handles collinearity; lasso (L1) gives sparsity; elastic net mixes both.",
+ "Cross-validation: k-fold, stratified, leave-one-out (low bias, high variance, costly); nested CV for hyperparameter tuning plus unbiased estimate; grouped or spatial CV when samples are correlated (your SOC work).",
+ "Data leakage: fit scalers, PCA and feature selection inside each training fold only."],
+ [["Why did your thesis use grouped cross-validation for transfer?","Random folds put near-identical spectra from the same field in both training and test sets, inflating accuracy; grouping by site, sensor and neighbourhood tests real transfer."],
+  ["Ridge vs lasso?","Ridge shrinks all coefficients smoothly and keeps correlated features; lasso can set coefficients exactly to zero for feature selection."]]);
+
+T("ai4","AIML",9,"Inference in Bayesian networks: exact and approximate",[
+ "Three basic structures: chain, fork (common cause) and collider; conditioning on a collider makes its parents dependent (explaining away).",
+ "Exact inference: enumeration is exponential; variable elimination sums out hidden variables one by one using factors; cost depends on elimination order (treewidth).",
+ "Approximate inference by sampling: prior sampling, rejection sampling, likelihood weighting, Gibbs sampling (MCMC).",
+ "Conditional independence is what lets the joint factorise as the product of P(X | parents)."],
+ [["Variable elimination vs full enumeration","Enumeration sums over the whole joint, exponential in the number of hidden variables. Variable elimination reuses intermediate factors, so cost depends on the elimination order."],
+  ["What is explaining away?","In a collider A -> C <- B, A and B are independent, but once C is observed they become dependent: evidence for one cause reduces belief in the other."]]);
+
+/* ---------- RESPONSIBLE AND EXPLAINABLE AI (follows TCS349 units) ---------- */
+T("rx6","RXAI",11,"Unit 1: AI ethics fundamentals, dilemmas and risks",[
+ "Principles: fairness, accountability, transparency, privacy, safety, human oversight, beneficence and non-maleficence.",
+ "Common dilemmas: automated decisions about people (loans, hiring, policing), autonomous vehicles trade-offs, surveillance versus security, dual use.",
+ "Imminent risks: bias and discrimination, privacy loss, misinformation and deepfakes, unsafe deployment, job displacement. Long-term risks: concentration of power, loss of human control, misaligned objectives.",
+ "Importance of ethical development: trust, legal compliance, avoiding harm and reputational loss."],
+ [["Give two imminent and two long-term risks of AI models","Imminent: biased decisions, privacy violations. Long-term: concentration of power, loss of meaningful human control over highly capable systems."],
+  ["Why is ethics part of the AI development lifecycle and not an add-on?","Choices in data collection, labels, model objective and deployment embed values; fixing harms after release is costlier and sometimes impossible."]]);
+
+T("rx7","RXAI",11,"Unit 1: Types of bias, detecting and measuring bias",[
+ "Data bias (historical, sampling, measurement, label), algorithmic bias (objective, proxies, aggregation), interactional bias (feedback loops, user behaviour).",
+ "Detection: compare error rates and outcomes by group, disaggregated evaluation, confusion matrices per group, representation audits.",
+ "Examples: COMPAS recidivism scores, hiring tools trained on past hires, face recognition error gaps.",
+ "Removing the sensitive attribute does not remove bias because proxies (name, pin code, college) remain."],
+ [["You removed the gender column. Is the model fair?","No: proxies leak the attribute, and auditing needs the attribute anyway. Measure outcomes by group."],
+  ["Name the three bias families in the syllabus","Data bias, algorithmic bias and interactional bias."]]);
+
+T("rx8","RXAI",12,"Unit 1: Fairness definitions, metrics, trade-offs and mitigation",[
+ "Demographic parity (equal positive rate), equal opportunity (equal true positive rate), equalised odds (equal TPR and FPR), predictive parity, calibration.",
+ "Impossibility results: with different base rates calibration and equal error rates cannot all hold unless the classifier is perfect.",
+ "Mitigation: pre-processing (reweighing, resampling), in-processing (constraints, adversarial debiasing), post-processing (group thresholds); tools such as AIF360 and Fairlearn.",
+ "Designing fair systems: stakeholder involvement, documentation, monitoring after deployment."],
+ [["Can demographic parity, equalised odds and calibration all hold together?","Generally no unless base rates are equal or the classifier is perfect; the choice is a value judgement tied to the application."],
+  ["Pre-, in- and post-processing mitigation: one line each","Pre: change the data (reweigh or resample). In: add a fairness term or constraint during training. Post: adjust thresholds or outputs per group."]]);
+
+T("rx9","RXAI",12,"Unit 2: Transparency, accountability and regulatory compliance",[
+ "Principles of responsible AI; transparency means documenting data, model, limits and decisions in a form stakeholders can understand.",
+ "Tools: model cards, datasheets for datasets, audit logs, impact assessments, explanation tools.",
+ "Accountability frameworks: clear ownership, human oversight, redress and appeal, third-party audits; regulation such as the EU AI Act risk tiers and India's responsible-AI principles.",
+ "Transparency versus explainability: the first concerns the process and documentation, the second the reasons behind one prediction."],
+ [["What is a model card?","A short document describing intended use, training data, performance by group, limitations and ethical considerations of a model."],
+  ["Who is accountable when an automated decision harms someone?","The deploying organisation and the named responsible roles, with a human review and appeal route; accountability cannot be assigned to the algorithm."]]);
+
+T("rx10","RXAI",13,"Unit 2: Surveillance, privacy and data protection laws",[
+ "AI in surveillance: face recognition, predictive policing, behavioural tracking; risks of function creep, chilling effects and bias.",
+ "Privacy concerns: re-identification, inference of sensitive attributes, data aggregation; techniques k-anonymity, differential privacy (epsilon, Laplace mechanism), federated learning.",
+ "Laws: India DPDP Act 2023 (consent, purpose limitation, data fiduciary duties), EU GDPR (lawful basis, data minimisation, right to explanation debate).",
+ "Balancing security and privacy: necessity and proportionality, data minimisation, oversight and retention limits."],
+ [["Differential privacy in one sentence and the role of epsilon","The output barely changes whether or not one person's record is included; smaller epsilon means stronger privacy and more noise."],
+  ["How do you balance security and privacy in an AI surveillance system?","Collect the minimum data for a stated purpose, keep it for a limited time, apply technical safeguards and independent oversight, and test proportionality before deployment."]]);
+
+T("rx11","RXAI",13,"Unit 3: Societal impacts of AI",[
+ "Employment: automation of routine tasks, job displacement and creation, reskilling, inequality between workers and capital owners.",
+ "Economy: productivity gains, concentration in a few firms, data as an asset.",
+ "Governance and public policy: AI in welfare, policing and courts needs transparency, audits and public consultation.",
+ "Long-term implications: education, misinformation, power concentration, environmental cost of large models."],
+ [["How will AI change employment?","It automates tasks more than whole jobs; some roles shrink, new ones appear, and the transition needs reskilling and policy support, otherwise inequality grows."],
+  ["Why should public-sector AI be held to a higher transparency standard?","Citizens cannot opt out, decisions affect rights and benefits, and public money funds them, so audits and explanations must be available."]]);
+
+T("rx12","RXAI",14,"Unit 4: XAI fundamentals and local explanations (LIME, SHAP)",[
+ "Why explainability: trust, debugging, regulation, fairness checks. Taxonomy: intrinsic versus post-hoc, local versus global, model-specific versus model-agnostic.",
+ "LIME: perturb the instance, query the black box, weight samples by proximity, fit a sparse linear surrogate; unstable and sensitive to kernel width.",
+ "SHAP: Shapley-value attributions with efficiency, symmetry, dummy and additivity; TreeSHAP is exact and fast for trees, KernelSHAP is approximate.",
+ "Implement both in Python and compare their explanations on the same instance."],
+ [["How does LIME work and what is its weakness?","Fit a weighted sparse linear model on perturbed samples around one instance. Weakness: unstable, depends on sampling and kernel width, and can be fooled."],
+  ["Why prefer SHAP to raw feature importance for a single prediction?","SHAP gives local, additive attributions with an axiomatic basis that sum to the prediction minus the base value; caveats are cost for general models and correlated features."]]);
+
+T("rx13","RXAI",14,"Unit 4: Global explanations - feature importance, decision trees, rules",[
+ "Global feature importance: impurity-based (biased towards high-cardinality features), permutation importance (model-agnostic), mean absolute SHAP.",
+ "Decision trees and rule lists as intrinsically interpretable or as surrogate models of a black box (check surrogate fidelity).",
+ "Rule-based explanations: if-then rules, anchors; trade-off between accuracy and interpretability.",
+ "Strengths and limits: importance can mislead with correlated features and says nothing about direction."],
+ [["Permutation importance: how is it computed and what can go wrong?","Shuffle one feature on held-out data and measure the drop in score. With correlated features the model can use the others, so importance is understated."],
+  ["When would you use a surrogate tree?","To give a global, human-readable approximation of a black box; report its fidelity (agreement with the black box), because a low-fidelity surrogate explains nothing."]]);
+
+T("rx14","RXAI",15,"Unit 5: Visualisation (heatmaps, PDP, activations) and XAI applications",[
+ "Partial dependence plot: average prediction as a feature varies; ICE plots show individual curves; both assume feature independence.",
+ "Heatmaps: Grad-CAM (CNN-specific, last convolution layer gradients), saliency and Integrated Gradients (path integral from a baseline, completeness property).",
+ "Layer and network activation visualisations show what filters respond to.",
+ "Applications: finance (credit scoring reasons, fraud detection), healthcare (diagnostic support, treatment recommendations), autonomous systems (vehicle control, robotics).",
+ "Judge explanations by faithfulness (deletion and insertion tests, sanity checks), not by whether they look plausible."],
+ [["An explanation looks sensible to a doctor. Does that prove it is correct?","No: plausibility is not faithfulness. Test with deletion and insertion curves and model-randomisation sanity checks."],
+  ["Give an XAI use in credit scoring","Reason codes for rejection (which features reduced the score), fairness audits across groups, and counterfactual advice such as 'reduce debt by X to be approved'."]]);
 
 /* ===== PART B topics: thesis and research (planned days 0-17 index; B topics spread) ===== */
 /* Obj 1 = crop discrimination (organic vs conventional); Obj 2 = SOC transferability; Obj 3 = SpectraGeni; Obj 4 = spectral knowledge engineering + domain adaptation */
@@ -614,6 +738,13 @@ T("r3","RESEARCH",11,"Why this university and why leave your last job",[
  "Answer the departure question briefly and positively; focus on growth and fit with the department's strengths.",
  "Mention one or two faculty or labs you could collaborate with and one gap you would fill."]);
 
+T("r4","RESEARCH",13,"Teaching philosophy and course design (OBE, CO-PO, demos)",[
+ "Courses you can teach: Data Structures (TCS-302), Responsible and Explainable AI (TCS-349), Compiler Design (TCS-601), Machine Learning, Pattern Recognition, Remote Sensing and AI.",
+ "Outcome-based education: course outcomes with Bloom's verbs, CO-PO/PSO mapping, direct versus indirect attainment, closing the loop for NBA and NAAC.",
+ "Course design: units, labs, assessments, mini-project; weak students, plagiarism (variants, vivas), responsible use of generative AI.",
+ "Prepare one 10-minute demo per subject: heaps, knapsack DP, Bayes theorem, A* or CNN, fairness metrics; structure hook, concept, board example, edge case, class question."],
+ [["How would you design a Data Structures course for second-year B.Tech?","COs with Bloom's verbs; CO-PO mapping; theory-lab alignment; weekly coding tasks; mini-project; continuous evaluation; attainment measured and the loop closed. Use your TCS-302 experience."]]);
+
 /* Bhagavad Gita verses on gyan (knowledge) and karma (action): Sanskrit + Hindi meaning */
 const GITA = [
 {r:"अध्याय 2, श्लोक 47",k:"कर्म",s:"कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥",h:"तुम्हारा अधिकार केवल कर्म करने में है, उसके फलों में कभी नहीं। इसलिए न तो कर्म के फल को अपना उद्देश्य बनाओ और न ही कर्म न करने में आसक्त हो। तैयारी पर ध्यान दो, नतीजे की चिंता छोड़ दो।"},
@@ -634,25 +765,42 @@ const GITA = [
 const KEY = "ap_prep_tracker_v2";
 const START = "2026-11-29", NDAYS = 18, HPD = 6;
 const GRP = {
-  DS: { n: "Data Structures", c: "#3b82c4", part: "A" },
-  ALGO: { n: "Algorithms", c: "#8b5cf6", part: "A" },
-  PS: { n: "Prob & Stats", c: "#e08a2c", part: "A" },
-  AIML: { n: "AI / ML / CNN / PR", c: "#2e9d8f", part: "A" },
-  RXAI: { n: "Responsible & Explainable AI", c: "#d6527a", part: "A" },
-  PED: { n: "Teaching", c: "#7a8794", part: "A" },
-  THESIS: { n: "Thesis topics", c: "#B23A3A", part: "B" },
-  RESEARCH: { n: "Research plan", c: "#1F3A5F", part: "B" }
+  DS: { n: "Data Structures", c: "#3b82c4" },
+  ALGO: { n: "Algorithms", c: "#8b5cf6" },
+  PS: { n: "Probability and Statistics", c: "#e08a2c" },
+  RXAI: { n: "Responsible and XAI", c: "#d6527a" },
+  AIML: { n: "AI / ML / CNN / PR", c: "#2e9d8f" },
+  THESIS: { n: "Thesis Topics", c: "#B23A3A" },
+  RESEARCH: { n: "Research Plan", c: "#0891b2" }
 };
+const GKEYS = Object.keys(GRP);
+const SHORT = { DS: "DS", ALGO: "Algo", PS: "P&S", RXAI: "RXAI", AIML: "AI/ML", THESIS: "Thesis", RESEARCH: "Research" };
 const STAT = ["Not started", "Learning", "Covered", "Revised"];
-const DAYT = [
-  "Linear DS, hashing | thesis story, spectral basics", "Trees, heaps, DSU | preprocessing, Obj 1",
-  "Asymptotics, sorting | Obj 2 SOC methods", "Greedy, DP | Obj 2 results", "Graphs | SpectraGeni design",
-  "NP, approximation | SpectraGeni evaluation", "Probability, distributions | Obj 4 PROSAIL",
-  "Limit theorems, estimation | Obj 4 results", "Hypothesis tests | integrated discussion | MOCK 1",
-  "Search, CSP, logic | publications", "ML core | research plan", "Clustering, PCA, pattern recognition | why this university",
-  "Deep learning, CNN", "Responsible AI: ethics, bias, privacy", "Explainable AI", "Teaching, OBE, demo lectures",
-  "Full revision of weak topics | MOCK 2", "Final mock | rest"
-];
+/* order of topics inside each subject, and the day range each subject is spread over (0 = 29 Nov, 17 = 16 Dec) */
+const ORDER = {
+  DS: ["ds15", "ds16", "ds17", "ds18", "ds19", "ds20", "ds4", "ds5", "ds6", "ds8", "ds9", "ds10", "ds11", "ds12", "ds13", "ds14"],
+  ALGO: ["al1", "ds2", "al9", "al2", "ds3", "al3", "al4", "al5", "al6", "al7"],
+  PS: ["ps8", "ps9", "ps1", "ps2", "ps3", "ps10", "ps4", "ps6"],
+  RXAI: ["rx6", "rx7", "rx8", "rx9", "rx10", "rx11", "rx12", "rx13", "rx14"],
+  AIML: ["ai1", "ai2", "ai3", "ai4", "ml1", "ml2", "ml3", "ml8", "ml4", "ml5", "ml6", "ml7", "dl1", "dl2", "dl3"],
+  THESIS: ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "b9", "b10", "b11", "b12", "b13", "b14", "b15", "b16", "b17", "b18", "b19"],
+  RESEARCH: ["r1", "r2", "r3", "r4"]
+};
+const RANGE = { DS: [0, 4], ALGO: [2, 7], PS: [5, 8], AIML: [7, 12], RXAI: [11, 14], THESIS: [0, 13], RESEARCH: [13, 15] };
+(function arrange() {
+  const by = {}; TOPICS.forEach(t => by[t.id] = t);
+  const out = [];
+  GKEYS.forEach(g => {
+    const ids = ORDER[g].filter(id => by[id]), n = ids.length, [lo, hi] = RANGE[g];
+    ids.forEach((id, i) => { const t = by[id]; t.g = g; t.d = lo + Math.floor(i * (hi - lo + 1) / n); out.push(t); });
+  });
+  TOPICS.length = 0; out.forEach(t => TOPICS.push(t));
+})();
+const DAYT = [];
+for (let d = 0; d < 18; d++) {
+  const gs = GKEYS.filter(g => TOPICS.some(t => t.d === d && t.g === g)).map(g => SHORT[g]);
+  DAYT.push(d === 16 ? "Revision of weak topics | MOCK 2" : d === 17 ? "Final mock | rest" : (gs.join(", ") || "Revision") + (d === 8 ? " | MOCK 1" : ""));
+}
 const MOCKDAYS = [8, 16, 17];
 const MOCKTYPES = ["Subject panel", "Research panel", "Teaching demo", "HR / vision"];
 
@@ -666,13 +814,49 @@ const dayIdx = s => Math.floor((P(s) - P(START)) / 864e5);
 const fmtD = s => new Date(P(s)).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
 
 /* ================= STATE ================= */
-function blank() { return { v: 2, updated: 0, t: {}, hours: {}, dn: {}, mocks: [], weak: [], ui: { tab: "home", grp: "ALL", gv: 0 } }; }
+function blank() { return { v: 2, updated: 0, t: {}, hours: {}, dn: {}, mocks: [], weak: [], ui: { tab: "home", grp: "DS", gv: 0 } }; }
 let S = (() => { try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && o.v === 2) return Object.assign(blank(), o, { ui: Object.assign(blank().ui, o.ui) }); } catch (e) {} return blank(); })();
 let dirHandle = null, folderState = "none";
 const openSet = new Set();
 let openDay = null;
-function save() { S.updated = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} writeFolder(); const el = document.getElementById("stat"); if (el) el.textContent = statusText(); }
-function statusText() { return "Saved on this device " + new Date(S.updated || Date.now()).toLocaleTimeString() + (folderState === "ok" ? " | folder synced" : folderState === "need" ? " | folder needs reconnect" : ""); }
+
+/* ================= CLOUD SYNC (Firebase Firestore REST, secret sync code) ================= */
+const FB = { apiKey: "AIzaSyAQKiQtjGdfgcyAejwN8KFPF-aCfG-oE9U", projectId: "ap-tracker-15e84" };
+let cloudState = "off", cloudTimer = null;
+const getCode = () => { try { return localStorage.getItem("ap_sync_code") || ""; } catch (e) { return ""; } };
+const cloudUrl = (c, mask) => "https://firestore.googleapis.com/v1/projects/" + FB.projectId + "/databases/(default)/documents/progress/" + encodeURIComponent(c) + "?key=" + FB.apiKey + (mask ? "&updateMask.fieldPaths=data&updateMask.fieldPaths=updated" : "");
+function setCloud(st) { cloudState = st; const el = document.getElementById("stat"); if (el) el.textContent = statusText(); }
+function cloudPush() {
+  const c = getCode(); if (!c || c.length < 12) return;
+  clearTimeout(cloudTimer);
+  cloudTimer = setTimeout(async () => {
+    try {
+      const snap = Object.assign({}, S); delete snap.ui;
+      const r = await fetch(cloudUrl(c, true), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields: { data: { stringValue: JSON.stringify(snap) }, updated: { integerValue: String(S.updated || 0) } } }) });
+      setCloud(r.ok ? "ok" : "err");
+    } catch (e) { setCloud("offline"); }
+  }, 1200);
+}
+async function cloudPull() {
+  const c = getCode(); if (!c || c.length < 12) { setCloud("off"); return; }
+  try {
+    const r = await fetch(cloudUrl(c));
+    if (r.status === 404) { setCloud("ok"); if (S.updated) cloudPush(); return; }
+    if (!r.ok) { setCloud("err"); return; }
+    const j = await r.json(), rem = JSON.parse(j.fields.data.stringValue);
+    if (rem && rem.v === 2 && (rem.updated || 0) > (S.updated || 0)) {
+      S = Object.assign(blank(), rem, { ui: S.ui });
+      try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+      render(); toast("Loaded latest progress from cloud");
+    } else if ((S.updated || 0) > (rem.updated || 0)) cloudPush();
+    setCloud("ok");
+  } catch (e) { setCloud("offline"); }
+}
+(function () { const m = /sync=([^&]+)/.exec(location.hash); if (m) { try { localStorage.setItem("ap_sync_code", decodeURIComponent(m[1])); } catch (e) {} history.replaceState(null, "", location.pathname + location.search); } })();
+addEventListener("online", cloudPush);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) cloudPull(); });
+function save() { S.updated = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} writeFolder(); cloudPush(); const el = document.getElementById("stat"); if (el) el.textContent = statusText(); }
+function statusText() { return (cloudState === "ok" ? "Cloud synced | " : cloudState === "offline" ? "Offline, will sync later | " : cloudState === "err" ? "Cloud error, check sync code | " : "") + "Saved on this device " + new Date(S.updated || Date.now()).toLocaleTimeString() + (folderState === "ok" ? " | folder synced" : folderState === "need" ? " | folder needs reconnect" : ""); }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const tget = id => S.t[id] || (S.t[id] = { s: 0, c: 0 });
 function setStatus(id, s) {
@@ -701,7 +885,6 @@ function stats() {
   return { td, n, cov, lrn, rev, due, dueCov, ahead: ahead.length, early: early.length, avgE, elapsed, hrs };
 }
 function grpStats(g) { const L = TOPICS.filter(x => x.g === g); return { n: L.length, c: L.filter(x => tget(x.id).s >= 2).length, l: L.filter(x => tget(x.id).s === 1).length }; }
-function partStats(p) { const L = TOPICS.filter(x => GRP[x.g].part === p); return { n: L.length, c: L.filter(x => tget(x.id).s >= 2).length, l: L.filter(x => tget(x.id).s === 1).length }; }
 const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
 
 /* ================= RENDER ================= */
@@ -714,6 +897,7 @@ function render() {
   document.getElementById("hTimeL").textContent = "Time " + st.elapsed + "/" + NDAYS + " days";
   document.getElementById("hTime").style.width = pct(st.elapsed, NDAYS) + "%";
   if (!["home","topics","log","data"].includes(S.ui.tab)) S.ui.tab = "topics";
+  if (!GRP[S.ui.grp]) S.ui.grp = "DS";
   document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === "s-" + S.ui.tab));
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === S.ui.tab));
   const fn = { home: rHome, topics: rTopics, log: rLog, data: rData }[S.ui.tab] || rHome;
@@ -730,8 +914,11 @@ function gitaFor(st) {
   const g = GITA[i];
   return '<div class="card gita"><h2>🕉 आज का श्लोक <span class="pill" style="background:var(--teal)">' + g.k + '</span></h2><div class="sk">' + esc(g.s) + '</div><div class="hi">' + esc(g.h) + '</div><div class="ref">श्रीमद्भगवद्गीता, ' + g.r + '</div><div class="row"><button class="sm alt" data-act="gv">अगला श्लोक</button></div></div>';
 }
+function disc(label, p, color, sub, g, big) {
+  const r = 18, C = 2 * Math.PI * r, o = C * (1 - p / 100);
+  return '<div class="disc' + (big ? " big2" : "") + '"' + (g ? ' data-act="grp" data-v="' + g + '"' : "") + '><svg viewBox="0 0 44 44" role="img" aria-label="' + esc(label) + ' ' + p + ' percent"><circle cx="22" cy="22" r="' + r + '" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="22" cy="22" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="5" stroke-linecap="round" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + o.toFixed(2) + '" transform="rotate(-90 22 22)"/><text x="22" y="25.5" text-anchor="middle" class="dpct">' + p + '%</text></svg><div class="dl">' + esc(label) + '</div><div class="ds">' + sub + '</div></div>';
+}
 function rHome(st) {
-  const A = partStats("A"), B = partStats("B");
   let pace = "", cls = "mid";
   if (st.td < 0) { pace = "Plan starts " + fmtD(START) + ". You can already tick topics; anything finished before its planned day is recorded as early."; cls = "good"; }
   else {
@@ -743,24 +930,19 @@ function rHome(st) {
   const nxt = TOPICS.filter(x => tget(x.id).s < 2).sort((a, b) => a.d - b.d).slice(0, 5);
   const hoursPlan = NDAYS * HPD;
   const ts = (st.elapsed / NDAYS) * 100;
-  return '<div class="card"><h2>Progress</h2>' +
-    bar2("Topic-wise progress", 0, st.cov + " / " + st.n + " (" + pct(st.cov, st.n) + "%)", [[pct(st.cov, st.n), "var(--green)"], [pct(st.lrn, st.n), "var(--amber)"]], null, "Green = covered or revised (" + st.rev + " revised). Amber = learning (" + st.lrn + ").") +
-    bar2("Time-wise progress", 0, st.elapsed + " / " + NDAYS + " days (" + Math.round(ts) + "%)", [[ts, "var(--navy)"]], null, "Hours logged: " + st.hrs.toFixed(1) + " of about " + hoursPlan + " h planned.") +
-    bar2("Hours vs plan", 0, st.hrs.toFixed(0) + " / " + hoursPlan + " h", [[Math.min(100, 100 * st.hrs / hoursPlan), "var(--teal)"]], null, "") +
+  const discs = [disc("Overall topics", pct(st.cov, st.n), "#2f9e63", st.cov + " / " + st.n, "", true), disc("Time", pct(st.elapsed, NDAYS), "#D9A441", "day " + st.elapsed + " / " + NDAYS, "", true)];
+  const sub = GKEYS.map(g => { const q = grpStats(g); return disc(GRP[g].n, pct(q.c, q.n), GRP[g].c, q.c + " / " + q.n, g); });
+  return '<div class="card"><h2>Progress</h2><div class="discs two">' + discs.join("") + '</div><div class="discs">' + sub.join("") + '</div><p class="status">Hours logged: ' + st.hrs.toFixed(1) + ' of about ' + hoursPlan + ' h planned. Tap a subject disc to open its topics.</p>' +
     '<div class="pace ' + cls + '">' + pace + '</div></div>' +
     '<div class="grid stats"><div class="stat"><b>' + st.early + '</b><span>topics finished early</span></div><div class="stat"><b>' + (st.early ? st.avgE.toFixed(1) : "0") + '</b><span>avg days early</span></div><div class="stat"><b>' + st.ahead + '</b><span>done from future days</span></div><div class="stat"><b>' + st.rev + '</b><span>revised topics</span></div></div>' +
     '<div style="height:12px"></div>' + gitaFor(st) +
-    '<div class="card"><h2>By part and subject</h2>' +
-    '<div class="bar"><span class="lab"><b>Part A</b></span><span class="trk"><i style="width:' + pct(A.c, A.n) + '%;background:var(--navy)"></i></span><span class="val">' + A.c + '/' + A.n + '</span></div>' +
-    '<div class="bar"><span class="lab"><b>Part B</b></span><span class="trk"><i style="width:' + pct(B.c, B.n) + '%;background:var(--red)"></i></span><span class="val">' + B.c + '/' + B.n + '</span></div><hr style="border:none;border-top:1px solid var(--line)">' +
-    Object.keys(GRP).map(g => { const s = grpStats(g); return '<div class="bar"><span class="lab">' + esc(GRP[g].n) + '</span><span class="trk"><i style="width:' + pct(s.c, s.n) + '%;background:' + GRP[g].c + '"></i></span><span class="val">' + s.c + '/' + s.n + '</span></div>'; }).join("") + '</div>' +
     '<div class="card"><h2>Next topics to cover</h2>' + (nxt.length ? nxt.map(x => '<div class="tpmini"><span class="tag" style="background:' + GRP[x.g].c + '"></span><span>' + esc(x.t) + '<br><small style="color:var(--mute)">planned ' + fmtD(dayDate(x.d)) + '</small></span><button class="sm" data-act="cov" data-id="' + x.id + '">Done</button></div>').join("") : "<p>All topics covered. Spend the remaining time on mocks and revision.</p>") + '</div>';
 }
 function stars(id, c) { return '<div class="stars">' + [1, 2, 3, 4, 5].map(i => '<button class="' + (c >= i ? "on" : "") + '" data-act="conf" data-id="' + id + '" data-v="' + i + '">★</button>').join("") + '<small>' + (c ? "confidence " + c + "/5" : "rate confidence") + '</small></div>'; }
 function badgeOf(x) { const e = earlyOf(x); return e === null ? "" : e > 0 ? '<span class="badge">early ' + e + ' d</span>' : e === 0 ? '<span class="badge ok">on day</span>' : '<span class="badge late">late ' + (-e) + ' d</span>'; }
 function topicRow(x) {
   const t = tget(x.id), op = openSet.has(x.id);
-  let h = '<div class="trow"><label class="tpmini" style="flex:1;border-top:none;padding:10px 2px"><input type="checkbox" data-act="cb" data-id="' + x.id + '"' + (t.s >= 2 ? " checked" : "") + '><span class="tag" style="background:' + GRP[x.g].c + '"></span><span class="' + (t.s >= 2 ? "dn" : "") + '">' + esc(x.t) + badgeOf(x) + '<br><small style="color:var(--mute)">' + esc(GRP[x.g].n) + ' | ' + STAT[t.s] + (t.c ? ' | confidence ' + t.c + '/5' : "") + '</small></span></label><button class="sm alt" data-act="tog" data-id="' + x.id + '" aria-label="Details">' + (op ? "▲" : "▼") + '</button></div>';
+  let h = '<div class="trow"><label class="tpmini" style="flex:1;border-top:none;padding:10px 2px"><input type="checkbox" data-act="cb" data-id="' + x.id + '"' + (t.s >= 2 ? " checked" : "") + '><span class="tag" style="background:' + GRP[x.g].c + '"></span><span class="' + (t.s >= 2 ? "dn" : "") + '">' + esc(x.t) + badgeOf(x) + '<br><small style="color:var(--mute)">' + STAT[t.s] + (t.c ? ' | confidence ' + t.c + '/5' : "") + '</small></span></label><button class="sm alt" data-act="tog" data-id="' + x.id + '" aria-label="Details">' + (op ? "▲" : "▼") + '</button></div>';
   if (op) {
     h += '<div class="inner" style="padding:0 4px 12px"><div class="seg">' + STAT.map((s, i) => '<button class="' + (t.s === i ? "on" + i : "") + '" data-act="st" data-id="' + x.id + '" data-v="' + i + '">' + s + '</button>').join("") + '</div>' + stars(x.id, t.c) +
       '<div class="tp"><div class="lbl">Key points</div><ul>' + x.pts.map(p => '<li>' + esc(p) + '</li>').join("") + '</ul>' +
@@ -770,22 +952,18 @@ function topicRow(x) {
   return h;
 }
 function rTopics(st) {
-  const f = S.ui.grp, keys = ["ALL", "A", "B", "TODO"].concat(Object.keys(GRP));
-  const lab = k => ({ ALL: "All", A: "Part A", B: "Part B", TODO: "Not covered" }[k] || GRP[k].n);
-  const ok = x => f === "ALL" ? true : f === "A" ? GRP[x.g].part === "A" : f === "B" ? GRP[x.g].part === "B" : f === "TODO" ? tget(x.id).s < 2 : x.g === f;
-  let h = '<div class="chips">' + keys.map(k => '<span class="chip ' + (f === k ? "on" : "") + '" data-act="grp" data-v="' + k + '">' + esc(lab(k)) + '</span>').join("") + '</div><p class="status">One card per day. Tick a topic when covered; it saves instantly and updates the progress bars. Days are an outline: tick any topic on any day.</p>';
+  const f = S.ui.grp, L = TOPICS.filter(x => x.g === f), c = L.filter(x => tget(x.id).s >= 2).length;
+  let h = '<div class="chips">' + GKEYS.map(k => '<span class="chip ' + (f === k ? "on" : "") + '" data-act="grp" data-v="' + k + '">' + esc(GRP[k].n) + '</span>').join("") + '</div>';
+  h += '<div class="card"><h2>' + esc(GRP[f].n) + ' <span class="pill" style="background:' + GRP[f].c + '">' + c + ' / ' + L.length + '</span></h2><div class="mini"><i style="width:' + pct(c, L.length) + '%;background:' + GRP[f].c + '"></i></div><p class="status">Tick a topic when covered. It saves instantly and updates every progress disc. Tap a topic name for key points, questions and notes.</p>';
+  h += L.map(x => '<div style="font-size:.72rem;color:var(--mute);margin-top:6px">Planned: Day ' + (x.d + 1) + ' (' + fmtD(dayDate(x.d)) + ')</div>' + topicRow(x)).join("");
+  return h + '</div>';
+}
+function rDays(st) {
+  let h = '<div class="card"><h2>Daily hours and notes</h2><p class="status">One card per day, 29 Nov to 16 Dec.</p></div>';
   for (let d = 0; d < NDAYS; d++) {
-    const all = TOPICS.filter(x => x.d === d), L = all.filter(ok), c = L.filter(x => tget(x.id).s >= 2).length;
-    const cls = d === st.td ? "today" : (L.length && c === L.length ? "done" : "");
-    const mk = MOCKDAYS.includes(d) ? '<span class="pill mockpill">mock</span>' : "";
-    const isOpen = openDay === d;
+    const cls = d === st.td ? "today" : "", mk = MOCKDAYS.includes(d) ? '<span class="pill mockpill">mock</span>' : "", isOpen = openDay === d;
     h += '<div class="card day ' + cls + '"><div class="top" data-act="dayt" data-d="' + d + '"><b>Day ' + (d + 1) + mk + '</b><span class="dt">' + fmtD(dayDate(d)) + ' ' + (isOpen ? "▲" : "▼") + '</span></div><div style="font-size:.82rem;color:var(--mute)">' + esc(DAYT[d]) + '</div>';
-    h += '<div class="mini"><i style="width:' + pct(c, L.length) + '%"></i></div><div class="status" style="margin:0">' + c + ' of ' + L.length + ' covered</div>';
-    if (isOpen) {
-      if (L.length) h += L.map(topicRow).join("");
-      else h += '<p style="font-size:.88rem;color:var(--mute)">' + (all.length ? "No topics from this filter on this day." : "No new topics: revise weak and low-confidence topics, take the mock.") + '</p>';
-      h += '<div class="row"><label>Hours studied <input type="number" min="0" max="24" step="0.5" data-act="hr" data-d="' + d + '" value="' + (S.hours[d] || "") + '" placeholder="0"></label><span class="status">plan ' + HPD + ' h</span></div><textarea data-act="dn" data-d="' + d + '" placeholder="Notes for the day">' + esc(S.dn[d] || "") + '</textarea>';
-    }
+    if (isOpen) h += '<div class="row"><label>Hours studied <input type="number" min="0" max="24" step="0.5" data-act="hr" data-d="' + d + '" value="' + (S.hours[d] || "") + '" placeholder="0"></label><span class="status">plan ' + HPD + ' h</span></div><textarea data-act="dn" data-d="' + d + '" placeholder="Notes for the day">' + esc(S.dn[d] || "") + '</textarea>';
     h += '</div>';
   }
   return h;
@@ -795,21 +973,22 @@ function mockChart() {
   const w = 320, h = 120, bw = Math.min(40, (w - 20) / m.length - 6);
   return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" role="img" aria-label="Mock scores">' + m.map((x, i) => { const bh = (x.score / 10) * 90, xx = 14 + i * (bw + 6); return '<rect x="' + xx + '" y="' + (100 - bh) + '" width="' + bw + '" height="' + bh + '" rx="4" fill="' + (x.score >= 7 ? "#2f9e63" : x.score >= 5 ? "#D9A441" : "#B23A3A") + '"/><text x="' + (xx + bw / 2) + '" y="' + (96 - bh) + '" text-anchor="middle">' + x.score + '</text><text x="' + (xx + bw / 2) + '" y="114" text-anchor="middle">' + (i + 1) + '</text>'; }).join("") + '</svg>';
 }
-function rLog() {
+function rLog(st) {
   const low = TOPICS.filter(x => { const t = tget(x.id); return t.s >= 2 && t.c > 0 && t.c <= 2; });
   return '<div class="card"><h2>Mock interviews</h2>' + mockChart() +
     (S.mocks.length ? '<table><tr><th>#</th><th>Date</th><th>Type</th><th>Score</th><th>Notes</th></tr>' + S.mocks.map((x, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(x.date) + '</td><td>' + esc(x.type) + '</td><td>' + x.score + '/10</td><td>' + esc(x.note || "") + '</td></tr>').join("") + '</table>' : "") +
     '<div class="row"><select id="mType">' + MOCKTYPES.map(t => '<option>' + t + '</option>').join("") + '</select><input type="number" id="mScore" min="0" max="10" step="0.5" placeholder="/10"><input type="text" id="mNote" placeholder="Short note" style="flex:1;min-width:120px"><button data-act="addmock">Add</button></div></div>' +
     '<div class="card"><h2>Weak spots</h2>' + (low.length ? '<div class="note">Low-confidence topics (rating 1-2): ' + low.map(x => esc(x.t)).join("; ") + '</div>' : "") +
     S.weak.map((w, i) => '<div class="wk ' + (w.done ? "chk" : "") + '"><input type="checkbox" data-act="wkdone" data-i="' + i + '"' + (w.done ? " checked" : "") + '><span>' + esc(w.t) + '</span><button class="sm alt" data-act="wkdel" data-i="' + i + '">x</button></div>').join("") +
-    '<div class="row"><input type="text" id="wkIn" placeholder="Add a weak spot" style="flex:1"><button data-act="addwk">Add</button></div></div>';
+    '<div class="row"><input type="text" id="wkIn" placeholder="Add a weak spot" style="flex:1"><button data-act="addwk">Add</button></div></div>' + rDays(st);
 }
 function rData() {
   const fs = "showDirectoryPicker" in window;
   return '<div class="card"><h2>Save and move your progress</h2><p style="text-align:justify;font-size:.9rem">Progress saves automatically in this browser (this device only). To move it to another device, export a file and import it there.</p>' +
     '<div class="row"><button data-act="exp">Export progress.json</button><label class="chip" style="cursor:pointer">Import<input type="file" accept=".json" id="impF" style="display:none"></label></div><p class="status" id="stat">' + statusText() + '</p></div>' +
+    '<div class="card"><h2>Cloud sync (laptop and phone)</h2><p style="font-size:.9rem;text-align:justify">Enter your secret sync code once on each device. After that every tick saves to the cloud automatically and loads when you open the page. Keep the code private.</p><div class="row"><input type="password" id="syncIn" placeholder="Sync code" value="' + esc(getCode()) + '" style="flex:1"><button data-act="synccode">Save code</button></div><p class="status">' + (getCode() ? "Code saved on this device." : "No code yet: cloud sync is off.") + '</p></div>' +
     '<div class="card"><h2>Save into a folder (desktop Chrome / Edge)</h2>' + (fs ? '<p style="font-size:.9rem;text-align:justify">Choose the folder that holds this page. A progress.json file is kept up to date inside it.</p><div class="row"><button data-act="dir">Choose folder</button>' + (folderState === "need" ? '<button data-act="recon" class="alt">Reconnect</button>' : "") + '</div><p class="status">Folder: ' + (folderState === "ok" ? "connected" : folderState === "need" ? "needs permission again" : "not connected") + '</p>' : '<p class="note">This browser cannot write to folders (phones and Firefox). Use export and import instead.</p>') + '</div>' +
-    '<div class="card"><h2>Hosting on GitHub Pages</h2><p style="font-size:.9rem;text-align:justify">Upload index.html to a repository and enable Pages. Each device keeps its own progress; use export and import to carry it across.</p></div>' +
+    // '<div class="card"><h2>Hosting on GitHub Pages</h2><p style="font-size:.9rem;text-align:justify">Upload index.html to a repository and enable Pages. With the sync code entered, all your devices share the same progress.</p></div>' +
     '<div class="card"><h2>Reset</h2><button class="danger" data-act="reset">Erase all progress</button></div>';
 }
 
@@ -820,11 +999,12 @@ document.addEventListener("click", e => {
   if (n) { S.ui.tab = n.dataset.tab; save(); render(); window.scrollTo(0, 0); return; }
   if (!a) return; const act = a.dataset.act, id = a.dataset.id;
   if (act === "st") { setStatus(id, +a.dataset.v); render(); }
+  else if (act === "synccode") { const v = (document.getElementById("syncIn").value || "").trim(); if (v.length < 12) { toast("Code must be 12+ characters"); } else { try { localStorage.setItem("ap_sync_code", v); } catch (e) {} toast("Code saved"); cloudPull().then(() => render()); } }
   else if (act === "dayt") { const d = +a.dataset.d; openDay = openDay === d ? null : d; render(); }
   else if (act === "tog") { if (openSet.has(id)) openSet.delete(id); else openSet.add(id); render(); }
   else if (act === "cov") { setStatus(id, 2); render(); }
   else if (act === "conf") { const t = tget(id); t.c = t.c === +a.dataset.v ? 0 : +a.dataset.v; save(); render(); }
-  else if (act === "grp") { S.ui.grp = a.dataset.v; save(); render(); }
+  else if (act === "grp") { S.ui.grp = a.dataset.v; S.ui.tab = "topics"; save(); render(); }
   else if (act === "gv") { S.ui.gv = (S.ui.gv || 0) + 1; save(); render(); }
   else if (act === "addmock") { const sc = parseFloat(document.getElementById("mScore").value); if (isNaN(sc) || sc < 0 || sc > 10) return toast("Score must be 0 to 10"); S.mocks.push({ date: todayStr(), type: document.getElementById("mType").value, score: sc, note: document.getElementById("mNote").value }); save(); render(); }
   else if (act === "addwk") { const v = document.getElementById("wkIn").value.trim(); if (!v) return; S.weak.push({ t: v, done: false }); save(); render(); }
@@ -858,6 +1038,6 @@ async function writeFolder() { if (!dirHandle || folderState !== "ok") return; t
 async function initFolder() { if (!("showDirectoryPicker" in window)) return; try { dirHandle = await idbGet("dir"); if (!dirHandle) return; folderState = (await dirHandle.queryPermission({ mode: "readwrite" })) === "granted" ? "ok" : "need"; if (folderState === "ok") { await syncFromFolder(); render(); } } catch (e) {} }
 
 document.getElementById("nav").innerHTML = TABS.map(t => '<button data-tab="' + t[0] + '"><b>' + t[1] + '</b>' + t[2] + '</button>').join("");
-render(); initFolder();
+render(); initFolder(); cloudPull();
 
 </script></body></html>

@@ -164,37 +164,25 @@ const TOPICS = [];
 function T(id, g, d, t, pts, qa) { TOPICS.push({ id, g, d, t, pts, qa: qa || [] }); }
 
 /* ---------- DATA STRUCTURES ---------- */
-T("ds2","ALGO",0,"Amortised analysis and dynamic arrays",[
- "Aggregate, accounting and potential methods.",
- "Doubling a dynamic array: n appends cost under 3n, so amortised O(1). Growing by +k gives O(n) amortised.",
- "LRU cache = hash map + doubly linked list, O(1) get and put."],
- [["Prove amortised O(1) for dynamic-array append","Doubling: copies happen at sizes 1, 2, 4, ..., n and sum to under 2n; total cost under 3n for n appends. Or potential function: Phi = 2*size - capacity."],
-  ["Design an LRU cache with O(1) get and put","Hash map from key to node plus a doubly linked list ordered by recency. On access move the node to the front; on insert at capacity evict the tail. A singly linked list fails because removing a node needs its predecessor."]]);
-T("ds3","ALGO",0,"Hashing: hash tables and collision resolution",[
- "Load factor alpha; with chaining expected cost O(1 + alpha).",
- "Open addressing: linear probing (primary clustering), quadratic, double hashing; deletion needs tombstones.",
- "Universal hashing defeats adversarial inputs; rehash at about 0.75 load.",
- "Java 8 HashMap converts long buckets to trees."],
- [["A hash table degrades to O(n). Give causes and fixes","Bad hash function or adversarial keys; high load factor. Fix with universal or randomised hashing, resizing at about 0.75, and tree buckets."]]);
-T("ds4","DS",1,"BST, AVL and Red-Black trees",[
+T("ds4","DS",1,"Unit IV: BST operations and AVL rotations (with Red-Black overview)",[
  "BST operations cost O(h) and degrade to O(n) on sorted input.",
  "AVL: balance factor within 1; four rotation cases (LL, RR, LR, RL); height at most about 1.44 log n.",
  "Red-Black: at most 2-3 rotations per update; used in std::map and Java TreeMap.",
  "Disk-based indexes use B and B+ trees, not binary trees."],
  [["AVL vs Red-Black: which and why?","AVL is stricter, so lookups are faster. Red-Black needs fewer rotations on insert/delete, so it suits write-heavy use and is the library default. For disk indexes use B+ trees."],
   ["Can a BST be rebuilt from preorder alone? From inorder alone?","Preorder alone: yes (the inorder of a BST is the sorted order). Inorder alone: no, many shapes share it. A general binary tree needs inorder plus preorder or postorder."]]);
-T("ds5","DS",1,"Heaps and priority queues",[
+T("ds5","DS",1,"Unit IV: Binary heaps and heap sort",[
  "Array form: parent i/2, children 2i and 2i+1.",
  "Insert and extract-max O(log n); build-heap O(n).",
  "Heap sort: O(n log n), in place, not stable.",
  "Uses: Dijkstra, Huffman, top-k, scheduling."],
  [["Why is build-heap O(n) and not O(n log n)?","Bottom-up heapify: a node at height h costs O(h), and there are about n / 2^(h+1) such nodes. The sum of h * n / 2^(h+1) over h is O(n)."]]);
-T("ds6","DS",1,"Disjoint set union and graph representations",[
+T("ds6","DS",1,"Unit V: Disjoint sets - union-find, path compression, union by rank (and graph representations)",[
  "Union by rank plus path compression gives O(alpha(n)) amortised.",
  "Adjacency list O(V+E) space versus matrix O(V squared); choose by density.",
  "Kruskal uses DSU for cycle detection."],
  [["Why use both path compression and union by rank?","Each alone gives O(log n) amortised; together O(alpha(n)), effectively constant (inverse Ackermann)."]]);
-T("ds8","DS",1,"File organization: heap, sequential, hashed files",[
+T("ds8","DS",1,"Unit V: File organization - heap, sequential, hashed files",[
  "Heap file: records placed wherever space exists, no order; insert fastest, search needs a full scan. It has nothing to do with the heap data structure or heap sort.",
  "Sequential file: records sorted on a search key; good for full scans and range queries, costly to keep sorted on insert.",
  "Hashed file: hash of the key picks the bucket; exact-match search is about O(1) on average (overflow chains make it worse); useless for range queries.",
@@ -202,7 +190,7 @@ T("ds8","DS",1,"File organization: heap, sequential, hashed files",[
  [["Heap file vs heap data structure?","Different things. A heap file just means an unordered pile of records. The heap data structure enforces a parent-child ordering rule. Say this yourself in the interview."],
   ["When would you choose each of the three file organizations?","Heap: bulk loading or mostly full scans. Sequential: sorted access and range queries. Hashed: mostly exact-match lookups on the key."]]);
 
-T("ds9","DS",1,"Records and blocks: fixed vs variable length, slotted page, free list, buffer",[
+T("ds9","DS",1,"Unit V: Records and blocks - fixed vs variable length, slotted page, free list, buffer",[
  "Fixed-length records: every record has the same byte size, so record n is at n times the size; a freed slot fits the next new record exactly.",
  "Variable-length records (varchar fields) have different sizes; freed space may not fit a new record. This is about record length, not about index length and not about whether insert or delete is allowed.",
  "Slotted page: header holds record count, start of free space and one slot (location, size) per record; records grow from the end of the block backwards, free space sits in the middle; outside pointers use block number plus slot number, so records can move inside the block.",
@@ -213,7 +201,7 @@ T("ds9","DS",1,"Records and blocks: fixed vs variable length, slotted page, free
   ["Why does the free list not work directly for variable-length records?","Free slots have different sizes, so a new record may not fit and leftover space is wasted. Use a slotted page or split large records into fixed-size chunks."],
   ["Pinned, dirty, LRU: one line each","Pinned: a process is using the block now, do not evict. Dirty: changed in memory but not yet on disk, write it back before eviction. LRU: evict the block untouched for the longest time."]]);
 
-T("ds10","DS",1,"Indexing: dense vs sparse, clustered, multilevel",[
+T("ds10","DS",1,"Unit V: Indexing - primary, secondary, dense vs sparse, multilevel",[
  "Dense index: one entry for every record (30000 records means 30000 entries).",
  "Sparse index: one entry per block (first key of the block); needs the file sorted on that key; 10 records per block gives 3000 entries for 30000 records.",
  "Multilevel index: when the index itself does not fit in one block, build a sparse outer index over the inner index, repeat until the top fits in one block; each level costs one block read.",
@@ -221,7 +209,7 @@ T("ds10","DS",1,"Indexing: dense vs sparse, clustered, multilevel",[
  [["Dense vs sparse index with numbers","30000 records, 10 per block: dense has 30000 entries, sparse has 3000 (one per block, file must be sorted on the key)."],
   ["Why are B+ tree internal nodes called sparse?","Each internal entry routes to a whole child subtree using one representative key; only the leaf level holds every key."]]);
 
-T("ds11","DS",1,"B tree: structure and order calculation",[
+T("ds11","DS",1,"Unit V: B tree - structure and order calculation",[
  "Order p: a node has at most p children and p-1 keys; each key sits in the node with its own record pointer.",
  "Inequality: p * Pb + (p-1) * (K + Pr) <= B, where Pb is the block pointer, K the key, Pr the record pointer, B the block size; take the floor.",
  "Worked example: B = 512, K = 9, Pr = 7, Pb = 6: 6p + 16(p-1) <= 512, so 22p <= 528 and p = 24 (24 children, 23 keys). Check: 144 + 368 = 512. p = 25 would need 150 + 384 = 534, too big.",
@@ -229,7 +217,7 @@ T("ds11","DS",1,"B tree: structure and order calculation",[
  [["Compute the B tree order for block 512, key 9, record pointer 7, block pointer 6","6p + 16(p-1) <= 512 gives p = 24. Verify with 24 children and 23 keys: 144 + 368 = 512."],
   ["Block pointer vs record pointer?","Block pointer addresses a whole block (used to reach a child). Record pointer addresses one row: block number plus slot. It is slightly bigger."]]);
 
-T("ds12","DS",1,"B+ tree: structure, leaf and internal order, search cost",[
+T("ds12","DS",1,"Unit V: B+ tree - structure, leaf and internal order, search cost",[
  "All records (record pointers) live only in leaves; internal nodes hold keys and block pointers only, so fanout is larger and height is lower.",
  "Leaf nodes are linked by a next-leaf block pointer (logical order, not physical adjacency), so range queries need one descent plus a sequential walk.",
  "Leaf capacity n: n * (K + Pr) + Pb <= B (one next-leaf pointer). Same numbers: 16n + 6 <= 512 gives n = 31. Internal node: p * Pb + (p-1) * K <= B, so 6p + 9(p-1) <= 512 gives p = 34.",
@@ -239,7 +227,7 @@ T("ds12","DS",1,"B+ tree: structure, leaf and internal order, search cost",[
   ["Why is B+ tree height small?","Internal nodes have no record pointers, so more keys and children fit in one block. Large fanout means few levels, hence few disk reads."],
   ["Why is a B+ tree better for range queries?","Search the first key once, then follow next-leaf pointers over sorted leaves. A B tree has records at all levels, so it needs repeated up-and-down traversal."]]);
 
-T("ds13","DS",1,"B and B+ tree insertion and deletion",[
+T("ds13","DS",1,"Unit V: B and B+ tree insertion and deletion",[
  "Insert (order 4, max 3 keys): node 10, 20, 30 plus 25 overflows. B tree: middle key 20 moves up and leaves the lower level; children 10 and 25, 30. B+ tree: leaves become (10, 20) and (25, 30); a copy of 25 goes up to the parent; the leaves stay linked. Always state your split rule.",
  "Reason: in a B tree a key carries its record pointer, so moving it up moves the record. In a B+ tree records stay in leaves, so the parent key is only a signpost (a copy).",
  "Delete from a B+ tree always starts at a leaf. If the leaf falls below minimum: first borrow from a sibling that has more than the minimum (redistribution, update the parent key); only if the sibling is exactly at minimum, merge the two leaves and remove one key from the parent. The shortage can propagate upwards.",
@@ -248,7 +236,7 @@ T("ds13","DS",1,"B and B+ tree insertion and deletion",[
   ["Borrow or merge first, and when?","Borrow first because it changes only one key and the parent separator. Merge only when the sibling has exactly the minimum, because merging removes a node and can ripple upwards."],
   ["Sibling has 3 keys (10, 20, 35), minimum is 2, and the other leaf has 1 key: borrow or merge?","Borrow: the sibling has one spare key. Its largest key moves to the front of the short leaf and the parent separator is updated."]]);
 
-T("ds14","DS",2,"Hashing for files: static and extendable hashing",[
+T("ds14","DS",2,"Unit V: Hashing for files - static and extendable hashing",[
  "Bucket: unit of disk storage, usually one block; hash function maps a key to a bucket number (for example key mod number of buckets).",
  "Static hashing: number of buckets fixed; overflow handled by chaining overflow buckets. Overflow causes: too few buckets, and skew (many records with the same key, or a hash function that spreads unevenly).",
  "Choosing buckets: records divided by bucket capacity, plus about 20 percent (fudge factor). Example: 10000 records, 100 per bucket gives 100, so use about 120.",
@@ -258,45 +246,6 @@ T("ds14","DS",2,"Hashing for files: static and extendable hashing",[
   ["Is hashing only theory?","No: Python dict, Java HashMap, hash joins, consistent hashing (Cassandra, DynamoDB). For disk indexes, B+ trees dominate because of range queries."]]);
 
 
-T("al1","ALGO",2,"Asymptotics and recurrences",[
- "O, Omega, Theta definitions and common growth rates.",
- "Master theorem for T(n) = aT(n/b) + f(n); the basic form fails when f is not polynomially larger or smaller (for example n log n).",
- "Recursion tree and substitution method."],
- [["Solve T(n) = 2T(n/2) + n log n. Does the basic master theorem apply?","Not directly. Recursion tree: log n levels, level i costs about n * log(n / 2^i); the sum is Theta(n log squared n) (extended master theorem, case 2 with k = 1)."]]);
-T("al2","ALGO",2,"Sorting and the lower bound",[
- "Quicksort: expected O(n log n) with a random pivot, worst O(n squared); introsort falls back to heapsort.",
- "Merge sort: stable, O(n log n), O(n) extra space.",
- "Comparison lower bound Omega(n log n) via the decision tree with n! leaves.",
- "Counting, radix and bucket sort are not comparison based."],
- [["State and prove the comparison-sort lower bound","A decision tree that sorts n elements has at least n! leaves, so its height is at least log2(n!) = Theta(n log n) by Stirling's approximation."],
-  ["Why is quicksort the default despite O(n squared) worst case?","A randomised pivot gives expected O(n log n); small constants, in place, cache friendly; introsort guards against the worst case."]]);
-T("al3","ALGO",2,"Divide and conquer",[
- "Merge sort, Karatsuba O(n^1.585), Strassen O(n^2.81) (idea only).",
- "Closest pair O(n log n); median of medians gives O(n) selection.",
- "Write and solve the recurrence for each."]);
-T("al4","ALGO",3,"Greedy algorithms",[
- "Greedy-choice property plus optimal substructure; prove by exchange argument.",
- "Activity selection, Huffman, fractional knapsack, Kruskal and Prim.",
- "Greedy fails for 0/1 knapsack and general coin change."],
- [["Why does greedy work for fractional but not 0/1 knapsack?","Fractional: the exchange argument works because items can be split. 0/1: W=50 with (weight, value) = (10,60), (20,100), (30,120); greedy by ratio takes 10+20 for 160 but the optimum is 20+30 for 220."]]);
-T("al5","ALGO",3,"Dynamic programming",[
- "Define state, recurrence, base cases and evaluation order.",
- "LCS, edit distance, 0/1 knapsack, matrix-chain, LIS.",
- "Memoisation (top-down) versus tabulation (bottom-up); space optimisation.",
- "0/1 knapsack in O(nW) is pseudo-polynomial."],
- [["Knapsack is O(nW) by DP. Is it polynomial? Then why is it NP-complete?","W is a number: its input size is log W bits, so O(nW) is exponential in the input length (pseudo-polynomial). The decision version is NP-complete."]]);
-T("al6","ALGO",4,"Graph traversal, topological sort, SCC",[
- "BFS gives shortest paths in unweighted graphs; DFS edge types and timestamps.",
- "Topological sort for DAGs (DFS finish order or Kahn's algorithm).",
- "SCC by Kosaraju or Tarjan in O(V+E).",
- "Bipartite if and only if there is no odd cycle."],
- [["How do you test bipartiteness and how does it relate to odd cycles?","BFS 2-colouring; a conflicting edge closes an odd cycle. A graph is bipartite exactly when it has no odd cycle."]]);
-T("al7","ALGO",4,"Shortest paths and minimum spanning trees",[
- "Dijkstra O((V+E) log V) with a heap; needs non-negative weights.",
- "Bellman-Ford O(VE) detects negative cycles; Floyd-Warshall O(V cubed).",
- "Cut property gives the correctness of Prim and Kruskal."],
- [["Prove Dijkstra. Where does a negative edge break it?","Invariant: when a vertex is extracted its distance is final, because any other path to it passes through an unextracted vertex whose distance is at least as large. A later negative edge can reduce it and violates the invariant. Counter-example: s->a 2, s->b 3, b->a -2."],
-  ["Why does Kruskal produce an MST?","Cut property: the lightest edge crossing any cut is in some MST. Kruskal adds the lightest edge that does not form a cycle, which is the lightest edge across the cut between its two components."]]);
 T("ps1","PS",6,"Probability, conditional probability, Bayes",[
  "Axioms, total probability and Bayes theorem; independence versus mutual exclusivity.",
  "Base-rate fallacy; the frequency-tree method.",
@@ -395,7 +344,7 @@ T("dl3","AIML",12,"Transfer learning, attention, autoencoders, VAE, GAN",[
 /* ====== NEW / REWORKED TOPICS (GATE CS-IT and DA syllabus aligned) ====== */
 
 /* ---------- DATA STRUCTURES ---------- */
-T("ds15","DS",0,"Recursion (C): call stack, Tower of Hanoi, tail recursion",[
+T("ds15","DS",0,"Unit I: Recursion in C - call stack, Tower of Hanoi, tail recursion",[
  "Every recursive function needs a base case and a recursive case that moves towards it; each call adds a frame to the call stack, so space is O(depth).",
  "Tower of Hanoi with n disks needs 2^n - 1 moves: T(n) = 2T(n-1) + 1.",
  "Naive Fibonacci is O(2^n) because subproblems repeat; memoisation or iteration makes it O(n).",
@@ -403,7 +352,7 @@ T("ds15","DS",0,"Recursion (C): call stack, Tower of Hanoi, tail recursion",[
  [["Tower of Hanoi: moves for n disks and why?","Move n-1 disks aside, move the largest, move n-1 disks back: T(n) = 2T(n-1) + 1 with T(1) = 1 gives 2^n - 1."],
   ["Space complexity of a recursive function that walks a list of n nodes?","O(n) call-stack frames, even if no extra array is used. An iterative loop uses O(1)."]]);
 
-T("ds16","DS",0,"Arrays: representation, address calculation, sparse matrices",[
+T("ds16","DS",0,"Unit I: Arrays - representation, address calculation, sparse matrices",[
  "Index access is O(1) because elements are contiguous and equal in size: address = base + index * element size.",
  "Row-major address of A[i][j] = base + ((i - lb1) * columns + (j - lb2)) * size; column-major swaps the roles of rows and columns.",
  "Insert or delete in the middle is O(n) (shifting); at the end O(1) if space exists; at the start O(n).",
@@ -413,7 +362,7 @@ T("ds16","DS",0,"Arrays: representation, address calculation, sparse matrices",[
   ["Find the missing number from 1 to n+1 in O(n) time and O(1) space","Expected sum (n+1)(n+2)/2 minus the actual sum. Example: values 1, 2, 4, 5 from 1..5: 15 - 12 = 3."],
   ["Two numbers in a sorted array summing to a target","Left and right pointers: if the sum is small, move left right; if large, move right left. O(n) time, O(1) space. For an unsorted array use a hash set of seen values: O(n) time, O(n) space."]]);
 
-T("ds17","DS",0,"Stacks: operations, expression conversion, balanced brackets",[
+T("ds17","DS",0,"Unit I: Stacks - ADT, linked stack, infix to postfix, postfix evaluation",[
  "LIFO (also called FILO): push, pop, peek; overflow when full (array), underflow when empty.",
  "Infix to postfix with an operator stack and precedence: A + B * C becomes A B C * +. Postfix evaluation: push operands, on an operator pop two, apply, push the result.",
  "Balanced brackets: push each opening bracket; on a closing bracket pop and check it matches; a closing bracket on an empty stack means unbalanced; the stack must be empty at the end. O(n) time, O(n) space.",
@@ -423,7 +372,7 @@ T("ds17","DS",0,"Stacks: operations, expression conversion, balanced brackets",[
   ["What does amortised O(1) mean?","Total cost of a sequence divided by the number of operations; a guarantee on the whole sequence, with no randomness. One dequeue may cost O(n) but n enqueues plus n dequeues cost about 3n in total."],
   ["Convert A + B * C - D to postfix","A B C * + D -"]]);
 
-T("ds18","DS",1,"Queues: linear, circular, deque, priority queue",[
+T("ds18","DS",1,"Unit II: Queues - ADT, circular queue, deque, priority queue",[
  "FIFO: enqueue at rear, dequeue at front. In a plain array queue the rear reaches the end while the front part is empty, wasting space.",
  "Circular queue: rear = (rear + 1) mod max on enqueue, front = (front + 1) mod max on dequeue; both only move forward.",
  "Full test with one slot left empty: (rear + 1) mod max == front, so the array holds max - 1 elements. Empty: front == rear (or front = rear = -1 by the other convention, reset when the last element leaves).",
@@ -432,7 +381,7 @@ T("ds18","DS",1,"Queues: linear, circular, deque, priority queue",[
  [["Why is a circular queue better than a linear array queue?","Freed slots at the front are reused by wrapping the indices with mod max, so overflow happens only when the array is truly full."],
   ["How do you tell full from empty in a circular queue?","Keep one slot unused: full when (rear + 1) mod max == front, empty when front == rear. Or keep a count of elements."]]);
 
-T("ds19","DS",1,"Linked lists: singly, doubly, circular and classic problems",[
+T("ds19","DS",1,"Unit II: Singly linked lists - operations and classic problems",[
  "Singly: node has data and next; insert or delete at a known node O(1), search O(n). Doubly: prev and next, so deletion of a given node is O(1). Circular: last points to first.",
  "Reverse a list in one pass with three pointers previous, current, next: save next, point current to previous, advance both. O(n) time, O(1) space. The recursive version uses O(n) stack.",
  "Middle node in one pass: slow moves 1, fast moves 2; when fast reaches the end slow is at the middle. For 10, 20, 30, 40 slow stops at 30 (upper middle).",
@@ -442,7 +391,7 @@ T("ds19","DS",1,"Linked lists: singly, doubly, circular and classic problems",[
   ["Find the middle of a singly linked list in one pass","Slow and fast pointers from the head. When fast (or fast.next) is null, slow is at the middle. Time O(n), space O(1)."],
   ["Why does fast always meet slow inside a cycle?","Inside the cycle fast gains exactly one node per step on slow, so the gap drops by one each step and must hit zero; it cannot skip over slow."]]);
 
-T("ds20","DS",1,"Trees: traversals, threaded trees, expression trees, Huffman",[
+T("ds20","DS",1,"Unit III: Traversals, expression trees, threaded trees, Huffman",[
  "Terminology: root, leaf, height, depth, degree; full, complete and perfect binary trees. A full binary tree with n leaves has n - 1 internal nodes; level i has at most 2^i nodes.",
  "Traversals: preorder (root, left, right), inorder (left, root, right), postorder (left, right, root), level order with a queue. A tree is rebuilt from inorder plus preorder or postorder, not from preorder plus postorder alone in general.",
  "Threaded binary tree: null child pointers store the inorder predecessor or successor, so inorder traversal needs no stack or recursion.",
@@ -453,15 +402,6 @@ T("ds20","DS",1,"Trees: traversals, threaded trees, expression trees, Huffman",[
   ["Why is Huffman's algorithm correct?","Greedy choice: the two least frequent symbols can be siblings at the deepest level of some optimal tree, and merging them leaves a smaller problem of the same kind."]]);
 
 /* ---------- ALGORITHMS ---------- */
-T("al9","ALGO",2,"Searching: linear and binary search",[
- "Linear search O(n), works on any list. Binary search O(log n) needs a sorted array with O(1) random access, so it does not help on a linked list.",
- "Worst-case comparisons for n elements: about floor(log2 n) + 1; for n = 1000 about 10.",
- "Iterative binary search uses O(1) space, recursive uses O(log n) stack.",
- "Variants: first or last occurrence, search in a rotated sorted array, binary search on the answer."],
- [["Why can binary search not be used on a sorted linked list?","Reaching the middle itself costs O(n), so there is no gain over linear search."],
-  ["How many comparisons does binary search need for 1,000,000 elements in the worst case?","About 20, because 2^20 is about one million."]]);
-
-/* ---------- PROBABILITY AND STATISTICS ---------- */
 T("ps8","PS",5,"Counting: permutations, combinations, inclusion-exclusion",[
  "nPr = n! / (n-r)!, nCr = n! / (r! (n-r)!); arrangements with repeated items = n! / (n1! n2! ...).",
  "Stars and bars: non-negative integer solutions of x1 + ... + xk = n number C(n+k-1, k-1).",
@@ -574,6 +514,326 @@ T("rx14","RXAI",15,"Unit 5: Visualisation (heatmaps, PDP, activations) and XAI a
  "Judge explanations by faithfulness (deletion and insertion tests, sanity checks), not by whether they look plausible."],
  [["An explanation looks sensible to a doctor. Does that prove it is correct?","No: plausibility is not faithfulness. Test with deletion and insertion curves and model-randomisation sanity checks."],
   ["Give an XAI use in credit scoring","Reason codes for rejection (which features reduced the score), fairness audits across groups, and counterfactual advice such as 'reduce debt by X to be approved'."]]);
+
+
+/* ---------- ALGORITHMS (DAA syllabus, 5 units) ---------- */
+T("a1","ALGO",1,"Unit I: Introduction, rate of growth, types of analysis",[
+ "An algorithm is a finite sequence of unambiguous steps that takes input and produces output, with each step effective and the process terminating.",
+ "Common growth rates in increasing order: 1, log n, n, n log n, n^2, n^3, 2^n, n!. For large n the growth rate decides which algorithm wins, not the constant.",
+ "Types of analysis: worst case (upper bound, guarantee), best case, average case (needs an input distribution), and amortised (cost averaged over a sequence).",
+ "Count basic operations, not seconds: the result then does not depend on machine or language."],
+ [["Why do we usually quote the worst case?","It is a guarantee for every input, it is easy to compute, and for many algorithms it occurs often (for example searching for an absent key)."],
+  ["Rank n log n, 2^n, n^2, n!, log n","log n < n log n < n^2 < 2^n < n!."]]);
+
+T("a2","ALGO",1,"Unit I: Asymptotic notations (O, Omega, Theta)",[
+ "Big O is an upper bound: f(n) = O(g(n)) if f(n) <= c g(n) for all n >= n0. Omega is a lower bound, Theta is a tight bound (both O and Omega).",
+ "Little o and little omega are strict versions: f grows strictly slower or faster than g.",
+ "Rules: drop constants and lower-order terms; O(f) + O(g) = O(max); sum of nested loops multiplies.",
+ "Notation is not the same as case: you can say the worst case is Theta(n^2) and the best case is Theta(n)."],
+ [["Is 3n + 5 = O(n^2)? Is it Theta(n^2)?","Yes it is O(n^2) because O is only an upper bound, but it is not Theta(n^2); it is Theta(n)."],
+  ["Is 2^(n+1) = O(2^n)? Is 2^(2n) = O(2^n)?","First yes (constant factor 2). Second no, because 2^(2n) = 4^n grows faster."]]);
+
+T("a3","ALGO",2,"Unit I: Recurrences and the Master theorem",[
+ "Methods: substitution (guess and prove by induction), recursion tree (sum the cost per level), and the Master theorem.",
+ "Master theorem for T(n) = a T(n/b) + f(n) with n^(log_b a) as the watershed: if f is polynomially smaller the answer is Theta(n^(log_b a)); if equal, Theta(n^(log_b a) log n); if polynomially larger and the regularity condition holds, Theta(f(n)).",
+ "Examples: merge sort T(n) = 2T(n/2) + n gives Theta(n log n); binary search T(n) = T(n/2) + 1 gives Theta(log n); T(n) = 4T(n/2) + n gives Theta(n^2).",
+ "The theorem does not apply to subtraction forms such as T(n) = T(n-1) + n (use unrolling: Theta(n^2)) or when a is not a constant."],
+ [["Solve T(n) = 3T(n/2) + n","log_2 3 is about 1.585, f(n) = n is smaller, so T(n) = Theta(n^1.585) (case 1)."],
+  ["Solve T(n) = 2T(n/2) + n log n","Master theorem gap case: Theta(n log^2 n) by the extended case 2."]]);
+
+T("a4","ALGO",2,"Unit I: Tower of Hanoi and Fibonacci - solving the recurrences",[
+ "Tower of Hanoi: T(n) = 2T(n-1) + 1, T(1) = 1. Unrolling gives T(n) = 2^n - 1 moves, so the algorithm is Theta(2^n); the minimum is exactly 2^n - 1.",
+ "Naive recursive Fibonacci: T(n) = T(n-1) + T(n-2) + 1, which grows like phi^n with phi about 1.618, so O(2^n) as an upper bound and Theta(phi^n) exactly.",
+ "Improvements: memoisation or a bottom-up loop gives O(n) time; keeping only the last two values gives O(1) space; fast doubling or matrix power gives O(log n).",
+ "Characteristic equation method: F(n) = F(n-1) + F(n-2) has roots (1 +- sqrt 5)/2."],
+ [["Why is naive Fibonacci exponential?","The same subproblems are recomputed again and again; the recursion tree has about phi^n nodes."],
+  ["Moves needed for 5 disks and the unrolling idea","2^5 - 1 = 31. T(n) = 2T(n-1) + 1 = 4T(n-2) + 3 = ... = 2^(n-1) T(1) + (2^(n-1) - 1) = 2^n - 1."]]);
+
+T("a5","ALGO",3,"Unit I: Linear and binary search (iterative and recursive)",[
+ "Linear search is O(n) in the worst case and works on unsorted data; on sorted data you can stop early when the element exceeds the key, but it is still O(n).",
+ "Binary search needs a sorted array and O(1) random access. Compare with the middle and discard half: T(n) = T(n/2) + 1 = O(log n); iterative uses O(1) space, recursive O(log n) stack.",
+ "Worst-case comparisons are floor(log2 n) + 1; for n = 1000 about 10, for 10^6 about 20.",
+ "Use mid = low + (high - low) / 2 to avoid integer overflow."],
+ [["Why can binary search not be used on a sorted linked list efficiently?","Reaching the middle costs O(n), so the total is no better than linear search."],
+  ["Search a sorted array in which each element is repeated - find the first occurrence","On a match do not stop; record the index and keep searching the left half. O(log n)."]]);
+
+T("a6","ALGO",3,"Unit I: Exponential search",[
+ "Used for sorted or unbounded arrays. First find a range: test indices 1, 2, 4, 8, ... until the value exceeds the key; then run binary search in the last range.",
+ "Time O(log i) where i is the position of the key, so it is better than plain binary search when the key is near the start, and it works when the length is unknown.",
+ "Range finding takes O(log i) steps and binary search over a range of size about i also takes O(log i), so the total is O(log i)."],
+ [["When do you prefer exponential search to binary search?","When the array is huge or of unknown size (a stream) or the key is likely near the front; the cost depends on the key's position, not the array size."]]);
+
+T("a7","ALGO",4,"Unit II: Bubble, insertion and selection sort",[
+ "Bubble sort: repeatedly swap adjacent out-of-order items. Theta(n^2) worst case, O(n) best case with an early-exit flag; stable and in place.",
+ "Insertion sort: insert each item into the sorted prefix. Worst Theta(n^2), best Theta(n) (already sorted), stable, in place, online, and very good for small or nearly sorted inputs.",
+ "Selection sort: select the minimum and swap it to the front. Theta(n^2) comparisons always, but only n - 1 swaps at most; not stable in the usual swap form.",
+ "Insertion sort runs in O(n + I) where I is the number of inversions."],
+ [["Which of the three makes the fewest swaps?","Selection sort, at most n - 1 swaps; useful when writes are expensive."],
+  ["Why is insertion sort used inside hybrid sorts such as Timsort?","It is fast on small or nearly sorted blocks and has very low overhead."]]);
+
+T("a8","ALGO",4,"Unit II: Merge sort",[
+ "Divide the array in half, sort each half recursively, merge in linear time: T(n) = 2T(n/2) + n = Theta(n log n) in best, average and worst cases.",
+ "Needs O(n) extra space for the array version; it is stable if the merge takes from the left half on ties. For linked lists the merge can be done in O(1) extra space.",
+ "Number of comparisons is between about (n log n)/2 and n log n - n + 1.",
+ "Suitable for external sorting because it reads data sequentially."],
+ [["Why is merge sort stable and what breaks it?","Taking the left element on equal keys keeps the original order; taking the right one on ties breaks stability."],
+  ["Can merge sort be in place?","Not in the simple form; in-place merging exists but is complex and slower in practice."]]);
+
+T("a9","ALGO",5,"Unit II: Quick sort and randomized quick sort",[
+ "Partition around a pivot so smaller items go left and larger items go right, then sort both sides. Average and best Theta(n log n), worst Theta(n^2) when the pivot is always the minimum or maximum (for example sorted input with the first element as pivot).",
+ "Lomuto partition is simple; Hoare partition makes fewer swaps. In place, uses O(log n) stack on average (O(n) worst); not stable.",
+ "Randomized quick sort picks a random pivot, so no fixed input is bad: expected time O(n log n) for every input.",
+ "Recurrence for the worst case T(n) = T(n-1) + n; for the balanced case T(n) = 2T(n/2) + n; a 1:9 split still gives O(n log n)."],
+ [["Quick sort worst case input and how to avoid it","Already sorted or reverse sorted with the first or last element as the pivot. Use a random pivot or median-of-three."],
+  ["Why is quick sort often faster than merge sort in practice?","In place, good cache behaviour, small constants, even though the worst case is worse."]]);
+
+T("a10","ALGO",5,"Unit II: Heap and heap sort",[
+ "A binary heap is a complete binary tree stored in an array with the heap property. With 1-based indexing: parent i/2, children 2i and 2i + 1.",
+ "Build heap bottom-up is O(n), insert is O(log n) by sift up, extract max is O(log n) by swapping and heapify down, peek is O(1).",
+ "Heap sort: build a max heap, then n times swap the root to the end and heapify the shrinking heap. Theta(n log n) in all cases, in place, not stable.",
+ "A heap can be used for a priority queue, k largest elements (min heap of size k, O(n log k)), and merging sorted lists."],
+ [["Why is build heap O(n) and not O(n log n)?","Most nodes are near the bottom; the cost of heapify is the node's height, and the sum over heights of n / 2^(h+1) times h converges to O(n)."],
+  ["Why is heap sort not stable?","Swapping the root with the last element moves equal keys across each other."]]);
+
+T("a11","ALGO",6,"Unit II: Counting, radix and bucket sort",[
+ "Counting sort: keys are integers in 0..k. Count occurrences, prefix-sum, place from right to left. Theta(n + k) time and space; stable.",
+ "Radix sort: sort digit by digit from least significant using a stable sort (usually counting). Theta(d (n + k)) for d digits.",
+ "Bucket sort: spread uniformly distributed values over n buckets, sort each (insertion sort), concatenate. Expected O(n); worst O(n^2) if everything lands in one bucket.",
+ "They beat the n log n comparison lower bound because they do not compare keys; they need assumptions about the key range."],
+ [["Why must radix sort use a stable inner sort?","Ordering by a later digit must keep the earlier digit order for equal digits; otherwise the earlier work is destroyed."],
+  ["When is counting sort a bad choice?","When k is much larger than n, such as sorting 100 numbers up to 10^9; time and space O(n + k) blow up."]]);
+
+T("a12","ALGO",6,"Unit II: External sorting",[
+ "Used when data does not fit in RAM; the cost is measured in disk passes and I/O, not comparisons.",
+ "External merge sort: pass 0 sorts chunks that fit in memory (runs), then repeatedly k-way merge runs with a heap or tournament tree; with M memory pages, up to M - 1 way merge.",
+ "Number of passes is 1 + ceil(log_(M-1) (N / M)) for N pages; replacement selection can make runs about twice the memory size.",
+ "Used in database engines for ORDER BY, joins and index builds."],
+ [["Why merge sort and not quick sort for external data?","Merge sort accesses data sequentially, which suits disks; quick sort needs random access."],
+  ["How do you reduce the number of passes?","Larger memory, a higher merge fan-in, longer initial runs by replacement selection."]]);
+
+T("a13","ALGO",7,"Unit II: Classifying sorts - online, stable, in place and comparison",[
+ "Stable keeps the order of equal keys: bubble, insertion, merge, counting, radix are stable; selection, quick, heap are not (in the usual forms).",
+ "In place uses O(1) extra space (O(log n) stack is usually allowed): bubble, insertion, selection, quick, heap. Merge sort and counting sort are not.",
+ "Online means it can sort while data arrives: insertion sort is online.",
+ "Time comparison: worst-case n log n for merge and heap; quick is n^2 worst; swaps: selection at most n - 1, bubble up to n(n-1)/2; recursive: merge and quick; iterative: bubble, insertion, selection, heap (heapify can be iterative).",
+ "The comparison-sort lower bound is Omega(n log n) from the decision tree with n! leaves."],
+ [["Name a sort that is stable, in place and O(n^2) - and one that is O(n log n) but not stable","Insertion sort (or bubble); heap sort (or quick sort)."],
+  ["Prove the lower bound idea in one line","A decision tree with n! leaves has height at least log2(n!), which is Theta(n log n)."]]);
+
+T("a14","ALGO",8,"Unit III: Graph representations, BFS, DFS and their differences",[
+ "Adjacency matrix: O(V^2) space, edge test O(1), listing neighbours O(V). Adjacency list: O(V + E) space, edge test O(degree), best for sparse graphs.",
+ "BFS uses a queue, visits by levels, and gives shortest paths in unweighted graphs; O(V + E).",
+ "DFS uses a stack or recursion, goes deep first, and gives discovery and finish times; O(V + E); edge types: tree, back, forward, cross.",
+ "BFS space can be O(V) for wide graphs; DFS space O(depth). DFS is used for cycle detection, topological sort, SCC; BFS for shortest hops and level order."],
+ [["Which representation for a graph with 10^6 vertices and 5 x 10^6 edges?","Adjacency list: a matrix would need 10^12 entries."],
+  ["BFS vs DFS: one use case each","BFS: shortest path in an unweighted graph. DFS: topological ordering or finding strongly connected components."]]);
+
+T("a15","ALGO",8,"Unit III: Topological sort and finding a cycle in a graph",[
+ "Topological order exists only for a DAG: every edge u to v has u before v. Methods: DFS and output in reverse finishing time, or Kahn's algorithm with in-degrees and a queue. O(V + E).",
+ "Cycle in a directed graph: DFS finds a back edge (an edge to a vertex still on the recursion stack). If Kahn's algorithm cannot output all vertices, a cycle exists.",
+ "Cycle in an undirected graph: DFS finds an edge to an already visited vertex that is not the parent, or use union-find.",
+ "Applications: build order, course prerequisites, instruction scheduling."],
+ [["Can a graph have two valid topological orders?","Yes; whenever two vertices are not forced to be ordered, either may come first."],
+  ["How does Kahn's algorithm detect a cycle?","Repeatedly remove vertices of in-degree zero; if fewer than V vertices are removed, the remaining ones lie on cycles."]]);
+
+T("a16","ALGO",9,"Unit III: Disjoint-set data structures (union-find)",[
+ "Operations: make-set, find (representative), union (merge sets). Used for Kruskal, connected components and cycle detection in undirected graphs.",
+ "Union by rank (attach the shorter tree under the taller) plus path compression (point nodes directly to the root) gives amortised O(alpha(n)), the inverse Ackermann function, almost constant.",
+ "Union by rank alone gives O(log n) per find; path compression alone also O(log n) amortised.",
+ "Cycle test in an undirected graph: for each edge, if find(u) == find(v) then adding it makes a cycle; otherwise union."],
+ [["What does path compression do?","During find, every node on the path is attached directly to the root so later finds are shorter."],
+  ["Why union by rank?","It keeps the trees shallow, so the height never exceeds log n."]]);
+
+T("a17","ALGO",9,"Unit III: Strongly connected components",[
+ "An SCC is a maximal set of vertices where every vertex reaches every other in a directed graph. Contracting SCCs gives a DAG.",
+ "Kosaraju: DFS on G and record finish times; build the transpose graph G^T; DFS on G^T in decreasing finish time; each DFS tree is one SCC. Time O(V + E).",
+ "Tarjan: single DFS using discovery time, low-link values and a stack; a vertex with low == discovery is the root of an SCC.",
+ "Uses: compiler dependency analysis, 2-SAT, web graph structure."],
+ [["Why does Kosaraju use the transpose graph?","The vertex with the highest finish time lies in a source SCC; in G^T it can reach only its own SCC, so the DFS cannot leak into others."],
+  ["Are SCCs of G and of its transpose the same?","Yes, reversing all edges preserves mutual reachability."]]);
+
+T("a18","ALGO",10,"Unit III: Minimum spanning trees - Kruskal and Prim",[
+ "An MST connects all vertices with minimum total weight and V - 1 edges. Cut property: the lightest edge crossing any cut belongs to some MST; cycle property: the heaviest edge on a cycle is not needed.",
+ "Kruskal: sort edges and add each edge that does not form a cycle (union-find). O(E log E) = O(E log V).",
+ "Prim: grow one tree from a start vertex, always adding the lightest edge leaving the tree (min heap). O(E log V) with a binary heap, O(E + V log V) with a Fibonacci heap, O(V^2) with a matrix.",
+ "If all weights are distinct the MST is unique. Kruskal suits sparse graphs; Prim suits dense graphs."],
+ [["Is the MST path between two vertices the shortest path?","No; the MST minimises total weight, not distances between pairs."],
+  ["Kruskal vs Prim - how do you choose?","Sparse graph or edges already sorted: Kruskal. Dense graph or adjacency matrix: Prim."]]);
+
+T("a19","ALGO",10,"Unit III: Single-source shortest paths - Dijkstra and Bellman-Ford",[
+ "Dijkstra (greedy): repeatedly finalise the closest unvisited vertex and relax its edges. Needs non-negative weights. O((V + E) log V) with a binary heap, O(V^2) with an array.",
+ "Bellman-Ford (dynamic programming): relax all edges V - 1 times; a further successful relaxation proves a negative cycle reachable from the source. O(VE).",
+ "Negative edges: Bellman-Ford handles them; Dijkstra can give wrong answers because a finalised vertex may later improve. Negative cycle: shortest path undefined, Bellman-Ford detects it.",
+ "Similarity: both use relaxation; difference: greedy order versus repeated passes; Dijkstra is faster, Bellman-Ford more general."],
+ [["Give a tiny counterexample for Dijkstra with a negative edge","Edges S to A = 2, S to B = 5, B to A = -4. Dijkstra finalises A at 2, but the real shortest distance to A is 1 via B."],
+  ["Why V - 1 passes in Bellman-Ford?","A shortest path has at most V - 1 edges, and each pass fixes at least one more edge of every shortest path."]]);
+
+T("a20","ALGO",11,"Unit III: All-pairs shortest paths - Floyd-Warshall",[
+ "Dynamic programming over intermediate vertices: d_k[i][j] = min(d_(k-1)[i][j], d_(k-1)[i][k] + d_(k-1)[k][j]). Three nested loops with k outermost, O(V^3) time, O(V^2) space.",
+ "Works with negative edges but not negative cycles; a negative value on the diagonal reveals a negative cycle.",
+ "Also computes transitive closure (Warshall) with boolean OR and AND.",
+ "For sparse graphs, running Dijkstra from each vertex (O(V E log V)) can be faster; Johnson's algorithm reweights to allow that with negative edges."],
+ [["Why must the loop over k be the outermost loop?","d_k must be computed fully from d_(k-1) for all pairs before the next intermediate vertex is allowed."],
+  ["Complexity for V = 400?","About 400^3 = 6.4 x 10^7 operations, fine in a second."]]);
+
+T("a21","ALGO",12,"Unit IV: Greedy - optimal substructure, activity selection, job sequencing",[
+ "A greedy algorithm builds a solution by making the locally best choice. It works when the problem has the greedy-choice property and optimal substructure; prove it with an exchange argument.",
+ "Activity selection: sort by finish time and pick every activity that starts after the last chosen finish. O(n log n); maximises the count.",
+ "Job sequencing with deadlines and profits: sort by profit descending, place each job in the latest free slot at or before its deadline (use union-find to speed up). O(n^2) simple, near O(n log n) with union-find.",
+ "Greedy fails on 0/1 knapsack and on coin change with arbitrary denominations."],
+ [["Why sort activities by finish time and not by duration or start time?","Finishing earliest leaves the most room for the rest; an exchange argument shows some optimum contains the earliest-finishing activity."],
+  ["Coin change greedy counter-example","Coins 1, 3, 4 and amount 6: greedy gives 4 + 1 + 1 (3 coins) but the optimum is 3 + 3 (2 coins)."]]);
+
+T("a22","ALGO",12,"Unit IV: Huffman codes and fractional knapsack",[
+ "Huffman: repeatedly merge the two least frequent nodes with a min heap; left edge 0, right edge 1; frequent symbols get short prefix-free codes. O(n log n); optimal among prefix codes.",
+ "Example: frequencies 5, 9, 12, 13, 16, 45 merge into 14, 25, 30, 55, 100; the symbol with 45 gets a 1-bit code; weighted cost is the sum of internal node weights.",
+ "Fractional knapsack: sort items by value per weight and take as much as possible; the last item may be split. O(n log n); optimal by greedy.",
+ "The 0/1 version cannot be solved by this greedy rule and needs dynamic programming."],
+ [["Why is Huffman's code prefix-free?","Symbols are only at leaves, so no codeword is the prefix of another and decoding is unambiguous."],
+  ["Fractional knapsack: capacity 50, items (value, weight) = (60, 10), (100, 20), (120, 30)","Ratios 6, 5, 4: take the first two fully (weight 30, value 160) and 20 of the third (value 80). Total 240."]]);
+
+T("a23","ALGO",13,"Unit IV: Dynamic programming basics - substructure, tabulation vs memoisation",[
+ "Use DP when the problem has optimal substructure and overlapping subproblems, so each distinct subproblem is solved once and stored.",
+ "Memoisation is top-down recursion with a cache (computes only needed states, recursion overhead). Tabulation is bottom-up iteration over a table (no recursion, easy space optimisation).",
+ "Steps: define the state, write the recurrence, give the base cases, choose the order, then read the answer and optionally rebuild the solution.",
+ "Fibonacci: naive Theta(phi^n); with memoisation or a table O(n) time; with two variables O(1) space."],
+ [["Greedy vs DP - when which?","Greedy when a local choice is provably safe (exchange argument). DP when choices interact and you must compare alternatives, using stored subproblems."],
+  ["Divide and conquer vs DP","Divide and conquer has independent subproblems (merge sort); DP has overlapping subproblems that are reused."]]);
+
+T("a24","ALGO",13,"Unit IV: 0/1 knapsack",[
+ "State: K[i][w] = best value using the first i items with capacity w. Recurrence: K[i][w] = max(K[i-1][w], v_i + K[i-1][w - w_i]) if w_i <= w, else K[i-1][w].",
+ "Time and space O(nW); with a 1-D array filled with w descending, space O(W).",
+ "O(nW) is pseudo-polynomial: it is polynomial in the value of W, not in the number of bits of W, so the problem is NP-hard.",
+ "Recover the chosen items by walking back through the table."],
+ [["Why loop w downwards in the 1-D version?","Going down ensures each item is used at most once; going up would allow the item again (unbounded knapsack)."],
+  ["Capacity 5, items (w, v) = (2, 3), (3, 4), (4, 5), (5, 6)","Best is items 1 and 2: weight 5, value 7."]]);
+
+T("a25","ALGO",14,"Unit IV: Longest common subsequence and longest increasing subsequence",[
+ "LCS: L[i][j] = L[i-1][j-1] + 1 if X_i = Y_j, else max(L[i-1][j], L[i][j-1]). O(mn) time and space; O(min(m, n)) space if only the length is needed.",
+ "A subsequence need not be contiguous; a substring must be. Applications: diff tools, DNA alignment, edit distance (similar table).",
+ "LIS in O(n^2): L[i] = 1 + max L[j] for j < i with a_j < a_i. In O(n log n): keep a tails array and binary search the place for each element.",
+ "LIS of a sequence equals the LCS of the sequence and its sorted copy (strictly increasing, distinct values)."],
+ [["LCS of ABCBDAB and BDCABA","Length 4, for example BCBA."],
+  ["Why does the O(n log n) LIS work?","tails[k] stores the smallest possible last value of an increasing subsequence of length k + 1; it stays sorted, so binary search finds where to place each new element."]]);
+
+T("a26","ALGO",14,"Unit IV: Matrix chain multiplication",[
+ "Goal: choose the parenthesisation that minimises scalar multiplications; matrix multiplication is associative, so the answer is the same but the cost differs.",
+ "State m[i][j] = min over k of m[i][k] + m[k+1][j] + p_(i-1) p_k p_j, with m[i][i] = 0. Fill by increasing chain length. O(n^3) time, O(n^2) space.",
+ "Example: dimensions 10 x 30, 30 x 5, 5 x 60: (AB)C costs 1500 + 3000 = 4500; A(BC) costs 9000 + 18000 = 27000.",
+ "The number of parenthesisations is the Catalan number, exponential, so brute force is infeasible."],
+ [["Dimensions array p for matrices A (10x30), B (30x5), C (5x60)","p = 10, 30, 5, 60; best order (AB)C with 4500 multiplications."],
+  ["Why is the DP O(n^3)?","There are O(n^2) cells and each tries up to n split points."]]);
+
+T("ds3","ALGO",15,"Unit V: Hashing - hash functions, collisions, chaining",[
+ "A hash table maps a key to an index by a hash function; expected O(1) search, insert and delete under good hashing. Load factor alpha = n / m.",
+ "Good hash function: fast, uniform, deterministic. Methods: division (k mod m, m prime and not near a power of 2), multiplication method, universal hashing for adversarial inputs.",
+ "Collision: two keys, same slot. Chaining stores a linked list per slot: expected search O(1 + alpha), unsuccessful and successful; worst case O(n).",
+ "Rehash and double the table when alpha crosses about 0.75; this gives amortised O(1) insertion."],
+ [["A hash table degrades to O(n). Causes and fixes","Bad hash function or adversarial keys, or too high a load factor. Fix: better or universal hashing, resizing, tree buckets."],
+  ["Why choose m prime in the division method?","It spreads keys with common factors or patterns more evenly across slots."]]);
+
+T("a28","ALGO",15,"Unit V: Open addressing - linear, quadratic, double hashing",[
+ "All elements live in the table; on a collision probe a sequence of slots. Needs alpha <= 1; delete needs tombstones.",
+ "Linear probing: h(k, i) = (h(k) + i) mod m. Simple and cache friendly but suffers primary clustering (long runs).",
+ "Quadratic probing: h(k) + c1 i + c2 i^2; removes primary clustering but has secondary clustering (same start gives the same sequence), and may not reach all slots unless m and constants are chosen well.",
+ "Double hashing: h(k, i) = (h1(k) + i h2(k)) mod m with h2(k) coprime to m; closest to uniform hashing, least clustering.",
+ "Expected probes for an unsuccessful search about 1 / (1 - alpha)."],
+ [["Insert 10, 22, 31, 4, 15 into a table of size 11 with linear probing","Slots: 10 -> 10; 22 -> 0; 31 -> 9; 4 -> 4; 15 -> 4 is taken so 5. Table: 0:22, 4:4, 5:15, 9:31, 10:10."],
+  ["Why not just delete a key by clearing the slot in open addressing?","It breaks probe chains: later searches stop at the empty slot and miss keys that were placed beyond it. Mark the slot as deleted instead."]]);
+
+T("a29","ALGO",16,"Unit V: String matching - naive and Rabin-Karp",[
+ "Naive: slide the pattern over the text and compare. O(nm) worst case (for example text aaaa...a and pattern aaab), O(n) typical.",
+ "Rabin-Karp: compare rolling hashes of the pattern and each text window, verify on a hash match. Expected O(n + m), worst O(nm) with many spurious hits.",
+ "Rolling hash: h(next) = (d (h - t[s] * d^(m-1)) + t[s+m]) mod q; choose a large prime q to reduce false matches.",
+ "Rabin-Karp extends easily to multiple patterns and 2-D matching."],
+ [["Why verify after a hash match in Rabin-Karp?","Different strings can have the same hash (spurious hit), so characters must be compared to confirm."],
+  ["Worst case input for naive matching","Text of all a and pattern a...ab: each window matches m - 1 characters before failing."]]);
+
+T("a30","ALGO",16,"Unit V: Knuth-Morris-Pratt and Trie",[
+ "KMP never moves the text pointer backwards. The prefix function (failure table) lps[i] stores the length of the longest proper prefix of the pattern that is also a suffix of the first i + 1 characters.",
+ "On a mismatch, shift the pattern using lps instead of restarting. Preprocessing O(m), matching O(n), total O(n + m), worst case too.",
+ "Trie (prefix tree): each edge is a character, a path spells a string. Insert and search in O(L) for a word of length L, independent of the number of words; memory O(total characters x alphabet) for array children.",
+ "Trie uses: autocomplete, spell check, IP routing (longest prefix match), dictionary lookup."],
+ [["lps array for ABABCABAB","0, 0, 1, 2, 0, 1, 2, 3, 4."],
+  ["Trie vs hash table for a dictionary","Trie gives prefix queries and ordered traversal and has no collisions, but uses more memory; a hash table is smaller and faster for exact lookups only."]]);
+
+T("a31","ALGO",17,"Unit V: NP-completeness - P, NP, NP-complete, NP-hard, subset-sum, TSP",[
+ "P: decidable in polynomial time. NP: a given solution (certificate) can be verified in polynomial time. P is a subset of NP; whether P = NP is open.",
+ "NP-hard: at least as hard as every problem in NP (every NP problem reduces to it in polynomial time). NP-complete: both in NP and NP-hard. Solving one NP-complete problem in polynomial time would solve all.",
+ "Proving NP-completeness: show membership in NP, then reduce a known NP-complete problem to it in polynomial time (for example SAT to 3-SAT to subset-sum or clique).",
+ "Subset-sum: is there a subset with sum exactly T? NP-complete; the DP runs in O(nT), pseudo-polynomial. Travelling salesman: the decision version (is there a tour of cost at most k?) is NP-complete; the optimisation version is NP-hard.",
+ "In practice use approximation (for example 2-approximation for metric TSP), heuristics, or DP with bitmasks O(n^2 2^n)."],
+ [["Difference between NP-hard and NP-complete","NP-complete problems are NP-hard and also lie in NP (verifiable in polynomial time); NP-hard problems need not be in NP (for example the halting problem)."],
+  ["Is subset-sum with DP O(nT) a polynomial-time algorithm?","No; it is pseudo-polynomial because T is exponential in the number of bits used to write it."]]);
+
+
+/* ---------- DATA STRUCTURES (TCS302 units) ---------- */
+T("n1","DS",0,"Unit I: Introduction, ADT, data organisation and operations",[
+ "Data structure: a way of organising data so that operations on it are efficient. Terms: data, entity, field, record, file, key.",
+ "Classification: primitive (int, char) versus non-primitive; linear (array, stack, queue, list) versus non-linear (tree, graph); static versus dynamic.",
+ "Operations: traversing, searching, insertion, deletion, sorting, merging.",
+ "Abstract data type: a set of values plus operations defined by behaviour, hiding the implementation. Example: the stack ADT can be implemented by an array or a linked list."],
+ [["What is an ADT and why use one?","It separates what operations do from how they are implemented, so the implementation can change without breaking users of it."],
+  ["Linear versus non-linear data structure","Linear: elements form a sequence, each has at most one successor (array, list, stack, queue). Non-linear: an element can be linked to many (tree, graph)."]]);
+
+T("n2","DS",0,"Unit I: Pointers, structures and dynamic memory allocation in C",[
+ "A pointer stores an address: int *p = &x; *p reads or writes x; p + 1 moves by sizeof(int) bytes; a[i] is the same as *(a + i).",
+ "struct groups fields; a self-referential struct (struct node { int data; struct node *next; }) is the base of every linked structure; access with -> on a pointer.",
+ "Dynamic memory: malloc(size) returns uninitialised heap memory, calloc(n, size) zeroes it, realloc resizes, free releases. Always check for NULL.",
+ "Common bugs: memory leak (no free), dangling pointer (use after free), double free, buffer overflow, uninitialised pointer."],
+ [["malloc versus calloc","malloc takes the total bytes and leaves the memory uninitialised; calloc takes count and size and sets all bytes to zero."],
+  ["What is a dangling pointer and how do you avoid it?","A pointer to memory that has been freed. Set the pointer to NULL after free and never use it afterwards."]]);
+
+T("n3","DS",1,"Unit I: Algorithm complexity - time, space and time-space trade-off",[
+ "Time complexity counts basic operations as a function of input size n; space complexity counts extra memory (auxiliary space) beyond the input.",
+ "Loop analysis: a single loop up to n is O(n); nested loops multiply; a loop that halves or doubles the variable is O(log n).",
+ "Time-space trade-off: using more memory to save time (lookup table, memoisation, hash index) or less memory at the cost of time (recompute, in-place algorithms).",
+ "Best, average and worst cases; for searching an unsorted array: best O(1), worst O(n)."],
+ [["Complexity of: for (i = 1; i < n; i *= 2) { ... }","The loop variable doubles, so it runs about log2 n times: O(log n)."],
+  ["Give a time-space trade-off example","Precomputing a Fibonacci table: extra O(n) space turns an exponential recursion into O(n) time."]]);
+
+T("n4","DS",3,"Unit II: Doubly linked lists, header lists, polynomials, generalised lists",[
+ "Doubly linked list: each node has prev, data and next; deletion of a known node and backward traversal are O(1); costs an extra pointer per node. Circular lists make the last node point to the first.",
+ "Header list: a special header node at the front (grounded or circular) removes special cases for insertion and deletion at the beginning.",
+ "Linked list in arrays: arrays INFO and LINK with a free list, used when pointers are unavailable.",
+ "Polynomial representation: each node stores coefficient and exponent in decreasing exponent order; addition is a merge that adds coefficients of equal exponents, O(m + n).",
+ "Generalised linked list: a node's data may itself be a list (a tag field tells which); used for nested structures."],
+ [["Add 3x^2 + 2x + 1 and 4x^2 + 5 with linked lists","Merge by exponent: x^2: 3 + 4 = 7; x: 2; constant: 1 + 5 = 6. Result 7x^2 + 2x + 6."],
+  ["Why use a header node?","The list is never empty (the header always exists), so insert and delete at the front need no special case."]]);
+
+T("n5","DS",5,"Unit III: Tree terminology, binary trees, complete and extended, representations",[
+ "Terms: root, parent, child, sibling, leaf, degree, level, height, depth, path, subtree, forest.",
+ "Binary tree: each node has at most two children. Maximum nodes at level i is 2^i; maximum nodes in height h is 2^(h+1) - 1; a binary tree with n leaves has n - 1 nodes of degree 2.",
+ "Complete binary tree: all levels full except possibly the last, which is filled left to right. Extended (2-tree): every node has 0 or 2 children, with external nodes added in place of null pointers.",
+ "Array representation (index i: children 2i and 2i + 1 for 1-based): compact for complete trees, wasteful for skewed ones. Linked representation: left, data and right pointers.",
+ "Applications: hierarchies, expression parsing, searching, priority queues, Huffman codes."],
+ [["A binary tree has 20 leaves. How many nodes of degree 2?","19, because the number of degree-2 nodes is leaves minus one."],
+  ["Maximum number of nodes in a binary tree of height 4 (root at height 0)","2^5 - 1 = 31."]]);
+
+T("n6","DS",7,"Unit IV: Sorting terminology, stability and practical internal sorting",[
+ "Internal sorting keeps all data in memory; external sorting uses disk. Sorting by a key: records are rearranged by one field of the record.",
+ "Stability: equal keys keep their original order. It matters when sorting on several keys one after another (sort by name, then stably by department).",
+ "Practical considerations: for large records sort an array of pointers or indices, not the records; choose by size, how sorted the data already is, memory, stability, worst-case guarantee.",
+ "Rules of thumb: small or nearly sorted data - insertion sort; guaranteed n log n and stable - merge sort; in place and fast on average - quick sort; guaranteed n log n in place - heap sort.",
+ "The algorithms themselves (insertion, bubble, quick, merge, heap) are in the Algorithms tab."],
+ [["Why sort pointers instead of large records?","Swapping pointers costs the same however big the record is, so far less data is moved."],
+  ["Sort by department, then by name within each department using two passes: how?","Sort by name first, then use a stable sort on department so the name order is preserved inside each department."]]);
+
+T("n7","DS",10,"Unit V: Graph terminology, representations, bipartite check, BFS and DFS",[
+ "Terms: vertex, edge, directed and undirected, weighted, degree (in and out), path, cycle, connected, complete, tree as an acyclic connected graph; a graph with V vertices and E edges.",
+ "Adjacency matrix O(V^2) space; adjacency list O(V + E) space; choose the list for sparse graphs.",
+ "Bipartite check: BFS or DFS and colour with two colours; if an edge joins two vertices of the same colour, the graph has an odd cycle and is not bipartite. O(V + E).",
+ "BFS (queue) explores level by level; DFS (stack or recursion) goes deep and then backtracks; both O(V + E) with lists; implement visited[] to avoid repeats."],
+ [["How does colouring detect that a graph is not bipartite?","If a neighbour already has the same colour as the current vertex, an odd cycle exists, so two colours cannot work."],
+  ["Which traversal gives the shortest path in an unweighted graph?","BFS, because it reaches vertices in order of increasing number of edges."]]);
+
+T("n8","DS",11,"Unit V: Minimum spanning trees - Kruskal and Prim",[
+ "A spanning tree connects all V vertices with V - 1 edges; an MST has minimum total weight.",
+ "Kruskal: sort edges by weight and add an edge if it joins two different components (check with union-find). O(E log E).",
+ "Prim: start from any vertex and repeatedly add the cheapest edge connecting the tree to a new vertex. O(V^2) with a matrix, O(E log V) with a heap.",
+ "Cut and cycle properties justify both; the MST is unique when all edge weights are distinct."],
+ [["Kruskal on edges (A-B 1), (B-C 3), (A-C 2), (C-D 4)","Pick A-B 1, A-C 2, skip B-C (cycle), pick C-D 4. Total weight 7."],
+  ["Why does Kruskal need union-find?","To test quickly whether the two ends of an edge are already connected, so adding it would make a cycle."]]);
 
 /* ===== PART B topics: thesis and research (planned days 0-17 index; B topics spread) ===== */
 /* Obj 1 = crop discrimination (organic vs conventional); Obj 2 = SOC transferability; Obj 3 = SpectraGeni; Obj 4 = spectral knowledge engineering + domain adaptation */
@@ -778,15 +1038,15 @@ const SHORT = { DS: "DS", ALGO: "Algo", PS: "P&S", RXAI: "RXAI", AIML: "AI/ML", 
 const STAT = ["Not started", "Learning", "Covered", "Revised"];
 /* order of topics inside each subject, and the day range each subject is spread over (0 = 29 Nov, 17 = 16 Dec) */
 const ORDER = {
-  DS: ["ds15", "ds16", "ds17", "ds18", "ds19", "ds20", "ds4", "ds5", "ds6", "ds8", "ds9", "ds10", "ds11", "ds12", "ds13", "ds14"],
-  ALGO: ["al1", "ds2", "al9", "al2", "ds3", "al3", "al4", "al5", "al6", "al7"],
+  DS: ["n1", "n2", "n3", "ds16", "ds17", "ds15", "ds18", "ds19", "n4", "n5", "ds20", "n6", "ds4", "ds5", "ds8", "ds9", "ds10", "ds11", "ds12", "ds13", "ds14", "n7", "ds6", "n8"],
+  ALGO: ["a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10", "a11", "a12", "a13", "a14", "a15", "a16", "a17", "a18", "a19", "a20", "a21", "a22", "a23", "a24", "a25", "a26", "ds3", "a28", "a29", "a30", "a31"],
   PS: ["ps8", "ps9", "ps1", "ps2", "ps3", "ps10", "ps4", "ps6"],
   RXAI: ["rx6", "rx7", "rx8", "rx9", "rx10", "rx11", "rx12", "rx13", "rx14"],
   AIML: ["ai1", "ai2", "ai3", "ai4", "ml1", "ml2", "ml3", "ml8", "ml4", "ml5", "ml6", "ml7", "dl1", "dl2", "dl3"],
   THESIS: ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "b9", "b10", "b11", "b12", "b13", "b14", "b15", "b16", "b17", "b18", "b19"],
   RESEARCH: ["r1", "r2", "r3", "r4"]
 };
-const RANGE = { DS: [0, 4], ALGO: [2, 7], PS: [5, 8], AIML: [7, 12], RXAI: [11, 14], THESIS: [0, 13], RESEARCH: [13, 15] };
+const RANGE = { DS: [0, 12], ALGO: [1, 15], PS: [5, 8], AIML: [7, 12], RXAI: [11, 14], THESIS: [0, 13], RESEARCH: [13, 15] };
 (function arrange() {
   const by = {}; TOPICS.forEach(t => by[t.id] = t);
   const out = [];
@@ -988,7 +1248,6 @@ function rData() {
     '<div class="row"><button data-act="exp">Export progress.json</button><label class="chip" style="cursor:pointer">Import<input type="file" accept=".json" id="impF" style="display:none"></label></div><p class="status" id="stat">' + statusText() + '</p></div>' +
     '<div class="card"><h2>Cloud sync (laptop and phone)</h2><p style="font-size:.9rem;text-align:justify">Enter your secret sync code once on each device. After that every tick saves to the cloud automatically and loads when you open the page. Keep the code private.</p><div class="row"><input type="password" id="syncIn" placeholder="Sync code" value="' + esc(getCode()) + '" style="flex:1"><button data-act="synccode">Save code</button></div><p class="status">' + (getCode() ? "Code saved on this device." : "No code yet: cloud sync is off.") + '</p></div>' +
     '<div class="card"><h2>Save into a folder (desktop Chrome / Edge)</h2>' + (fs ? '<p style="font-size:.9rem;text-align:justify">Choose the folder that holds this page. A progress.json file is kept up to date inside it.</p><div class="row"><button data-act="dir">Choose folder</button>' + (folderState === "need" ? '<button data-act="recon" class="alt">Reconnect</button>' : "") + '</div><p class="status">Folder: ' + (folderState === "ok" ? "connected" : folderState === "need" ? "needs permission again" : "not connected") + '</p>' : '<p class="note">This browser cannot write to folders (phones and Firefox). Use export and import instead.</p>') + '</div>' +
-    // '<div class="card"><h2>Hosting on GitHub Pages</h2><p style="font-size:.9rem;text-align:justify">Upload index.html to a repository and enable Pages. With the sync code entered, all your devices share the same progress.</p></div>' +
     '<div class="card"><h2>Reset</h2><button class="danger" data-act="reset">Erase all progress</button></div>';
 }
 

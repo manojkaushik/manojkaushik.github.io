@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Verified directory of CSE, AI/ML/Data Science, Civil and Environmental departments, schools and centres across all 23 IITs.">
+<title>IIT Academic Units Directory · CSE · AI/DS · Civil · Environmental</title>
+<style>
+:root{--ink:#16233a;--muted:#5f6f86;--line:#e3e8ef;--bg:#f6f8fb;--head:#0f2a44;--blue:#17558a;
+--d:#1f6feb;--s:#8a3ffc;--c:#0f8a5f;--l:#b26a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--head);color:#fff;padding:14px 16px 12px}
+.wrap{max-width:1500px;margin:0 auto}
+h1{font-size:clamp(19px,2.6vw,25px);margin:0 0 3px;font-weight:700;letter-spacing:-.01em}
+.sub{margin:0;color:#c9d8e8;font-size:13px}
+main{padding:14px 12px 26px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.tools input,.tools select{font:inherit;padding:8px 10px;border:1px solid #c8d2df;border-radius:8px;background:#fff;color:var(--ink)}
+#q{flex:1 1 300px;min-width:200px}
+.count{margin-left:auto;color:var(--muted);font-size:12.5px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{font:inherit;font-size:12px;padding:4px 10px;border:1px solid #c8d2df;border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.info{position:relative;flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid #c8d2df;border-radius:8px;background:#fff;color:#b26a00;font-size:16px;cursor:help;user-select:none}
+.info:hover,.info:focus{border-color:var(--blue);outline:none}
+.pop{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:10;width:min(360px,88vw);padding:10px 12px;background:#fff;border:1px solid #c8d2df;border-radius:9px;box-shadow:0 8px 24px rgba(15,42,68,.18);font-size:12px;line-height:1.5;color:var(--muted);cursor:auto;text-align:left}
+.pop::before{content:"";position:absolute;right:0;left:0;top:-8px;height:8px}
+.info:hover .pop,.info:focus-within .pop{display:block}
+.pop>span{display:block;margin:0 0 5px}.pop>span:last-child{margin:0}
+.pop b{color:var(--ink);font-weight:600}
+.tablebox{background:#fff;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:1180px}
+th,td{text-align:left;vertical-align:top;padding:7px 9px;border-bottom:1px solid var(--line)}
+thead th{position:sticky;top:0;z-index:3;box-shadow:0 1px 0 var(--line);background:#eef2f7;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#475569;white-space:nowrap}
+tbody tr:hover{background:#fafcff}
+td.iit{font-weight:650;white-space:normal;overflow-wrap:break-word;width:165px;min-width:165px;max-width:165px;position:sticky;left:0;background:#fff;z-index:1}
+tbody tr:hover td.iit{background:#fafcff}
+td.iit small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+td.iit .reg{display:inline-block;margin-top:2px;font-size:10.5px;font-weight:500;color:#475569;background:#eef2f7;border-radius:4px;padding:0 5px}
+.u{display:flex;align-items:flex-start;gap:5px;margin:0 0 4px;line-height:1.3}
+.u:last-child{margin-bottom:0}
+a{color:var(--blue);text-decoration:none;font-weight:550}
+a:hover{text-decoration:underline}
+a:focus-visible,.chip:focus-visible{outline:2px solid #f59e0b;outline-offset:1px}
+.b{flex:none;display:inline-grid;place-items:center;width:17px;height:17px;border-radius:4px;font-size:10px;font-weight:700;color:#fff;margin-top:1px}
+.b{cursor:help}.b:hover,.b:focus{outline:2px solid #f59e0b;outline-offset:1px}
+#cp{position:absolute;z-index:20;display:none;width:min(380px,92vw);padding:10px 12px;background:#fff;border:1px solid #c8d2df;border-radius:9px;box-shadow:0 10px 28px rgba(15,42,68,.22);font-size:12.5px;line-height:1.45}
+#cp h4{margin:0 0 6px;font-size:13px;color:var(--ink);display:flex;gap:6px;align-items:flex-start}
+#cp h5{margin:8px 0 3px;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+#cp ul{margin:0;padding:0 0 0 14px}#cp li{margin:1px 0}
+#cp .none{color:var(--muted);font-style:italic}
+.b.D{background:var(--d)}.b.S{background:var(--s)}.b.C{background:var(--c)}.b.L{background:var(--l)}
+.note{font-size:11px;color:var(--muted);font-weight:400}
+.home{white-space:nowrap}
+mark{background:#fff1a8;color:inherit;padding:0}
+.t{display:inline-block;margin:2px 4px 0 0;font-size:10.5px;font-weight:600;border-radius:4px;padding:0 5px;color:#fff}
+.t1{background:#9a6700}.t2{background:#1f6feb}.t3{background:#0f8a5f}.t4{background:#6e7781}
+.nirf{display:block;font-size:11px;font-weight:500;color:#334155;margin-top:2px}
+tr.grp td{position:static;background:#dfe7f1;font-weight:700;font-size:12.5px;color:#0f2a44;padding:6px 10px;border-bottom:1px solid #c8d2df}
+tr.grp td span{font-weight:400;color:#475569;font-size:11.5px;margin-left:6px}
+.empty{text-align:center;padding:22px;color:var(--muted)}
+footer{padding:0 12px 26px;color:var(--muted);font-size:12px}
+footer .wrap{border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:760px){
+  header{padding:14px 12px}
+  .count{margin-left:0;flex:1}
+  table,thead,tbody,tr,td{display:block;min-width:0;width:100%}
+  thead{display:none}
+  tbody tr{border-bottom:6px solid var(--bg);padding:4px 0}
+  tr.grp td{position:static;font-size:13px}
+  td{border:0;padding:5px 10px}
+  td.iit{width:auto;min-width:0;max-width:none;position:static;font-size:15px;background:#f1f5fa}
+  td[data-l]:not(.iit)::before{content:attr(data-l);display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:2px}
+  td.blank{display:none}
+}
+@media print{.tools,.chips{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <nav id="site-nav"></nav><script src="header.js"></script>
+</div></header>
+
+<main class="wrap">
+  <div class="tools" role="search">
+    <input id="q" type="search" placeholder="Search IIT, department, school, centre or area (e.g. AI, remote sensing, climate)…" aria-label="Search directory">
+    <select id="region" aria-label="Filter by region or state"></select>
+    <select id="group" aria-label="Group by">
+      <option value="tier">Group: prestige tier (NIRF)</option>
+      <option value="gen">Group: IIT generation</option>
+      <option value="region">Group: region</option>
+      <option value="">No grouping</option>
+    </select>
+    <select id="sort" aria-label="Sort">
+      <option value="nirf">Sort: NIRF rank</option>
+      <option value="az">Sort: A → Z</option>
+      <option value="za">Sort: Z → A</option>
+      <option value="region">Sort: by region</option>
+      <option value="state">Sort: by state</option>
+    </select>
+    <span class="count" id="count" aria-live="polite"></span>
+    <span class="info" tabindex="0" aria-label="Legend" title="">★<span class="legend pop" role="tooltip"><span><span class="b D">D</span> <b>Department</b>: degree-granting academic department</span>
+    <span><span class="b S">S</span> <b>School</b>: school or multi-discipline academic unit</span>
+    <span><span class="b C">C</span> <b>Centre</b>: research centre, centre of excellence, hub or academy</span>
+    <span><span class="b L">L</span> <b>Lab</b>: named research lab or group</span>
+    <span><b>Hover or tap a badge</b> to see that unit's faculty list, its own openings, and the IIT's faculty and postdoc / project recruitment pages.</span>
+    <span>Blank cell: no matching unit, or none confirmed on the official website.</span>
+    <span><b>Prestige tier</b> from the official <a href="https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html" target="_blank" rel="noopener noreferrer">NIRF 2025 Engineering ranking</a>:
+      <span class="t t1">Tier 1</span>rank 1–5 <span class="t t2">Tier 2</span>6–15 <span class="t t3">Tier 3</span>16–40 <span class="t t4">Tier 4</span>41+ (incl. band 101–150)</span></span></span>
+    
+  </div>
+  <div class="chips" id="chips" aria-label="Filter by research area"></div>
+  <div class="tablebox">
+    <table>
+      <thead><tr>
+        <th>IIT</th><th>Institute website</th><th>CSE / Computer Science</th><th>AI / ML / Data Science</th>
+        <th>Other related schools &amp; centres</th><th>Civil Engineering</th><th>Environmental Engg. / Sciences</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden>No matching IIT or academic unit. Try a broader term.</div>
+  </div>
+</main>
+
+<div id="cp" role="dialog" aria-label="Faculty and recruitment links"></div>
+<footer><div class="wrap">
+  Independent academic directory compiled using official IIT websites. Department structures and webpages may change; users should consult the linked institute websites for the latest information.
+  <br><span style="font-size:11px">Links checked December 2026.</span>
+</div></footer>
+
+<script>
+/* Unit format: [type, name, url, extra search tags]
+   type: D = Department, S = School, C = Centre / CoE / Hub / Academy, L = Lab / research group */
+const IITS = [
+ {n:"IIT Bombay", est:1958, gen:1, nirf:3, score:83.65, city:"Mumbai", state:"Maharashtra", region:"West", home:"https://www.iitb.ac.in/",
+  cse:[["D","Computer Science and Engineering","https://www.cse.iitb.ac.in/"]],
+  ai:[["C","Centre for Machine Intelligence and Data Science (C-MInDS)","https://www.minds.iitb.ac.in/","ml machine learning data science"]],
+  other:[["C","Centre of Studies in Resources Engineering (CSRE)","https://www.csre.iitb.ac.in/","remote sensing geospatial gis geoinformatics"],
+         ["D","Earth Sciences","https://www.geos.iitb.ac.in/","geology earth sciences"],
+         ["C","Centre for Systems and Control Engineering","https://www.sc.iitb.ac.in/","control systems robotics"]],
+  civil:[["D","Civil Engineering","https://www.civil.iitb.ac.in/"]],
+  env:[["D","Environmental Science and Engineering (ESED)","https://www.esed.iitb.ac.in/"],
+       ["C","Centre for Climate Studies","https://www.climate.iitb.ac.in/","climate"]]},
+
+ {n:"IIT Delhi", est:1961, gen:1, nirf:2, score:85.74, city:"New Delhi", state:"Delhi", region:"North", home:"https://home.iitd.ac.in/",
+  cse:[["D","Computer Science and Engineering","https://homecse.iitd.ac.in/"]],
+  ai:[["S","Yardi School of Artificial Intelligence (ScAI)","https://scai.iitd.ac.in/","ai ml machine learning"]],
+  other:[],
+  civil:[["D","Civil & Environmental Engineering","https://civil.iitd.ac.in/","combined civil environmental"]],
+  env:[["D","Civil & Environmental Engineering","https://civil.iitd.ac.in/","combined"],
+       ["C","Centre for Atmospheric Sciences","https://cas.iitd.ac.in/","atmosphere climate ocean"],
+       ["C","Arun Duggal CoE for Research in Climate Change and Air Pollution (CERCA)","https://cerca.iitd.ac.in/","climate air pollution"]]},
+
+ {n:"IIT Madras", est:1959, gen:1, nirf:1, score:88.72, city:"Chennai", state:"Tamil Nadu", region:"South", home:"https://www.iitm.ac.in/",
+  cse:[["D","Computer Science and Engineering","https://www.cse.iitm.ac.in/"]],
+  ai:[["S","Wadhwani School of Data Science and AI (WSAI)","https://wsai.iitm.ac.in/","ai ml data science"],
+      ["C","Robert Bosch Centre for Data Science and AI (RBCDSAI)","https://rbcdsai.iitm.ac.in/","ai data science"],
+      ["C","Centre for Responsible AI (CeRAI)","https://cerai.iitm.ac.in/","ai responsible"]],
+  other:[],
+  civil:[["D","Civil Engineering","https://civil.iitm.ac.in/"]],
+  env:[["C","International Centre for Clean Water (ICCW)","https://www.iitm.ac.in/research/institute-research-centres/international-centre-for-clean-water","water"],
+       ["C","Indo-German Centre for Sustainability (IGCS)","https://www.iitm.ac.in/research/national-research-centres/indo-german-centre-for-sustainability","sustainability water"],
+      ["S","School of Sustainability","https://sustainability.iitm.ac.in/","sustainability environment"]]},
+
+ {n:"IIT Kanpur", est:1959, gen:1, nirf:4, score:81.82, city:"Kanpur", state:"Uttar Pradesh", region:"North", home:"https://www.iitk.ac.in/",
+  cse:[["D","Computer Science and Engineering","https://www.cse.iitk.ac.in/"]],
+  ai:[["S","Wadhwani School of Advanced AI and Intelligent Systems (WSAIS)","https://www.iitk.ac.in/wsais/","ai intelligent systems"],
+      ["D","Intelligent Systems","https://www.iitk.ac.in/dis/","ai intelligent systems"],
+      ["D","Statistics and Data Science","https://www.iitk.ac.in/sds/","data science statistics"],
+      ["C","Center for Developing Intelligent Systems (CDIS)","https://cdis.iitk.ac.in/","ai intelligent systems"],
+      ["C","Centre of Excellence on AI for Sustainable Cities","https://www.iitk.ac.in/center-of-excellence-on-artificial-intelligence-for-sustainable-cities","ai sustainability urban"]],
+  other:[["D","Earth Sciences","https://www.iitk.ac.in/es/","earth geology remote sensing"],
+         ["C","National Centre for Geodesy (NCG)","https://www.iitk.ac.in/ncg/","geodesy geospatial gis"],
+         ["C","Centre for Mechatronics","https://www.iitk.ac.in/robotics/","robotics mechatronics"],
+      ["D","Sustainable Energy Engineering","https://www.iitk.ac.in/see/","energy sustainability"]],
+  civil:[["D","Civil Engineering","https://www.iitk.ac.in/ce/"]],
+  env:[["C","Centre for Environmental Science and Engineering","https://www.iitk.ac.in/cese/"],
+       ["S","Kotak School of Sustainability","https://www.iitk.ac.in/kss/","sustainability climate"]]},
+
+ {n:"IIT Kharagpur", est:1951, gen:1, nirf:5, score:78.69, city:"Kharagpur", state:"West Bengal", region:"East", home:"https://www.iitkgp.ac.in/",
+  cse:[["D","Computer Science and Engineering","https://www.iitkgp.ac.in/department/CS"]],
+  ai:[["D","Artificial Intelligence","https://www.iitkgp.ac.in/department/AI","ai ml"],
+      ["C","Centre for Computational and Data Sciences","https://www.iitkgp.ac.in/department/CD","data science computational science"]],
+  other:[["D","Geology and Geophysics","https://www.iitkgp.ac.in/department/GG","earth geology geophysics"],
+         ["C","Geospatial Academy","https://www.iitkgp.ac.in/department/GP","geospatial remote sensing gis"],
+         ["C","Centre for Ocean, River, Atmosphere and Land Sciences (CORAL)","https://www.iitkgp.ac.in/department/CL","climate ocean atmosphere earth"],
+         ["S","School of Water Resources","https://www.iitkgp.ac.in/department/WM","water hydrology"],
+         ["C","Vikram Sodhi CoE for AI-Enabled Geological and Mining Systems","https://www.iitkgp.ac.in/department/SO","ai geology"]],
+  civil:[["D","Civil Engineering","https://www.iitkgp.ac.in/department/CE"],
+         ["S","Ranbir and Chitra Gupta School of Infrastructure Design and Management","https://www.iitkgp.ac.in/department/ID","infrastructure"]],
+  env:[["S","School of Environmental Science and Engineering","https://www.iitkgp.ac.in/department/EF"],
+       ["C","Centre of Excellence in Sustainable Development","https://www.iitkgp.ac.in/department/DS","sustainability"]]},
+
+ {n:"IIT Roorkee", est:2001, gen:1, nirf:6, score:75.44, city:"Roorkee", state:"Uttarakhand", region:"North", home:"https://www.iitr.ac.in/",
+  cse:[["D","Computer Science and Engineering","https://iitr.ac.in/Departments/Computer%20Science%20and%20Engineering%20Department/index.html"]],
+  ai:[["S","Mehta Family School of Data Science and AI","https://mfs.iitr.ac.in/","ai data science"]],
+  other:[["D","Earth Sciences","https://iitr.ac.in/Departments/Earth%20Sciences%20Department/Home.html","earth geology remote sensing"],
+         ["D","Hydrology","https://iitr.ac.in/Departments/Hydrology%20Department/Home.html","water hydrology"],
+         ["D","Water Resources Development and Management","https://iitr.ac.in/Departments/Water%20Resources%20Development%20and%20Management%20Department/Home.html","water"],
+         ["D","Earthquake Engineering","https://iitr.ac.in/Departments/Earthquake%20Department/Home.html","earthquake civil disaster"],
+         ["C","Centre of Excellence in Disaster Mitigation and Management","https://iitr.ac.in/Centres/Centre%20of%20Excellence%20in%20Disaster%20Mitigation%20and%20Management/Home.html","disaster"],
+      ["C","Center for Sustainable Energy","https://cfse.iitr.ac.in/","energy sustainability"]],
+  civil:[["D","Civil Engineering","https://civil.iitr.ac.in/"]],
+  env:[]},
+
+ {n:"IIT Guwahati", est:1994, gen:1, nirf:8, score:72.24, city:"Guwahati", state:"Assam", region:"Northeast", home:"https://www.iitg.ac.in/",
+  cse:[["D","Computer Science and Engineering","https://www.iitg.ac.in/cse/"]],
+  ai:[["S","Mehta Family School of Data Science and AI","https://www.iitg.ac.in/iitg_academic?aca=mehta-family-school-of-data-science-and-artificial-intelligence","ai data science"]],
+  other:[["C","Centre for Intelligent Cyber-Physical Systems","https://www.iitg.ac.in/iitg_academic?aca=centre-for-intelligent-cyber-physical-systems","intelligent systems robotics"],
+         ["C","Centre for Disaster Management and Research (CDMR)","https://www.iitg.ac.in/cdmr/","disaster"]],
+  civil:[["D","Civil Engineering","https://www.iitg.ac.in/civil/"]],
+  env:[["C","Centre for the Environment","https://www.iitg.ac.in/iitg_academic?aca=centre-for-the-environment"],
+       ["S","School of Interdisciplinary Studies and Sustainability","https://iitg.ac.in/iitg_academic?aca=school-of-interdisciplinary-studies-and-sustainability","sustainability"]]},
+
+ {n:"IIT (BHU) Varanasi", est:2012, gen:2, nirf:10, score:67.24, city:"Varanasi", state:"Uttar Pradesh", region:"North", home:"https://www.iitbhu.ac.in/",
+  cse:[["D","Computer Science and Engineering","https://www.iitbhu.ac.in/dept/cse"]],
+  ai:[["S","School of Physical AI","https://www.iitbhu.ac.in/dept/spa","ai robotics"],
+      ["L","Coforge Data & AI Lab","https://www.iitbhu.ac.in/cf/ailab","ai data science"]],
+  other:[["S","N. C. Jain School of Decision Sciences & Engineering","https://www.iitbhu.ac.in/dept/dse","decision science analytics"]],
+  civil:[["D","Civil Engineering","https://www.iitbhu.ac.in/dept/civ"]],
+  env:[["C","Sustainable Development Centre","https://www.iitbhu.ac.in/cf/sdc","sustainability"]]},
+
+ {n:"IIT Hyderabad", est:2008, gen:3, nirf:7, score:72.31, city:"Sangareddy", state:"Telangana", region:"South", home:"https://www.iith.ac.in/",
+  cse:[["D","Computer Science and Engineering","https://cse.iith.ac.in/"]],
+  ai:[["D","Artificial Intelligence","https://ai.iith.ac.in/","ai ml"]],
+  other:[["C","TiHAN – Technology Innovation Hub on Autonomous Navigation","https://tihan.iith.ac.in/","robotics autonomous drones"]],
+  civil:[["D","Civil Engineering","https://civil.iith.ac.in/"]],
+  env:[["D","Climate Change","https://cc.iith.ac.in/","climate"],
+       ["S","Greenko School of Sustainability","https://gss.iith.ac.in/","sustainability"]]},
+
+ {n:"IIT Indore", est:2009, gen:3, nirf:12, score:66.65, city:"Indore", state:"Madhya Pradesh", region:"Central", home:"https://www.iiti.ac.in/",
+  cse:[["D","Computer Science and Engineering","https://cse.iiti.ac.in/"]],
+  ai:[["C","AgriHub – AI/ML & Deep Learning Centre of Excellence","https://agrihub.iiti.ac.in/","ai ml deep learning agriculture"]],
+  other:[["C","Centre for Narmada River Basin Management (cNarmada)","https://sites.google.com/iiti.ac.in/cnarmada/about-cnarmada","water river basin"]],
+  civil:[["D","Civil Engineering","https://ce.iiti.ac.in/"]],
+  env:[["S","Mehta Family School of Sustainability","https://mfsos.iiti.ac.in/","sustainability"]]},
+
+ {n:"IIT Gandhinagar", est:2008, gen:3, nirf:25, score:62.31, city:"Gandhinagar", state:"Gujarat", region:"West", home:"https://iitgn.ac.in/",
+  cse:[["D","Computer Science and Engineering","https://cse.iitgn.ac.in/"]],
+  ai:[],
+  other:[["D","Earth Sciences","https://es.iitgn.ac.in/","earth geology"]],
+  civil:[["D","Civil Engineering","https://civil.iitgn.ac.in/"]],
+  env:[["C","Center for Sustainable Development","https://csd.iitgn.ac.in/","sustainability"]]},
+
+ {n:"IIT Jodhpur", est:2008, gen:3, nirf:27, score:61.31, city:"Jodhpur", state:"Rajasthan", region:"West", home:"https://iitj.ac.in/",
+  cse:[["D","Computer Science & Engineering","https://iitj.ac.in/computer-science-engineering/"]],
+  ai:[], other:[],
+  civil:[["D","Civil and Infrastructure Engineering","https://iitj.ac.in/civil-and-infrastructure-engineering/","infrastructure"]],
+  env:[["D","Environmental and Sustainability Engineering (DESE)","https://iitj.ac.in/cetsd","sustainability"]]},
+
+ {n:"IIT Patna", est:2008, gen:3, nirf:19, score:64.52, city:"Bihta, Patna", state:"Bihar", region:"East", home:"https://www.iitp.ac.in/",
+  cse:[["D","Computer Science and Engineering","https://www.iitp.ac.in/departments/computer-science-engineering"]],
+  ai:[], other:[],
+  civil:[["D","Civil & Environmental Engineering","https://www.iitp.ac.in/departments/civil-engineering","combined"]],
+  env:[["D","Civil & Environmental Engineering","https://www.iitp.ac.in/departments/civil-engineering","combined"]]},
+
+ {n:"IIT Ropar", est:2008, gen:3, nirf:32, score:59.66, city:"Rupnagar", state:"Punjab", region:"North", home:"https://www.iitrpr.ac.in/",
+  cse:[["D","Computer Science and Engineering","https://www.iitrpr.ac.in/department/cse"]],
+  ai:[["S","School of Artificial Intelligence and Data Engineering","https://www.iitrpr.ac.in/department/saide","ai data engineering data science"],
+      ["C","Center for Applied Research in Data Science (CARDS)","https://www.iitrpr.ac.in/datascience/","data science"],
+      ["C","Indo-Taiwan Joint Research Centre on AI & ML","https://iitrpr.ac.in/indo-taiwan/","ai ml"]],
+  other:[],
+  civil:[["D","Civil Engineering","https://www.iitrpr.ac.in/department/civil"]],
+  env:[]},
+
+ {n:"IIT Mandi", est:2009, gen:3, nirf:26, score:62.08, city:"Kamand, Mandi", state:"Himachal Pradesh", region:"North", home:"https://www.iitmandi.ac.in/",
+  cse:[["S","School of Computing and Electrical Engineering (SCEE)","https://scee.iitmandi.ac.in/","computing"]],
+  ai:[["C","Centre for Artificial Intelligence and Robotics (CAIR)","https://cair.iitmandi.ac.in/","ai robotics drones"]],
+  other:[],
+  civil:[["S","School of Civil and Environmental Engineering (SCENE)","https://iitmandi.ac.in/schools/SCENE","combined"]],
+  env:[["S","School of Civil and Environmental Engineering (SCENE)","https://iitmandi.ac.in/schools/SCENE","combined"],
+       ["C","Centre for Climate Change and Disaster Management (C3DAR)","https://c3dar.iitmandi.ac.in/","climate disaster"]]},
+
+ {n:"IIT Bhubaneswar", est:2008, gen:3, nirf:39, score:58.22, city:"Bhubaneswar", state:"Odisha", region:"East", home:"https://www.iitbbs.ac.in/",
+  cse:[["S","School of Electrical and Computer Sciences","https://secs.iitbbs.ac.in/","computing"]],
+  ai:[["C","AI & HPC Research Center (AHRC)","https://www.iitbbs.ac.in/index.php/ahrc/","ai hpc"]],
+  other:[],
+  civil:[["S","School of Infrastructure","https://sif.iitbbs.ac.in/","infrastructure"]],
+  env:[["S","School of Earth, Ocean and Climate Sciences","https://seocs.iitbbs.ac.in/","earth ocean climate atmosphere"]]},
+
+ {n:"IIT Tirupati", est:2015, gen:4, nirf:57, score:52.73, city:"Tirupati", state:"Andhra Pradesh", region:"South", home:"https://www.iittp.ac.in/",
+  cse:[["D","Computer Science and Engineering","https://cse.iittp.ac.in/"]],
+  ai:[], other:[],
+  civil:[["D","Civil & Environmental Engineering","https://cee.iittp.ac.in/","combined"]],
+  env:[["D","Civil & Environmental Engineering","https://cee.iittp.ac.in/","combined"]]},
+
+ {n:"IIT Bhilai", est:2016, gen:4, nirf:72, score:50.37, city:"Durg, Bhilai", state:"Chhattisgarh", region:"Central", home:"https://www.iitbhilai.ac.in/",
+  cse:[["D","Computer Science and Engineering","https://www.iitbhilai.ac.in/index.php?pid=dept_cse"]],
+  ai:[["D","Data Science and Artificial Intelligence","https://iitbhilai.ac.in/index.php?pid=dasi","ai data science"]], other:[], civil:[], env:[]},
+
+ {n:"IIT Jammu", est:2016, gen:4, nirf:56, score:53.08, city:"Jagti, Jammu", state:"Jammu & Kashmir", region:"North", home:"https://www.iitjammu.ac.in/",
+  cse:[["D","Computer Science and Engineering","https://www.iitjammu.ac.in/department/cse"]],
+  ai:[], other:[],
+  civil:[["D","Civil Engineering","https://www.iitjammu.ac.in/department/civil"]],
+  env:[]},
+
+ {n:"IIT Dharwad", est:2016, gen:4, nirf:77, score:48.61, city:"Dharwad", state:"Karnataka", region:"South", home:"https://www.iitdh.ac.in/",
+  cse:[["D","Computer Science and Engineering","https://cse.iitdh.ac.in/"]],
+  ai:[], other:[],
+  civil:[["D","Civil & Infrastructure Engineering","https://www.iitdh.ac.in/department-civil-infrastructure-engineering","infrastructure"]],
+  env:[]},
+
+ {n:"IIT Goa", est:2016, gen:4, nirf:null, score:null, band:"101–150", city:"Ponda", state:"Goa", region:"West", home:"https://iitgoa.ac.in/",
+  cse:[["D","Computer Science and Engineering","https://iitgoa.ac.in/computer-science-about/"],
+       ["S","School of Mathematics and Computer Science","https://iitgoa.ac.in/school-of-mathematics-computer-science/","computing"]],
+  ai:[["C","NSM Nodal Center in HPC & AI","https://iitgoa.ac.in/hpcnc/","ai hpc"]],
+  other:[["C","Center for Drone Applications","https://iitgoa.ac.in/center-for-drone-applications/","drones robotics remote sensing"]],
+  civil:[], env:[]},
+
+ {n:"IIT Palakkad", est:2015, gen:4, nirf:64, score:51.2, city:"Palakkad", state:"Kerala", region:"South", home:"https://iitpkd.ac.in/",
+  cse:[["D","Computer Science and Engineering","https://cse.iitpkd.ac.in/"]],
+  ai:[["S","Mehta Family School of Data Science and AI","https://mfsdsai.iitpkd.ac.in/","ai data science"],
+      ["D","Department of Data Science","https://iitpkd.ac.in/ds","data science"]],
+  other:[],
+  civil:[["D","Civil Engineering","https://ce.iitpkd.ac.in/"]],
+  env:[["C","Environmental Sciences and Sustainable Engineering Centre (ESSENCE)","https://iitpkd.ac.in/ess","sustainability"]]},
+
+ {n:"IIT (ISM) Dhanbad", est:2016, gen:2, nirf:15, score:65.37, city:"Dhanbad", state:"Jharkhand", region:"East", home:"https://www.iitism.ac.in/",
+  cse:[["D","Computer Science and Engineering","https://www.iitism.ac.in/computer-science-and-engineering"]],
+  ai:[],
+  other:[["D","Applied Geology","https://www.iitism.ac.in/applied-geology-home","earth geology remote sensing"],
+         ["D","Applied Geophysics","https://www.iitism.ac.in/applied-geophysics-home","earth geophysics"]],
+  civil:[["D","Civil Engineering","https://www.iitism.ac.in/department-of-civil-engineering"]],
+  env:[["D","Environmental Science and Engineering","https://www.iitism.ac.in/environmental-science-and-engineering"],
+      ["C","Centre for Earth, Energy and Environmental Research (CEEER)","https://people.iitism.ac.in/~ceeer/","earth energy environment"]]}
+];
+
+/* Column definitions and baseline search tags per column */
+const COLS = [
+  {k:"cse",   l:"CSE / Computer Science",            tags:"cse computer science computing engineering"},
+  {k:"ai",    l:"AI / ML / Data Science",            tags:"ai ml artificial intelligence machine learning data science analytics"},
+  {k:"other", l:"Other related schools & centres",   tags:""},
+  {k:"civil", l:"Civil Engineering",                 tags:"civil engineering infrastructure"},
+  {k:"env",   l:"Environmental Engg. / Sciences",    tags:"environmental environment sustainability"}
+];
+const TYPE = {D:"department", S:"school", C:"centre center", L:"lab group"};
+
+/* Area quick filters: label -> regex tested against the row's searchable text */
+const AREAS = [
+  ["All", null],
+  ["AI / ML / DS", /\b(ai|ml|artificial intelligence|machine learning|data science|intelligent)\b/],
+  ["Computer Science", /\b(cse|computer science|computing)\b/],
+  ["Civil", /\bcivil\b|infrastructure/],
+  ["Environmental", /environment/],
+  ["Remote sensing / Geospatial", /remote sensing|geospatial|geodesy|gis\b/],
+  ["Earth & Climate", /\bearth\b|climat|geolog|geophys|atmospher|ocean/],
+  ["Water", /\bwater|hydrolog|river/],
+  ["Sustainability", /sustainab/],
+  ["Robotics", /robot|mechatron|autonomous|drone/]
+];
+
+const TIERS = {1:"Tier 1 · NIRF rank 1–5", 2:"Tier 2 · NIRF rank 6–15", 3:"Tier 3 · NIRF rank 16–40", 4:"Tier 4 · NIRF rank 41+ (incl. band 101–150)"};
+const GENS = {1:["Original IITs","established or became IITs before 2002"], 2:["Converted to IIT","existing institutions given IIT status in 2012 / 2016"],
+              3:["Second-generation IITs","established 2008–09"], 4:["Third-generation IITs","established 2015–16"]};
+const tierOf = r => r.nirf == null ? 4 : r.nirf <= 5 ? 1 : r.nirf <= 15 ? 2 : r.nirf <= 40 ? 3 : 4;
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let area = 0;
+
+/* Precompute searchable text for each row */
+IITS.forEach(r => {
+  r.tier = tierOf(r);
+  let t = [r.n, r.city, r.state, r.region, "tier " + r.tier, GENS[r.gen][0], r.band ? "nirf band " + r.band : ""].join(" ");
+  COLS.forEach(c => (r[c.k]||[]).forEach(u => { t += " " + [u[1], u[3]||"", TYPE[u[0]], c.tags].join(" "); }));
+  r._t = t.toLowerCase();
+});
+
+/* Region / state filter options */
+(function(){
+  const regions = [...new Set(IITS.map(r=>r.region))].sort();
+  const states = [...new Set(IITS.map(r=>r.state))].sort();
+  $("region").innerHTML = '<option value="">All regions &amp; states</option>' +
+    '<optgroup label="Region">' + regions.map(x=>`<option value="r:${esc(x)}">${esc(x)}</option>`).join("") + '</optgroup>' +
+    '<optgroup label="State / UT">' + states.map(x=>`<option value="s:${esc(x)}">${esc(x)}</option>`).join("") + '</optgroup>';
+  $("chips").innerHTML = AREAS.map((a,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${i===0}">${esc(a[0])}</button>`).join("");
+})();
+
+function hl(text, terms){
+  let s = esc(text);
+  terms.forEach(t => { if (t.length > 1) s = s.replace(new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + ")","gi"), "<mark>$1</mark>"); });
+  return s;
+}
+function cell(list, terms, ri){
+  if (!list || !list.length) return "";
+  return list.map(u => `<div class="u"><span class="b ${u[0]}" tabindex="0" role="button" aria-label="Faculty and recruitment links for ${esc(u[1])}" data-r="${ri}" data-t="${u[0]}" data-n="${esc(u[1])}" data-u="${esc(u[2])}">${u[0]}</span><a href="${esc(u[2])}" target="_blank" rel="noopener noreferrer">${hl(u[1], terms)}</a></div>`).join("");
+}
+
+function render(){
+  const q = $("q").value.toLowerCase().trim();
+  const terms = q.split(/\s+/).filter(Boolean);
+  const rf = $("region").value;
+  const ar = AREAS[area][1];
+  let rows = IITS.filter(r =>
+    terms.every(t => r._t.includes(t)) &&
+    (!rf || (rf.startsWith("r:") ? r.region === rf.slice(2) : r.state === rf.slice(2))) &&
+    (!ar || ar.test(r._t))
+  );
+  const s = $("sort").value;
+  const k = r => r.n.replace(/^IIT\s*/,"").replace(/[()]/g,"");
+  const nm = (a,b) => k(a).localeCompare(k(b), "en", {sensitivity:"base"});
+  const nr = (a,b) => (a.nirf ?? 999) - (b.nirf ?? 999) || nm(a,b);
+  const by = {nirf:nr, az:nm, za:(a,b)=>nm(b,a),
+              region:(a,b)=>a.region.localeCompare(b.region)||nm(a,b),
+              state:(a,b)=>a.state.localeCompare(b.state)||nm(a,b)};
+  rows.sort(by[s]);
+  const g = $("group").value;
+  const gkey = r => g === "tier" ? r.tier : g === "gen" ? r.gen : g === "region" ? r.region : "";
+  if (g) rows.sort((a,b) => { const x = gkey(a), y = gkey(b); return x < y ? -1 : x > y ? 1 : by[s](a,b); });
+  let last = null;
+  $("rows").innerHTML = rows.map(r => {
+    let head = "";
+    if (g && gkey(r) !== last) {
+      last = gkey(r);
+      const n = rows.filter(x => gkey(x) === last).length;
+      const label = g === "tier" ? TIERS[last] : g === "gen" ? `${GENS[last][0]}<span>${GENS[last][1]}</span>` : esc(last);
+      head = `<tr class="grp"><td colspan="7">${label}<span>${n} IIT${n>1?"s":""}</span></td></tr>`;
+    }
+    const ri = IITS.indexOf(r);
+    const tds = COLS.map(c => { const h = cell(r[c.k], terms, ri); return `<td data-l="${esc(c.l)}"${h?"":' class="blank"'}>${h}</td>`; }).join("");
+    const rank = r.nirf ? `NIRF 2025: #${r.nirf} (score ${r.score.toFixed(2)})` : r.band ? `NIRF 2025: rank band ${r.band}` : "NIRF 2025: not ranked";
+    return head + `<tr><td class="iit" data-l="IIT">${hl(r.n, terms)}<small>${hl(r.city + ", " + r.state, terms)}</small><span class="t t${r.tier}">Tier ${r.tier}</span><span class="reg">${esc(r.region)}</span><span class="nirf">${rank}</span></td>` +
+           `<td data-l="Institute website" class="home"><div class="u"><a href="${esc(r.home)}" target="_blank" rel="noopener noreferrer">${esc(r.home.replace(/^https?:\/\//,"").replace(/\/$/,""))}</a></div></td>` + tds + `</tr>`;
+  }).join("");
+  $("count").textContent = `${rows.length} of ${IITS.length} IITs`;
+  $("empty").hidden = rows.length !== 0;
+}
+
+$("q").addEventListener("input", render);
+$("region").addEventListener("change", render);
+$("sort").addEventListener("change", render);
+$("group").addEventListener("change", render);
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  area = +b.dataset.i;
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+  render();
+});
+
+/* Faculty / people and recruitment pages, checked on the official sites (Dec 2026).
+   units: p = faculty/people page, j = the unit's own openings; kgp = list loads from the unit page's 'Select People' menu.
+   inst: fac = faculty recruitment, pd = postdoc / research / project positions. */
+const CAREERS = {"inst": {"IIT Bombay": {"fac": [["Faculty positions", "https://www.iitb.ac.in/career/apply/faculty"]], "pd": [["Postdoc positions", "https://www.iitb.ac.in/career/apply/postdoc"], ["Project & staff jobs portal", "https://ep.iitb.ac.in/jobsearch"]]}, "IIT Delhi": {"fac": [["Jobs@IITD (faculty & all positions)", "https://home.iitd.ac.in/jobs-iitd/index.php"]], "pd": []}, "IIT Madras": {"fac": [["Prospective faculty", "https://www.iitm.ac.in/careers/prospective-faculty"]], "pd": [["Post-doctoral opportunities", "https://www.iitm.ac.in/careers/post-doctoral-opportunities"], ["Project positions", "https://www.iitm.ac.in/careers/project-positions"]]}, "IIT Kanpur": {"fac": [["Faculty recruitment", "https://www.iitk.ac.in/faculty-recruitment"], ["Rolling advertisement", "https://www.iitk.ac.in/dofa/rolling-advertisement"]], "pd": []}, "IIT Kharagpur": {"fac": [["Jobs (faculty & all positions)", "https://www.iitkgp.ac.in/navpage/jobs"]], "pd": []}, "IIT Roorkee": {"fac": [["Faculty positions", "https://iitr.ac.in/Administration/DOFA-New/Faculty%20Recruitment/Latest%20Advertisements.html"]], "pd": [["Post-doctoral fellowship", "https://iitr.ac.in/Careers/Other%20job%20openings/Post%20Doctoral%20Fellowship%20Position.html"], ["Project jobs", "https://iitr.ac.in/Careers/Project%20Jobs.html"]]}, "IIT Guwahati": {"fac": [["Faculty positions", "https://iitg.ac.in/iitg_page_details?page=61/fac_rec"]], "pd": [["Project positions (R&D)", "https://www.iitg.ac.in/iitg_reqr?ct=RzNJNURKa005enFYa3RJWWtvM2cvQT09"], ["All recruitment", "https://www.iitg.ac.in/iitg_recruitment"]]}, "IIT (BHU) Varanasi": {"fac": [["Faculty recruitment", "https://www.iitbhu.ac.in/dean/dofa/recruitment"]], "pd": [["Project / temporary positions", "https://www.iitbhu.ac.in/positions"]]}, "IIT Hyderabad": {"fac": [["Faculty positions", "https://iith.ac.in/careers/#faculty"]], "pd": [["Postdoc / JRF / SRF positions", "https://iith.ac.in/careers/#postdoc"]]}, "IIT Indore": {"fac": [["Teaching positions", "https://www.iiti.ac.in/careers/teaching_positions"]], "pd": [["All careers", "https://www.iiti.ac.in/careers"]]}, "IIT Gandhinagar": {"fac": [["Faculty recruitment", "https://iitgn.ac.in/careers/faculty-rolling-advertisement"]], "pd": [["All careers", "https://iitgn.ac.in/careers"]]}, "IIT Jodhpur": {"fac": [["Faculty positions", "https://iitj.ac.in/faculty-positions/en/faculty-positions"]], "pd": [["Recruitment (all positions)", "https://iitj.ac.in/main/en/recruitments"]]}, "IIT Patna": {"fac": [["Vacancies (faculty & all positions)", "https://www.iitp.ac.in/vacancies"]], "pd": []}, "IIT Ropar": {"fac": [["Jobs@IITRopar (faculty & all)", "https://www.iitrpr.ac.in/jobs"]], "pd": [["Post-doctoral fellow", "https://www.iitrpr.ac.in/post-doctoral"], ["Project positions", "https://www.iitrpr.ac.in/project-positions"]]}, "IIT Mandi": {"fac": [["Current openings (faculty & all)", "https://iitmandi.ac.in/recruitments"]], "pd": []}, "IIT Bhubaneswar": {"fac": [["Jobs (faculty & all positions)", "https://www.iitbbs.ac.in/index.php/home/jobs/"]], "pd": []}, "IIT Tirupati": {"fac": [["Faculty positions", "https://www.iittp.ac.in/facultyrecruitment"]], "pd": [["Project positions", "https://www.iittp.ac.in/Project_Positions"]]}, "IIT Bhilai": {"fac": [["Faculty recruitment", "https://www.iitbhilai.ac.in/index.php?pid=rec_faculty"]], "pd": [["Project staff positions", "https://www.iitbhilai.ac.in/index.php?pid=rnd_staff_rec"]]}, "IIT Jammu": {"fac": [["Faculty search-cum-selection", "https://www.iitjammu.ac.in/faculty-search-cum-selection"]], "pd": [["Jobs & opportunities", "https://www.iitjammu.ac.in/jobs"]]}, "IIT Dharwad": {"fac": [["Faculty recruitment", "https://www.iitdh.ac.in/faculty-recruitment"]], "pd": [["RA / Post-doctoral fellows (iPDF)", "https://www.iitdh.ac.in/ra-ipdf"], ["Project staff", "https://www.iitdh.ac.in/other-recruitments"]]}, "IIT Goa": {"fac": [["Faculty recruitment", "https://iitgoa.ac.in/faculty-position/"]], "pd": [["Careers@IITGoa (all)", "https://iitgoa.ac.in/careers-iitgoa/"]]}, "IIT Palakkad": {"fac": [["Join us (faculty)", "https://iitpkd.ac.in/join-us"]], "pd": [["Postdoctoral fellows", "https://iitpkd.ac.in/postdocs"], ["Research positions on contract", "https://iitpkd.ac.in/resstaffrect"]]}, "IIT (ISM) Dhanbad": {"fac": [["Faculty careers", "https://www.iitism.ac.in/facultycareers"]], "pd": [["Project openings", "https://www.iitism.ac.in/project-opening"]]}}, "units": {"https://www.cse.iitb.ac.in/": {"p": "https://www.cse.iitb.ac.in/people/faculty.php"}, "https://www.minds.iitb.ac.in/": {"p": "https://www.minds.iitb.ac.in/people"}, "https://www.csre.iitb.ac.in/": {"p": "https://www.csre.iitb.ac.in/faculty.php", "j": [["Current openings", "https://www.csre.iitb.ac.in/openings.php"]]}, "https://www.geos.iitb.ac.in/": {"p": "https://www.geos.iitb.ac.in/people/current-faculty"}, "https://www.sc.iitb.ac.in/": {"p": "https://www.sc.iitb.ac.in/coreFaculty.html"}, "https://www.civil.iitb.ac.in/": {"p": "https://www.civil.iitb.ac.in/faculty", "j": [["Join us", "https://www.civil.iitb.ac.in/join-us"]]}, "https://www.esed.iitb.ac.in/": {"p": "https://www.esed.iitb.ac.in/faculty-directory"}, "https://homecse.iitd.ac.in/": {"p": "https://homecse.iitd.ac.in/faculty/", "j": [["Join us", "https://homecse.iitd.ac.in/join-us/"]]}, "https://scai.iitd.ac.in/": {"p": "https://scai.iitd.ac.in/faculty", "j": [["Prospective faculty", "https://scai.iitd.ac.in/prospective-faculty"], ["Prospective postdocs", "https://scai.iitd.ac.in/prospective-postdocs"]]}, "https://cas.iitd.ac.in/": {"p": "https://cas.iitd.ac.in/post/all/cas-faculty-listing", "j": [["Openings", "https://cas.iitd.ac.in/openings"]]}, "https://cerca.iitd.ac.in/": {"p": "https://cerca.iitd.ac.in/faculties"}, "https://www.cse.iitm.ac.in/": {"p": "https://www.cse.iitm.ac.in/outerfaculty.php", "j": [["Join as faculty", "https://www.cse.iitm.ac.in/join_us_faculty.php"], ["Post-doctoral fellowships", "https://www.cse.iitm.ac.in/join_us_postdoc.php"]]}, "https://wsai.iitm.ac.in/": {"p": "https://wsai.iitm.ac.in/faculty", "j": [["Faculty career opportunities", "https://wsai.iitm.ac.in/faculty-career-opportunites/"], ["Fellowships / open positions", "https://wsai.iitm.ac.in/fellowships/"]]}, "https://rbcdsai.iitm.ac.in/": {"p": "https://rbcdsai.iitm.ac.in/faculty/"}, "https://cerai.iitm.ac.in/": {"p": "https://cerai.iitm.ac.in/people/", "j": [["Careers", "https://cerai.iitm.ac.in/careers/"]]}, "https://civil.iitm.ac.in/": {"p": "https://civil.iitm.ac.in/faculty.php"}, "https://www.cse.iitk.ac.in/": {"p": "https://www.cse.iitk.ac.in/pages/Faculty.html", "j": [["Prospective postdocs", "https://www.cse.iitk.ac.in/pages/PostDoctoralFellows.html"], ["Prospective faculty", "https://www.cse.iitk.ac.in/pages/NewFac.html"], ["Staff openings", "https://www.cse.iitk.ac.in/pages/StaffOpenings.html"]]}, "https://www.iitk.ac.in/wsais/": {"j": [["Faculty advertisement (DIS / WSAIS)", "https://www.iitk.ac.in/dofa/faculty-advertisement-dis-wsais"]]}, "https://www.iitk.ac.in/dis/": {"p": "https://www.iitk.ac.in/dis/faculty", "j": [["Faculty advertisement", "https://www.iitk.ac.in/dofa/faculty-advertisement-dis-wsais"], ["Prospective postdocs", "https://www.iitk.ac.in/dis/prospective-postdocs"]]}, "https://www.iitk.ac.in/sds/": {"p": "https://www.iitk.ac.in/sds/faculty", "j": [["Faculty recruitment", "https://www.iitk.ac.in/sds/faculty-recruitment"], ["Postdoc recruitment", "https://www.iitk.ac.in/sds/postdoc-recruitment"]]}, "https://www.iitk.ac.in/es/": {"p": "https://www.iitk.ac.in/es/faculty", "j": [["Post-doctoral fellowship", "https://www.iitk.ac.in/es/index.php/post-doctoral-fellowship"]]}, "https://www.iitk.ac.in/ncg/": {"p": "https://www.iitk.ac.in/ncg/people/faculty"}, "https://www.iitk.ac.in/robotics/": {"p": "https://www.iitk.ac.in/robotics/associated-faculty.php"}, "https://www.iitk.ac.in/ce/": {"p": "https://www.iitk.ac.in/ce/faculty", "j": [["Prospective faculty", "https://www.iitk.ac.in/ce/prospective-faculty"], ["Post-doc positions", "https://www.iitk.ac.in/ce/post-doc-positions"]]}, "https://www.iitk.ac.in/cese/": {"p": "https://www.iitk.ac.in/cese/people.htm"}, "https://www.iitk.ac.in/kss/": {"p": "https://www.iitk.ac.in/kss/faculty"}, "https://iitr.ac.in/Departments/Computer%20Science%20and%20Engineering%20Department/index.html": {"p": "https://iitr.ac.in/Departments/Computer%20Science%20and%20Engineering%20Department/People/Faculty/index.html", "j": [["Join us / job offers", "https://iitr.ac.in/Departments/Computer%20Science%20and%20Engineering%20Department/Announcements/Join%20Us.html"]]}, "https://iitr.ac.in/Departments/Earth%20Sciences%20Department/Home.html": {"p": "https://iitr.ac.in/Departments/Earth%20Sciences%20Department/People/Faculty/index.html", "j": [["Join us / job offers", "https://iitr.ac.in/Departments/Earth%20Sciences%20Department/Announcements/Join%20UsJob%20Offers.html"]]}, "https://iitr.ac.in/Departments/Hydrology%20Department/Home.html": {"p": "https://iitr.ac.in/Departments/Hydrology%20Department/People/Faculty/index.html"}, "https://iitr.ac.in/Departments/Water%20Resources%20Development%20and%20Management%20Department/Home.html": {"p": "https://iitr.ac.in/Departments/Water%20Resources%20Development%20and%20Management%20Department/People/faculties.html", "j": [["Join us / job offers", "https://iitr.ac.in/Departments/Water%20Resources%20Development%20and%20Management%20Department/Announcements/Join%20Us%20Job%20Offers.html"]]}, "https://iitr.ac.in/Departments/Earthquake%20Department/Home.html": {"p": "https://iitr.ac.in/Departments/Earthquake%20Department/People/Faculty/index.html"}, "https://iitr.ac.in/Centres/Centre%20of%20Excellence%20in%20Disaster%20Mitigation%20and%20Management/Home.html": {"p": "https://iitr.ac.in/Centres/Centre%20of%20Excellence%20in%20Disaster%20Mitigation%20and%20Management/People/Faculty/Core%20Faculty.html"}, "https://civil.iitr.ac.in/": {"p": "https://civil.iitr.ac.in/faculty.aspx", "j": [["Positions", "https://civil.iitr.ac.in/Positions.aspx"], ["INSPIRE faculty & post-doc", "https://civil.iitr.ac.in/FacultyPDF.aspx"]]}, "https://www.iitg.ac.in/cse/": {"p": "https://www.iitg.ac.in/cse/faculty.php"}, "https://www.iitg.ac.in/civil/": {"p": "https://www.iitg.ac.in/civil/index_faculties.php", "j": [["Recruitment notices (incl. faculty advertisements)", "https://www.iitg.ac.in/civil/home_list_details.php?cate=NzZWV0prSVI3azh1b1ZnbTI1WUc2QT09"]]}, "https://www.iitg.ac.in/cdmr/": {"p": "https://www.iitg.ac.in/cdmr/index_faculty_all.php"}, "https://www.iitbhu.ac.in/dept/cse": {"p": "https://www.iitbhu.ac.in/dept/cse/faculty"}, "https://www.iitbhu.ac.in/dept/civ": {"p": "https://www.iitbhu.ac.in/dept/civ/faculty"}, "https://www.iitbhu.ac.in/dept/dse": {"p": "https://www.iitbhu.ac.in/dept/dse/faculty"}, "https://www.iitbhu.ac.in/dept/spa": {"p": "https://www.iitbhu.ac.in/dept/spa/key_faculty"}, "https://cse.iith.ac.in/": {"p": "https://cse.iith.ac.in/people/faculty.html"}, "https://ai.iith.ac.in/": {"p": "https://ai.iith.ac.in/faculty/index.html"}, "https://civil.iith.ac.in/": {"p": "https://civil.iith.ac.in/people/faculty"}, "https://cc.iith.ac.in/": {"p": "https://cc.iith.ac.in/faculty.html", "j": [["Faculty recruitment", "https://cc.iith.ac.in/faculty-recruitment.html"]]}, "https://gss.iith.ac.in/": {"p": "https://gss.iith.ac.in/People.html", "j": [["Careers", "https://gss.iith.ac.in/Careers.html"]]}, "https://tihan.iith.ac.in/": {"p": "https://tihan.iith.ac.in/team.html", "j": [["Careers", "https://tihan.iith.ac.in/careers.html"]]}, "https://cse.iiti.ac.in/": {"p": "https://cse.iiti.ac.in/people/faculty"}, "https://ce.iiti.ac.in/": {"p": "https://ce.iiti.ac.in/people/faculty"}, "https://mfsos.iiti.ac.in/": {"p": "https://mfsos.iiti.ac.in/faculty1.php"}, "https://cse.iitgn.ac.in/": {"p": "https://cse.iitgn.ac.in/people/faculty", "j": [["Careers", "https://cse.iitgn.ac.in/about/careers"], ["JRF / SRF / internship openings", "https://cse.iitgn.ac.in/academics/openings"]]}, "https://civil.iitgn.ac.in/": {"p": "https://iitgn.ac.in/faculty/civil"}, "https://es.iitgn.ac.in/": {"p": "https://es.iitgn.ac.in/faculty.html"}, "https://csd.iitgn.ac.in/": {"p": "https://csd.iitgn.ac.in/wp/people/"}, "https://iitj.ac.in/computer-science-engineering/": {"p": "https://iitj.ac.in/People?dept=Computer-Science-Engineering", "j": [["Faculty positions (CSE)", "https://iitj.ac.in/computer-science-engineering/en/faculty"]]}, "https://iitj.ac.in/civil-and-infrastructure-engineering/": {"p": "https://iitj.ac.in/civil-and-infrastructure-engineering/en/faculty-members"}, "https://iitj.ac.in/cetsd": {"p": "https://iitj.ac.in/People?dept=cetsd"}, "https://www.iitp.ac.in/departments/computer-science-engineering": {"p": "https://www.iitp.ac.in/departments/computer-science-engineering/faculty"}, "https://www.iitp.ac.in/departments/civil-engineering": {"p": "https://www.iitp.ac.in/departments/civil-engineering/faculty"}, "https://www.iitrpr.ac.in/department/cse": {"p": "https://www.iitrpr.ac.in/department/cse/faculty"}, "https://www.iitrpr.ac.in/department/civil": {"p": "https://www.iitrpr.ac.in/department/civil/faculty"}, "https://www.iitrpr.ac.in/department/saide": {"p": "https://www.iitrpr.ac.in/department/saide/faculty"}, "https://scee.iitmandi.ac.in/": {"p": "https://scee.iitmandi.ac.in/faculty.php"}, "https://cair.iitmandi.ac.in/": {"p": "https://cair.iitmandi.ac.in/faculty.php"}, "https://c3dar.iitmandi.ac.in/": {"p": "https://c3dar.iitmandi.ac.in/?page_id=154"}, "https://secs.iitbbs.ac.in/": {"p": "https://secs.iitbbs.ac.in/index.php/faculty-members/"}, "https://seocs.iitbbs.ac.in/": {"p": "https://seocs.iitbbs.ac.in/index.php/faculty-members/"}, "https://sif.iitbbs.ac.in/": {"p": "https://sif.iitbbs.ac.in/index.php/faculty-members/"}, "https://www.iitbbs.ac.in/index.php/ahrc/": {"j": [["AHRC careers", "https://www.iitbbs.ac.in/index.php/ahrc/ahrc-careers/"]]}, "https://cse.iittp.ac.in/": {"p": "https://cse.iittp.ac.in/people/faculty"}, "https://cee.iittp.ac.in/": {"p": "https://cee.iittp.ac.in/people/faculty.html"}, "https://www.iitbhilai.ac.in/index.php?pid=dept_cse": {"p": "https://www.iitbhilai.ac.in/index.php?pid=dept_cse_people"}, "https://www.iitjammu.ac.in/department/cse": {"p": "https://www.iitjammu.ac.in/department/cse/faculty"}, "https://www.iitjammu.ac.in/department/civil": {"p": "https://www.iitjammu.ac.in/department/civil/faculty"}, "https://cse.iitdh.ac.in/": {"p": "https://cse.iitdh.ac.in/people/faculty"}, "https://iitgoa.ac.in/computer-science-about/": {"p": "https://iitgoa.ac.in/cs-faculty/"}, "https://iitgoa.ac.in/center-for-drone-applications/": {"p": "https://iitgoa.ac.in/faculty-center-for-drone-applications/"}, "https://cse.iitpkd.ac.in/": {"p": "https://cse.iitpkd.ac.in/faculty", "j": [["Openings", "https://cse.iitpkd.ac.in/openings"], ["Open positions & internships", "https://cse.iitpkd.ac.in/positions"]]}, "https://ce.iitpkd.ac.in/": {"p": "https://ce.iitpkd.ac.in/faculty", "j": [["Post-docs", "https://ce.iitpkd.ac.in/post-docs"]]}, "https://mfsdsai.iitpkd.ac.in/": {"p": "https://mfsdsai.iitpkd.ac.in/faculty.php"}, "https://www.iitism.ac.in/computer-science-and-engineering": {"p": "https://www.iitism.ac.in/computer-science-and-engineering-faculty"}, "https://www.iitism.ac.in/department-of-civil-engineering": {"p": "https://www.iitism.ac.in/civil-engineering-faculty"}, "https://www.iitism.ac.in/environmental-science-and-engineering": {"p": "https://www.iitism.ac.in/department-of-environmental-science-and-engineering-faculty"}, "https://www.iitism.ac.in/applied-geology-home": {"p": "https://www.iitism.ac.in/people/applied-Geology-Faculty"}, "https://www.iitism.ac.in/applied-geophysics-home": {"p": "https://www.iitism.ac.in/applied-geophysics-faculty"}, "https://www.iitkgp.ac.in/department/AI": {"kgp": 1}, "https://www.iitkgp.ac.in/department/CD": {"kgp": 1}, "https://www.iitkgp.ac.in/department/CE": {"kgp": 1}, "https://www.iitkgp.ac.in/department/CL": {"kgp": 1}, "https://www.iitkgp.ac.in/department/CS": {"kgp": 1}, "https://www.iitkgp.ac.in/department/DS": {"kgp": 1}, "https://www.iitkgp.ac.in/department/EF": {"kgp": 1}, "https://www.iitkgp.ac.in/department/GG": {"kgp": 1}, "https://www.iitkgp.ac.in/department/GP": {"kgp": 1}, "https://www.iitkgp.ac.in/department/ID": {"kgp": 1}, "https://www.iitkgp.ac.in/department/SO": {"kgp": 1}, "https://www.iitkgp.ac.in/department/WM": {"kgp": 1}, "https://civil.iitd.ac.in/": {"p": "https://civil.iitd.ac.in/index.php?lmenuid=faculty"}, "https://mfs.iitr.ac.in/": {"p": "https://mfs.iitr.ac.in/people"}, "https://www.iitrpr.ac.in/datascience/": {"p": "https://www.iitrpr.ac.in/datascience/associalted.html"}, "https://www.iitdh.ac.in/department-civil-infrastructure-engineering": {"p": "https://civil.iitdh.ac.in/faculties"}, "https://www.iitk.ac.in/see/": {"j": [["Faculty positions", "https://www.iitk.ac.in/see/faculty_positions.html"], ["Postdoctoral positions", "https://www.iitk.ac.in/see/postdoc_positions.html"]]}}};
+
+const cp = $("cp"); let cpHide = null, cpFor = null;
+const lnk = (l,u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(l)}</a></li>`;
+function cpHtml(b){
+  const r = IITS[+b.dataset.r], u = CAREERS.units[b.dataset.u] || {}, ins = CAREERS.inst[r.n] || {fac:[],pd:[]};
+  let h = `<h4><span class="b ${b.dataset.t}">${b.dataset.t}</span><span>${b.dataset.n}<br><span class="note">${esc(r.n)} · ${TYPE[b.dataset.t].split(" ")[0]}</span></span></h4>`;
+  h += `<h5>Faculty / people</h5><ul>`;
+  if (u.p) h += lnk("Faculty list", u.p);
+  else if (u.kgp) h += `<li><a href="${esc(b.dataset.u)}" target="_blank" rel="noopener noreferrer">Unit page</a> <span class="note">(choose “Faculty” in its Select People menu)</span></li>`;
+  else h += `<li class="none">No separate faculty page found</li>`;
+  h += `</ul>`;
+  if (u.j && u.j.length) h += `<h5>This unit's openings</h5><ul>${u.j.map(x=>lnk(x[0],x[1])).join("")}</ul>`;
+  h += `<h5>${esc(r.n)}: faculty recruitment</h5><ul>${ins.fac.length ? ins.fac.map(x=>lnk(x[0],x[1])).join("") : '<li class="none">Not found</li>'}</ul>`;
+  h += `<h5>${esc(r.n)}: postdoc / research / project positions</h5><ul>${ins.pd.length ? ins.pd.map(x=>lnk(x[0],x[1])).join("") : '<li class="none">Listed on the page above</li>'}</ul>`;
+  return h;
+}
+function cpShow(b){
+  clearTimeout(cpHide); if (cpFor === b && cp.style.display === "block") return;
+  cpFor = b; cp.innerHTML = cpHtml(b); cp.style.display = "block";
+  const br = b.getBoundingClientRect(), w = cp.offsetWidth, hgt = cp.offsetHeight;
+  let x = br.left + scrollX, y = br.bottom + scrollY + 6;
+  x = Math.max(scrollX + 8, Math.min(x, scrollX + document.documentElement.clientWidth - w - 8));
+  if (br.bottom + hgt + 12 > innerHeight && br.top - hgt - 6 > 0) y = br.top + scrollY - hgt - 6;
+  cp.style.left = x + "px"; cp.style.top = y + "px";
+}
+function cpLater(){ clearTimeout(cpHide); cpHide = setTimeout(() => { cp.style.display = "none"; cpFor = null; }, 250); }
+document.addEventListener("mouseover", e => { const b = e.target.closest("#rows .b"); if (b) cpShow(b); else if (e.target.closest("#cp")) clearTimeout(cpHide); });
+document.addEventListener("mouseout", e => { if (e.target.closest("#rows .b, #cp") && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest("#cp, #rows .b"))) cpLater(); });
+document.addEventListener("focusin", e => { const b = e.target.closest("#rows .b"); if (b) cpShow(b); });
+document.addEventListener("click", e => { const b = e.target.closest("#rows .b"); if (b) { cpShow(b); e.stopPropagation(); } else if (!e.target.closest("#cp")) { cp.style.display = "none"; cpFor = null; } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { cp.style.display = "none"; cpFor = null; } });
+render();
+</script>
+</body>
+</html>

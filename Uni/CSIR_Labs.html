@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Verified directory of computing, AI/data science, civil and earth/climate/environmental divisions at the 38 CSIR laboratories, with each lab's recruitment pages.">
+<title>CSIR Laboratories Directory · divisions and recruitment</title>
+<style>
+:root{--ink:#16233a;--muted:#5f6f86;--line:#e3e8ef;--bg:#f6f8fb;--head:#0f2a44;--blue:#17558a;
+--d:#1f6feb;--s:#8a3ffc;--c:#0f8a5f;--l:#b26a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--head);color:#fff;padding:14px 16px 12px}
+.wrap{max-width:1500px;margin:0 auto}
+h1{font-size:clamp(19px,2.6vw,25px);margin:0 0 3px;font-weight:700;letter-spacing:-.01em}
+.sub{margin:0;color:#c9d8e8;font-size:13px}
+main{padding:14px 12px 26px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.tools input,.tools select{font:inherit;padding:8px 10px;border:1px solid #c8d2df;border-radius:8px;background:#fff;color:var(--ink)}
+#q{flex:1 1 300px;min-width:200px}
+.count{margin-left:auto;color:var(--muted);font-size:12.5px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{font:inherit;font-size:12px;padding:4px 10px;border:1px solid #c8d2df;border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.info{position:relative;flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid #c8d2df;border-radius:8px;background:#fff;color:#b26a00;font-size:16px;cursor:help;user-select:none}
+.info:hover,.info:focus{border-color:var(--blue);outline:none}
+.pop{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:10;width:min(360px,88vw);padding:10px 12px;background:#fff;border:1px solid #c8d2df;border-radius:9px;box-shadow:0 8px 24px rgba(15,42,68,.18);font-size:12px;line-height:1.5;color:var(--muted);cursor:auto;text-align:left}
+.pop::before{content:"";position:absolute;right:0;left:0;top:-8px;height:8px}
+.info:hover .pop,.info:focus-within .pop{display:block}
+.pop>span{display:block;margin:0 0 5px}.pop>span:last-child{margin:0}
+.pop b{color:var(--ink);font-weight:600}
+.tablebox{background:#fff;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:1180px}
+th,td{text-align:left;vertical-align:top;padding:7px 9px;border-bottom:1px solid var(--line)}
+thead th{position:sticky;top:0;z-index:3;box-shadow:0 1px 0 var(--line);background:#eef2f7;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#475569;white-space:nowrap}
+tbody tr:hover{background:#fafcff}
+td.iit{font-weight:650;white-space:normal;overflow-wrap:break-word;width:165px;min-width:165px;max-width:165px;position:sticky;left:0;background:#fff;z-index:1}
+tbody tr:hover td.iit{background:#fafcff}
+td.iit small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+td.iit .reg{display:inline-block;margin-top:2px;font-size:10.5px;font-weight:500;color:#475569;background:#eef2f7;border-radius:4px;padding:0 5px}
+.u{display:flex;align-items:flex-start;gap:5px;margin:0 0 4px;line-height:1.3}
+.u:last-child{margin-bottom:0}
+a{color:var(--blue);text-decoration:none;font-weight:550}
+a:hover{text-decoration:underline}
+a:focus-visible,.chip:focus-visible{outline:2px solid #f59e0b;outline-offset:1px}
+.b{flex:none;display:inline-grid;place-items:center;width:17px;height:17px;border-radius:4px;font-size:10px;font-weight:700;color:#fff;margin-top:1px}
+.b{cursor:help}.b:hover,.b:focus{outline:2px solid #f59e0b;outline-offset:1px}
+#cp{position:absolute;z-index:20;display:none;width:min(380px,92vw);padding:10px 12px;background:#fff;border:1px solid #c8d2df;border-radius:9px;box-shadow:0 10px 28px rgba(15,42,68,.22);font-size:12.5px;line-height:1.45}
+#cp h4{margin:0 0 6px;font-size:13px;color:var(--ink);display:flex;gap:6px;align-items:flex-start}
+#cp h5{margin:8px 0 3px;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+#cp ul{margin:0;padding:0 0 0 14px}#cp li{margin:1px 0}
+#cp .none{color:var(--muted);font-style:italic}
+.b.J{background:#c2410c;width:auto;padding:0 6px;margin-top:5px;display:inline-grid;font-size:10.5px}.b.D{background:var(--d)}.b.S{background:var(--s)}.b.C{background:var(--c)}.b.L{background:var(--l)}
+.note{font-size:11px;color:var(--muted);font-weight:400}
+.home{white-space:nowrap}
+mark{background:#fff1a8;color:inherit;padding:0}
+.t{display:inline-block;margin:2px 4px 0 0;font-size:10.5px;font-weight:600;border-radius:4px;padding:0 5px;color:#fff}
+.t1{background:#9a6700}.t2{background:#1f6feb}.t3{background:#0f8a5f}.t4{background:#6e7781}
+.nirf{display:block;font-size:11px;font-weight:500;color:#334155;margin-top:2px}
+tr.grp td{position:static;background:#dfe7f1;font-weight:700;font-size:12.5px;color:#0f2a44;padding:6px 10px;border-bottom:1px solid #c8d2df}
+tr.grp td span{font-weight:400;color:#475569;font-size:11.5px;margin-left:6px}
+.empty{text-align:center;padding:22px;color:var(--muted)}
+footer{padding:0 12px 26px;color:var(--muted);font-size:12px}
+footer .wrap{border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:760px){
+  header{padding:14px 12px}
+  .count{margin-left:0;flex:1}
+  table,thead,tbody,tr,td{display:block;min-width:0;width:100%}
+  thead{display:none}
+  tbody tr{border-bottom:6px solid var(--bg);padding:4px 0}
+  tr.grp td{position:static;font-size:13px}
+  td{border:0;padding:5px 10px}
+  td.iit{width:auto;min-width:0;max-width:none;position:static;font-size:15px;background:#f1f5fa}
+  td[data-l]:not(.iit)::before{content:attr(data-l);display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:2px}
+  td.blank{display:none}
+}
+@media print{.tools,.chips{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <nav id="site-nav"></nav><script src="header.js"></script>
+</div></header>
+
+<main class="wrap">
+  <div class="tools" role="search">
+    <input id="q" type="search" placeholder="Search lab, division, group or area (e.g. AI, seismology, pavement, climate)…" aria-label="Search directory">
+    <select id="region" aria-label="Filter by region or state"></select>
+    <select id="group" aria-label="Group by">
+      <option value="gen" selected>Group: research area</option>
+      <option value="region">Group: region</option>
+      <option value="">No grouping</option>
+    </select>
+    <select id="sort" aria-label="Sort">
+      <option value="az">Sort: A → Z</option>
+      <option value="za">Sort: Z → A</option>
+      <option value="region">Sort: by region</option>
+      <option value="state">Sort: by state</option>
+    </select>
+    <span class="count" id="count" aria-live="polite"></span>
+    <span class="info" tabindex="0" aria-label="Legend" title="">★<span class="legend pop" role="tooltip"><span><span class="b D">D</span> <b>Department</b>: degree-granting academic department</span>
+    <span><span class="b S">S</span> <b>School</b>: school or multi-discipline academic unit</span>
+    <span><span class="b C">C</span> <b>Centre</b>: research centre, centre of excellence, hub or academy</span>
+    <span><span class="b L">L</span> <b>Lab</b>: named research lab or group</span>
+    <span><b>Hover or tap a badge</b> to see that unit's faculty list, its own openings, and the lab's recruitment and project-position pages. The orange <b>Jobs</b> tag under each name shows the lab-wide links.</span>
+    <span>Blank cell: no matching unit, or none confirmed on the official website.</span>
+    <span><b>Labs</b> are the 38 entries on CSIR's official <a href="https://www.csir.res.in/en/csir-laboratories" target="_blank" rel="noopener noreferrer">list of laboratories</a>. CSIR labs are not ranked in NIRF.</span>
+    <span><b>D</b> covers lab divisions; <b>L</b> covers named research groups and laboratories. Only divisions related to computing, AI / data science, civil / building and earth / climate / environment are listed, so labs in chemistry or biology may show only their Jobs links.</span></span></span>
+    
+  </div>
+  <div class="chips" id="chips" aria-label="Filter by research area"></div>
+  <div class="tablebox">
+    <table>
+      <thead><tr>
+        <th>Laboratory</th><th>Lab website</th><th>Computer Science / IT</th><th>AI / ML / Data Science</th>
+        <th>Other related groups</th><th>Civil / Building / Mining</th><th>Earth, Ocean, Climate &amp; Environmental</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden>No matching laboratory or division. Try a broader term.</div>
+  </div>
+</main>
+
+<div id="cp" role="dialog" aria-label="Faculty and recruitment links"></div>
+<footer><div class="wrap">
+  Independent academic directory compiled using official CSIR and laboratory websites. Department structures and webpages may change; users should consult the linked institute websites for the latest information.
+  <br><span style="font-size:11px">Links checked December 2026.</span>
+</div></footer>
+
+<script>
+/* Unit format: [type, name, url, extra search tags]
+   type: D = Department, S = School, C = Centre / CoE / Hub / Academy, L = Lab / research group */
+const INSTS = [
+ {n:"CSIR-NGRI Hyderabad", gen:1, nirf:null, score:null, note:"CSIR lists the old address ngri.org.in, which no longer resolves; the institute now uses ngri.res.in.", city:"Hyderabad", state:"Telangana", region:"South", home:"https://www.ngri.res.in/",
+  other:[["D", "Computational Electromagnetics", "https://www.ngri.res.in/research/computational-electro-magnetics.html", "computing modelling"]],
+  env:[["D", "Seismology", "https://www.ngri.res.in/research/seismology.html", "earth seismic"],
+      ["D", "Earth Process Modelling", "https://www.ngri.res.in/research/earthprocess-modelling.html", "earth modelling"],
+      ["D", "Geochemistry", "https://www.ngri.res.in/research/geo-chemistry.html", "earth geology"],
+      ["D", "Geological and Planetary Sciences", "https://www.ngri.res.in/research/geological-planetary-sciences.html", "earth geology planetary"],
+      ["D", "Tectonic Geodesy", "https://www.ngri.res.in/research/tectonic-geodesy.html", "earth geodesy"],
+      ["D", "Paleo-Seismology", "https://www.ngri.res.in/research/paleo-seismology.html", "earth seismic"],
+      ["D", "Geomagnetism", "https://www.ngri.res.in/research/geomagnetism.html", "earth"],
+      ["D", "Electrical and Heliborne Geophysics", "https://www.ngri.res.in/research/electrical-and-heliborne-geophysics.html", "earth groundwater water"]]},
+ {n:"CSIR-NIO Goa", gen:1, nirf:null, score:null, city:"Dona Paula", state:"Goa", region:"West", home:"https://www.nio.res.in/",
+  other:[["D", "Marine Instrumentation", "https://www.nio.res.in/departments/r-and-d-groups/marine-instrumentation", "instrumentation ocean"]],
+  civil:[["D", "Ocean Engineering", "https://www.nio.res.in/departments/r-and-d-groups/ocean-engineering", "coastal ocean"]],
+  env:[["D", "Physical Oceanography", "https://www.nio.res.in/departments/r-and-d-groups/physical-oceanography", "ocean climate"],
+      ["D", "Chemical Oceanography", "https://www.nio.res.in/departments/r-and-d-groups/chemical-oceanography", "ocean"],
+      ["D", "Geological Oceanography", "https://www.nio.res.in/departments/r-and-d-groups/geological-oceanography", "ocean earth geology"],
+      ["D", "Biological Oceanography", "https://www.nio.res.in/departments/r-and-d-groups/biological-oceanography", "ocean ecology"],
+      ["D", "Integrative Oceanography", "https://www.nio.res.in/departments/r-and-d-groups/integrative-oceanography-division", "ocean climate"]]},
+ {n:"CSIR-NEERI Nagpur", gen:1, nirf:null, score:null, city:"Nagpur", state:"Maharashtra", region:"Central", home:"https://www.neeri.res.in/",
+  ai:[["C", "Centre of Environmental Intelligence & Digital Systems", "https://www.neeri.res.in/divisions/details/divisions-center-of-environmental-intelligence--digital-systems", "environment ai digital"]],
+  env:[["D", "Air Quality Management", "https://www.neeri.res.in/divisions/details/air-quality-management", "environment air pollution"],
+      ["D", "Water & Earth Systems", "https://www.neeri.res.in/divisions/details/divisions-water--earth-systems", "environment water earth"],
+      ["D", "Wastewater Management", "https://www.neeri.res.in/divisions/details/wastewater-management", "environment water"],
+      ["D", "Solid & Hazardous Waste Management", "https://www.neeri.res.in/divisions/details/divisions-solid--hazardous-waste-management", "environment waste"],
+      ["D", "Climate Risk, Impacts & Adaptation", "https://www.neeri.res.in/divisions/details/divisions-climate-risk-impacts--adaptation", "climate"],
+      ["D", "Environmental Impact Assessment, Audit & Planning", "https://www.neeri.res.in/divisions/details/divisions-environmental-impact-assessment-audit--planning", "environment planning"],
+      ["D", "Environmental Health & Toxicology", "https://www.neeri.res.in/divisions/details/divisions-environmental-health--toxicology", "environment"],
+      ["D", "Environmental Biotechnology", "https://www.neeri.res.in/divisions/details/environmental-biotechnology", "environment"]]},
+ {n:"CSIR-NIDSA Bengaluru (formerly CSIR-4PI)", gen:2, nirf:null, score:null, city:"Bengaluru", state:"Karnataka", region:"South", home:"https://nidsa.res.in/",
+  ai:[["D", "Bigdata Research & Supercomputing Division (BRSD)", "https://nidsa.res.in/index.php/research/research-areas/data-science-and-supercomputing-division-dssd-2", "data science supercomputing cyber security"],
+      ["D", "Interdisciplinary Data Research Division (IDRD)", "https://nidsa.res.in/index.php/research/research-areas/earth-engineering-sciences-division-eesd-2", "data science earth climate modelling"]]},
+ {n:"CSIR-CEERI Pilani", gen:2, nirf:null, score:null, city:"Pilani", state:"Rajasthan", region:"North", home:"https://www.ceeri.res.in/",
+  ai:[["L", "Advanced Information Technologies Group (AITG)", "https://www.ceeri.res.in/advanced-information-technologies-group/", "ai ml computer vision cyber security"]],
+  other:[["L", "Semiconductor Sensors and Microsystems Group", "https://www.ceeri.res.in/semiconductor-sensors-and-microsystems-group/", "sensors"]]},
+ {n:"CSIR-CSIO Chandigarh", gen:2, nirf:null, score:null, city:"Chandigarh", state:"Chandigarh", region:"North", home:"https://www.csio.res.in/",
+  ai:[["C", "Centre of Excellence for Intelligent Sensors and Systems (iSenS)", "https://www.csio.res.in/CommonNew.php?ds=90&page=1", "ai sensors intelligent systems"]]},
+ {n:"CSIR-NPL New Delhi", gen:2, nirf:null, score:null, city:"New Delhi", state:"Delhi", region:"North", home:"https://www.nplindia.in/",
+  env:[["D", "Environmental Sciences & Biomedical Metrology Division", "https://www.nplindia.in/index.php/science-technology/environmental-sciences-and-biomedical-metrology-division/", "environment"],
+      ["L", "Atmospheric Science & Metrology", "https://www.nplindia.in/index.php/science-technology/environmental-sciences-and-biomedical-metrology-division/atmospheric-science-metrology/", "atmosphere climate air"]]},
+ {n:"CSIR-NAL Bengaluru", gen:2, nirf:null, score:null, city:"Bengaluru", state:"Karnataka", region:"South", home:"https://www.nal.res.in/"},
+ {n:"CSIR-CMERI Durgapur", gen:2, nirf:null, score:null, city:"Durgapur", state:"West Bengal", region:"East", home:"https://www.cmeri.res.in/",
+  ai:[["L", "Intelligent Systems Engineering Group (ISEG)", "https://www.cmeri.res.in/department/intelligent-systems-engineering-group", "ai intelligent systems"]],
+  other:[["L", "Human Centred Robotics and Cybernetics Group", "https://www.cmeri.res.in/department/human-centred-robotics-and-cybernetics-group", "robotics"],
+      ["L", "Underwater Robotics & Autonomous Systems Group", "https://www.cmeri.res.in/department/underwater-robotics-autonomous-systems-group", "robotics"]]},
+ {n:"CSIR-CBRI Roorkee", gen:3, nirf:null, score:null, city:"Roorkee", state:"Uttarakhand", region:"North", home:"https://cbri.res.in/",
+  other:[["L", "Construction Automation & Robotics (CAR)", "https://cbri.res.in/rd/rd-groups-4/construction-automation-robotics/", "robotics construction"],
+      ["L", "Architecture Planning & Energy Efficiency (APEE)", "https://cbri.res.in/rd/rd-groups-4/architecture-planning-energy-efficiency/", "planning energy"]],
+  civil:[["L", "Structural Engineering (SE)", "https://cbri.res.in/rd/rd-groups-4/structural-engineering/", "civil structures"],
+      ["L", "Advanced Concrete, Steel & Composites (ACSC)", "https://cbri.res.in/rd/rd-groups-4/advanced-concrete-steel-composites/", "civil materials"],
+      ["L", "Geotechnical Engineering & Geohazards (GEGH)", "https://cbri.res.in/rd/rd-groups-4/geotechnical-engineering-geohazards/", "civil geotechnical geohazards"],
+      ["L", "Heritage & Special Structures (HSS)", "https://cbri.res.in/rd/rd-groups-4/heritage-special-structures/", "civil structures"],
+      ["L", "Fire Safety Engineering (FSE)", "https://cbri.res.in/rd/rd-groups-4/fire-engineering/", "civil fire building"]],
+  env:[["L", "Building Materials & Environmental Sustainability (BMES)", "https://cbri.res.in/rd/rd-groups-4/building-materials-environmental-sustainability/", "environment sustainability building"]]},
+ {n:"CSIR-CRRI New Delhi", gen:3, nirf:null, score:null, city:"New Delhi", state:"Delhi", region:"North", home:"https://crridom.gov.in/en",
+  civil:[["D", "Bridge Engineering and Structures Division", "https://crridom.gov.in/en/bridge-engineering-and-structures-division", "civil bridges structures"],
+      ["D", "Geotechnical Engineering Division", "https://crridom.gov.in/en/geotechnical-engineering-division", "civil geotechnical"],
+      ["D", "Flexible Pavements Division", "https://crridom.gov.in/en/flexible-pavements-division", "civil roads pavement"],
+      ["D", "Rigid Pavements Division", "https://crridom.gov.in/en/rigid-pavements-division", "civil roads pavement"],
+      ["D", "Pavement Evaluation Division", "https://crridom.gov.in/en/pavement-evaluationdivision", "civil roads pavement"],
+      ["D", "Traffic Engineering and Safety Division", "https://crridom.gov.in/en/traffic-engineering-and-safety-divsion", "civil traffic transport"],
+      ["D", "Transport Planning and Environment Division", "https://crridom.gov.in/en/transport-planning-division", "civil transport planning environment"]]},
+ {n:"CSIR-SERC Chennai", gen:3, nirf:null, score:null, city:"Chennai", state:"Tamil Nadu", region:"South", home:"https://serc.res.in/",
+  civil:[["L", "Advanced Seismic Testing & Research Laboratory (ASTaR)", "https://serc.res.in/research-overvie/Advanced%20Seismic%20Testing%20and%20Research%20Laboratory%28ASTaR%29", "civil seismic earthquake"],
+      ["L", "Structural Health Monitoring Laboratory (SHML)", "https://serc.res.in/research-overvie/Structural%20Health%20Monitoring%20Laboratory%20%28SHML%29", "civil structures monitoring"],
+      ["L", "Steel Structures Laboratory (SSL)", "https://serc.res.in/research-overvie/Steel%20Structures%20Laboratory%20%28SSL%29", "civil structures"],
+      ["L", "Wind Engineering Laboratory (WEL)", "https://serc.res.in/research-overvie/Wind%20Engineering%20Laboratory%20%28WEL%29", "civil wind"],
+      ["L", "Advanced Concrete Testing & Evaluation Laboratory (ACTEL)", "https://serc.res.in/research-overvie/Advanced%20Concrete%20Testing%20%26%20Evaluation%20Laboratory%20%28ACTEL%29", "civil concrete"],
+      ["L", "Special & Multifunctional Structures Laboratory (SMSL)", "https://serc.res.in/research-overvie/Special%20%26%20Multifunctional%20Structures%20Laboratory%20%28SMSL%29", "civil structures"],
+      ["L", "Advanced Protective Structures and Mechanics Laboratory (APSML)", "https://serc.res.in/research-overvie/Advanced%20Protective%20Structures%20and%20Mechanics%20Laboratory%20%28APSML%29", "civil structures"],
+      ["L", "Fatigue & Fracture Laboratory (FFL)", "https://serc.res.in/research-overvie/Fatigue%20%26%20Fracture%20Laboratory%20FFL", "civil structures"],
+      ["L", "Tower Testing & Research Station (TTRS)", "https://serc.res.in/research-overvie/Tower%20Testing%20%26%20Research%20Station%20%28TTRS%29", "civil structures"]]},
+ {n:"CSIR-CIMFR Dhanbad", gen:3, nirf:null, score:null, city:"Dhanbad", state:"Jharkhand", region:"East", home:"https://cimfr.res.in/",
+  other:[["D", "Intelligent Mining System", "https://cimfr.res.in/division/c-intelligent-mining-system.html", "ai mining intelligent"]],
+  civil:[["D", "Rock Excavation Engineering", "https://cimfr.res.in/division/rock-excavation-engineering.html", "civil rock mining"],
+      ["D", "Slope Stabilisation and Landslide Management", "https://cimfr.res.in/division/rock-slope-and-equipment-safety.html", "civil geotechnical landslide"],
+      ["D", "Mining Methods and Geo Mechanics", "https://cimfr.res.in/division/mining-methods-design-simulation.html", "civil geomechanics mining"]],
+  env:[["D", "Environment Management and Sustainability", "https://cimfr.res.in/division/water-resource-management.html", "environment water sustainability"]]},
+ {n:"CSIR-AMPRI Bhopal", gen:3, nirf:null, score:null, city:"Bhopal", state:"Madhya Pradesh", region:"Central", home:"https://ampri.res.in/en/",
+  civil:[["D", "Sustainable Construction Materials Division (SCMD)", "https://ampri.res.in/en/?page_id=1271", "civil construction materials"]],
+  env:[["D", "Energy and Environmental Solutions Division (EESD)", "https://ampri.res.in/en/?page_id=1282", "environment energy"]]},
+ {n:"CSIR-IMMT Bhubaneswar", gen:3, nirf:null, score:null, city:"Bhubaneswar", state:"Odisha", region:"East", home:"https://www.immt.res.in/",
+  env:[["D", "Environment & Sustainability", "https://www.immt.res.in/environment-sustainability", "environment sustainability"]]},
+ {n:"CSIR-NML Jamshedpur", gen:3, nirf:null, score:null, city:"Jamshedpur", state:"Jharkhand", region:"East", home:"https://www.nmlindia.org/"},
+ {n:"CSIR-CGCRI Kolkata", gen:3, nirf:null, score:null, note:"Website did not respond when checked (Dec 2026).", city:"Kolkata", state:"West Bengal", region:"East", home:"https://www.cgcri.res.in/"},
+ {n:"CSIR-CECRI Karaikudi", gen:3, nirf:null, score:null, city:"Karaikudi", state:"Tamil Nadu", region:"South", home:"https://www.cecri.res.in/"},
+ {n:"CSIR-NCL Pune", gen:4, nirf:null, score:null, note:"Website did not respond when checked (Dec 2026).", city:"Pune", state:"Maharashtra", region:"West", home:"https://www.ncl-india.org/"},
+ {n:"CSIR-IICT Hyderabad", gen:4, nirf:null, score:null, city:"Hyderabad", state:"Telangana", region:"South", home:"https://www.iict.res.in/"},
+ {n:"CSIR-IIP Dehradun", gen:4, nirf:null, score:null, note:"Website's security certificate had expired when checked (Dec 2026).", city:"Dehradun", state:"Uttarakhand", region:"North", home:"https://www.iip.res.in/"},
+ {n:"CSIR-CSMCRI Bhavnagar", gen:4, nirf:null, score:null, city:"Bhavnagar", state:"Gujarat", region:"West", home:"https://www.csmcri.res.in/"},
+ {n:"CSIR-CLRI Chennai", gen:4, nirf:null, score:null, city:"Chennai", state:"Tamil Nadu", region:"South", home:"https://www.clri.org/",
+  env:[["L", "Environmental Science Laboratory", "https://www.clri.org/DepartmentDetails.aspx?D=113", "environment"]]},
+ {n:"CSIR-NIIST Thiruvananthapuram", gen:4, nirf:null, score:null, city:"Thiruvananthapuram", state:"Kerala", region:"South", home:"https://www.niist.res.in/",
+  env:[["D", "Environmental Technology Division (ETD)", "https://www.niist.res.in/research-areas/Environmental%20Technology%20Division%20%28ETD%29", "environment"]]},
+ {n:"CSIR-NEIST Jorhat", gen:4, nirf:null, score:null, note:"No separate recruitment page found; openings appear in the general notifications.", city:"Jorhat", state:"Assam", region:"Northeast", home:"https://www.neist.res.in/",
+  ai:[["D", "Advanced Computation and Data Sciences Division (ACDSD)", "https://www.neist.res.in/research-areas/advanced-computation-and-data-sciences-division-acdsd", "data science computing"]],
+  env:[["D", "Geo Sciences and Technology Division (GSTD)", "https://www.neist.res.in/research-areas/geo-sciences-and-technology-division-gstd", "earth geology"]]},
+ {n:"CSIR-CCMB Hyderabad", gen:5, nirf:null, score:null, city:"Hyderabad", state:"Telangana", region:"South", home:"https://www.ccmb.res.in/"},
+ {n:"CSIR-IGIB New Delhi", gen:5, nirf:null, score:null, city:"New Delhi", state:"Delhi", region:"North", home:"https://www.igib.res.in/"},
+ {n:"CSIR-IICB Kolkata", gen:5, nirf:null, score:null, city:"Kolkata", state:"West Bengal", region:"East", home:"https://iicb.res.in/"},
+ {n:"CSIR-CDRI Lucknow", gen:5, nirf:null, score:null, note:"No recruitment page found; recruitment notices are posted as PDFs on the homepage.", city:"Lucknow", state:"Uttar Pradesh", region:"North", home:"https://cdri.res.in/"},
+ {n:"CSIR-IITR Lucknow", gen:5, nirf:null, score:null, city:"Lucknow", state:"Uttar Pradesh", region:"North", home:"https://iitr.res.in/"},
+ {n:"CSIR-NBRI Lucknow", gen:5, nirf:null, score:null, city:"Lucknow", state:"Uttar Pradesh", region:"North", home:"https://www.nbri.res.in/"},
+ {n:"CSIR-CIMAP Lucknow", gen:5, nirf:null, score:null, city:"Lucknow", state:"Uttar Pradesh", region:"North", home:"https://www.cimap.res.in/"},
+ {n:"CSIR-IMTECH Chandigarh", gen:5, nirf:null, score:null, city:"Chandigarh", state:"Chandigarh", region:"North", home:"https://www.imtech.res.in/"},
+ {n:"CSIR-IHBT Palampur", gen:5, nirf:null, score:null, city:"Palampur", state:"Himachal Pradesh", region:"North", home:"https://www.ihbt.res.in/en/"},
+ {n:"CSIR-IIIM Jammu", gen:5, nirf:null, score:null, city:"Jammu", state:"Jammu & Kashmir", region:"North", home:"https://iiim.res.in/"},
+ {n:"CSIR-CFTRI Mysuru", gen:5, nirf:null, score:null, city:"Mysuru", state:"Karnataka", region:"South", home:"https://cftri.res.in/"},
+ {n:"CSIR-NIScPR New Delhi", gen:6, nirf:null, score:null, city:"New Delhi", state:"Delhi", region:"North", home:"https://www.niscpr.res.in/"},
+ {n:"CSIR Madras Complex (CSIR-CMC)", gen:6, nirf:null, score:null, city:"Chennai", state:"Tamil Nadu", region:"South", home:"https://www.csircmc.res.in/"}
+];
+
+/* Column definitions and baseline search tags per column */
+const COLS = [
+  {k:"cse",   l:"Computer Science / IT",            tags:"cse computer science computing engineering"},
+  {k:"ai",    l:"AI / ML / Data Science",            tags:"ai ml artificial intelligence machine learning data science analytics"},
+  {k:"other", l:"Other related groups",       tags:""},
+  {k:"civil", l:"Civil / Building / Mining",               tags:"civil engineering infrastructure"},
+  {k:"env",   l:"Earth, Ocean, Climate & Environmental",    tags:"environmental environment sustainability"}
+];
+const TYPE = {D:"department unit division", S:"school", C:"centre center", L:"lab group", J:"laboratory"};
+
+/* Area quick filters: label -> regex tested against the row's searchable text */
+const AREAS = [
+  ["All", null],
+  ["AI / Data science", /\b(ai|ml|artificial intelligence|machine learning|data science|data sciences|intelligent|intelligence|supercomputing|computation)\b/],
+  ["Civil & structures", /\bcivil\b|structur|concrete|bridge|geotechnical|construction|seismic testing/],
+  ["Roads & transport", /pavement|road|traffic|transport/],
+  ["Earth & geophysics", /\bearth\b|geolog|geophys|seism|geochem|geodesy|geomagnet|geo sciences/],
+  ["Ocean, climate & air", /ocean|climat|atmospher|air quality|\bair\b/],
+  ["Environment & water", /environment|water|waste|sustainab|ecolog/],
+  ["Robotics & sensors", /robot|sensor|instrument|autonomous/],
+  ["Mining", /mining|rock|landslide/]
+];
+
+const TIERS = {4:"Not ranked in NIRF (CSIR laboratory)"};
+const GENS = {1:["Earth, ocean, environment & climate","NGRI, NIO and NEERI"],
+              2:["Data science, electronics, instruments & aerospace","NIDSA (formerly 4PI), CEERI, CSIO, NPL, NAL and CMERI"],
+              3:["Civil, building, mining & materials engineering","CBRI, CRRI, SERC, CIMFR, AMPRI, IMMT, NML, CGCRI and CECRI"],
+              4:["Chemical & process sciences","NCL, IICT, IIP, CSMCRI, CLRI, NIIST and NEIST"],
+              5:["Biological, medical & food sciences","CCMB, IGIB, IICB, CDRI, IITR, NBRI, CIMAP, IMTECH, IHBT, IIIM and CFTRI"],
+              6:["Science policy & regional complex","NIScPR and the CSIR Madras Complex"]};
+const tierOf = r => 4;
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let area = 0;
+
+/* Precompute searchable text for each row */
+INSTS.forEach(r => {
+  r.tier = tierOf(r);
+  let t = [r.n, r.city, r.state, r.region, "tier " + r.tier, GENS[r.gen][0], r.band ? "nirf band " + r.band : ""].join(" ");
+  COLS.forEach(c => (r[c.k]||[]).forEach(u => { t += " " + [u[1], u[3]||"", TYPE[u[0]], c.tags].join(" "); }));
+  r._t = t.toLowerCase();
+});
+
+/* Region / state filter options */
+(function(){
+  const regions = [...new Set(INSTS.map(r=>r.region))].sort();
+  const states = [...new Set(INSTS.map(r=>r.state))].sort();
+  $("region").innerHTML = '<option value="">All regions &amp; states</option>' +
+    '<optgroup label="Region">' + regions.map(x=>`<option value="r:${esc(x)}">${esc(x)}</option>`).join("") + '</optgroup>' +
+    '<optgroup label="State / UT">' + states.map(x=>`<option value="s:${esc(x)}">${esc(x)}</option>`).join("") + '</optgroup>';
+  $("chips").innerHTML = AREAS.map((a,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${i===0}">${esc(a[0])}</button>`).join("");
+})();
+
+function hl(text, terms){
+  let s = esc(text);
+  terms.forEach(t => { if (t.length > 1) s = s.replace(new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + ")","gi"), "<mark>$1</mark>"); });
+  return s;
+}
+function cell(list, terms, ri){
+  if (!list || !list.length) return "";
+  return list.map(u => `<div class="u"><span class="b ${u[0]}" tabindex="0" role="button" aria-label="Faculty and recruitment links for ${esc(u[1])}" data-r="${ri}" data-t="${u[0]}" data-n="${esc(u[1])}" data-u="${esc(u[2])}">${u[0]}</span><a href="${esc(u[2])}" target="_blank" rel="noopener noreferrer">${hl(u[1], terms)}</a></div>`).join("");
+}
+
+function render(){
+  const q = $("q").value.toLowerCase().trim();
+  const terms = q.split(/\s+/).filter(Boolean);
+  const rf = $("region").value;
+  const ar = AREAS[area][1];
+  let rows = INSTS.filter(r =>
+    terms.every(t => r._t.includes(t)) &&
+    (!rf || (rf.startsWith("r:") ? r.region === rf.slice(2) : r.state === rf.slice(2))) &&
+    (!ar || ar.test(r._t))
+  );
+  const s = $("sort").value;
+  const k = r => r.n.replace(/[()]/g,"");
+  const nm = (a,b) => k(a).localeCompare(k(b), "en", {sensitivity:"base"});
+  const rk = r => r.nirf ?? (r.band ? 100 + parseInt(r.band) : 999);
+  const nr = (a,b) => rk(a) - rk(b) || nm(a,b);
+  const by = {nirf:nm, az:nm, za:(a,b)=>nm(b,a),
+              region:(a,b)=>a.region.localeCompare(b.region)||nm(a,b),
+              state:(a,b)=>a.state.localeCompare(b.state)||nm(a,b)};
+  rows.sort(by[s]);
+  const g = $("group").value;
+  const gkey = r => g === "tier" ? r.tier : g === "gen" ? r.gen : g === "region" ? r.region : "";
+  if (g) rows.sort((a,b) => { const x = gkey(a), y = gkey(b); return x < y ? -1 : x > y ? 1 : by[s](a,b); });
+  let last = null;
+  $("rows").innerHTML = rows.map(r => {
+    let head = "";
+    if (g && gkey(r) !== last) {
+      last = gkey(r);
+      const n = rows.filter(x => gkey(x) === last).length;
+      const label = g === "tier" ? TIERS[last] : g === "gen" ? `${GENS[last][0]}<span>${GENS[last][1]}</span>` : esc(last);
+      head = `<tr class="grp"><td colspan="7">${label}<span>${n} lab${n>1?"s":""}</span></td></tr>`;
+    }
+    const ri = INSTS.indexOf(r);
+    const tds = COLS.map(c => { const h = cell(r[c.k], terms, ri); return `<td data-l="${esc(c.l)}"${h?"":' class="blank"'}>${h}</td>`; }).join("");
+        return head + `<tr><td class="iit" data-l="Laboratory">${hl(r.n, terms)}<small>${hl(r.city + ", " + r.state, terms)}</small><span class="reg">${esc(r.region)}</span><span class="b J" tabindex="0" role="button" aria-label="Recruitment links for ${esc(r.n)}" data-r="${ri}" data-t="J" data-n="Lab-wide recruitment" data-u="">Jobs</span>${r.note ? `<small style="color:#b45309">${esc(r.note)}</small>` : ""}</td>` +
+           `<td data-l="Lab website" class="home"><div class="u"><a href="${esc(r.home)}" target="_blank" rel="noopener noreferrer">${esc(r.home.replace(/^https?:\/\//,"").replace(/\/$/,""))}</a></div></td>` + tds + `</tr>`;
+  }).join("");
+  $("count").textContent = `${rows.length} of ${INSTS.length} labs`;
+  $("empty").hidden = rows.length !== 0;
+}
+
+$("q").addEventListener("input", render);
+$("region").addEventListener("change", render);
+$("sort").addEventListener("change", render);
+$("group").addEventListener("change", render);
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  area = +b.dataset.i;
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+  render();
+});
+
+/* Faculty / people and recruitment pages, checked on the official sites (Dec 2026).
+   units: p = faculty/people page, j = the unit's own openings; kgp = list loads from the unit page's 'Select People' menu.
+   inst: fac = faculty recruitment, pd = postdoc / research / project positions. */
+const CAREERS = {"inst": {"CSIR-NGRI Hyderabad": {"fac": [["Openings at NGRI", "https://www.ngri.res.in/openings-at-ngri.html"]], "pd": [], "people": null}, "CSIR-NIO Goa": {"fac": [["Vacancies", "https://www.nio.res.in/vacancies"], ["Recruitment", "https://www.nio.res.in/human-resource/recruitment"]], "pd": [], "people": null}, "CSIR-NEERI Nagpur": {"fac": [["Recruitment", "https://www.neeri.res.in/contents/recruitment"]], "pd": [], "people": null}, "CSIR-NIDSA Bengaluru (formerly CSIR-4PI)": {"fac": [["Apply for a position", "https://nidsa.res.in/index.php/careers/apply-for-a-position"]], "pd": [], "people": null}, "CSIR-CEERI Pilani": {"fac": [["Recruitment", "https://www.ceeri.res.in/recruitments/"]], "pd": [["Project staff recruitment", "https://www.ceeri.res.in/project-staff-recruitement/"]], "people": null}, "CSIR-CSIO Chandigarh": {"fac": [["Recruitment", "https://www.csio.res.in/CommonNew.php?ds=361&page=1"]], "pd": [], "people": null}, "CSIR-NPL New Delhi": {"fac": [["Careers / recruitments", "https://www.nplindia.in/index.php/recruitments/"]], "pd": [], "people": null}, "CSIR-NAL Bengaluru": {"fac": [["Career", "https://www.nal.res.in/en/career"]], "pd": [], "people": null}, "CSIR-CMERI Durgapur": {"fac": [["Opportunity / careers", "https://www.cmeri.res.in/opportunity"], ["Vacancies", "https://www.cmeri.res.in/vacancy"]], "pd": [], "people": null}, "CSIR-CBRI Roorkee": {"fac": [["Recruitments", "https://cbri.res.in/notifications/recruitments/"]], "pd": [], "people": null}, "CSIR-CRRI New Delhi": {"fac": [["Recruitment", "https://crridom.gov.in/en/recruitment"]], "pd": [], "people": null}, "CSIR-SERC Chennai": {"fac": [["Recruitment", "https://serc.res.in/csir-recruitment"]], "pd": [], "people": null}, "CSIR-CIMFR Dhanbad": {"fac": [["Career opportunity / vacancies", "https://cimfr.res.in/vacancies.html"]], "pd": [], "people": null}, "CSIR-AMPRI Bhopal": {"fac": [["Career @ AMPRI", "https://ampri.res.in/en/?page_id=343"]], "pd": [], "people": null}, "CSIR-IMMT Bhubaneswar": {"fac": [["Jobs", "https://www.immt.res.in/jobs"]], "pd": [["Project staff recruitment portal", "https://rects.immt.res.in/"]], "people": null}, "CSIR-NML Jamshedpur": {"fac": [["Permanent positions", "https://nml.res.in/permanent-career-lists"]], "pd": [["Temporary / project positions", "https://nml.res.in/temporary-career-lists"]], "people": null}, "CSIR-CGCRI Kolkata": {"fac": [], "pd": [], "people": null}, "CSIR-CECRI Karaikudi": {"fac": [["Opportunities", "https://www.cecri.res.in/Opportunities.aspx"]], "pd": [], "people": null}, "CSIR-NCL Pune": {"fac": [], "pd": [], "people": null}, "CSIR-IICT Hyderabad": {"fac": [["Careers", "https://www.iict.res.in/CAREERS"]], "pd": [], "people": null}, "CSIR-IIP Dehradun": {"fac": [], "pd": [], "people": null}, "CSIR-CSMCRI Bhavnagar": {"fac": [["Job positions", "https://www.csmcri.res.in/jobs"], ["Job notifications", "https://www.csmcri.res.in/opportunities"]], "pd": [], "people": null}, "CSIR-CLRI Chennai": {"fac": [["Careers", "https://www.clri.org/Careers.aspx"]], "pd": [], "people": null}, "CSIR-NIIST Thiruvananthapuram": {"fac": [["Permanent positions", "https://www.niist.res.in/opportunities-and-careers/permanent-positions"]], "pd": [["Temporary positions", "https://www.niist.res.in/opportunities-and-careers/temporary-position"]], "people": null}, "CSIR-NEIST Jorhat": {"fac": [], "pd": [], "people": null}, "CSIR-CCMB Hyderabad": {"fac": [["Faculty positions", "https://www.ccmb.res.in/job-notifications/?category=faculty"], ["Regular positions", "https://www.ccmb.res.in/job-notifications/?category=regular"]], "pd": [["Project positions", "https://www.ccmb.res.in/job-notifications/?category=project"]], "people": null}, "CSIR-IGIB New Delhi": {"fac": [["Permanent positions", "https://www.igib.res.in/PermanentPositions.html"]], "pd": [["Project positions", "https://www.igib.res.in/projects_positions.html"]], "people": null}, "CSIR-IICB Kolkata": {"fac": [["Careers", "https://iicb.res.in/careers"], ["Current openings", "https://iicb.res.in/careers/openings"]], "pd": [], "people": null}, "CSIR-CDRI Lucknow": {"fac": [], "pd": [], "people": null}, "CSIR-IITR Lucknow": {"fac": [["Recruitment", "https://iitr.res.in/En/Recruitment.aspx"]], "pd": [], "people": null}, "CSIR-NBRI Lucknow": {"fac": [["Recruitment notices", "https://www.nbri.res.in/en/Recruitment-Notice"]], "pd": [], "people": null}, "CSIR-CIMAP Lucknow": {"fac": [["Vacancies", "https://cimap.res.in/cimhindi/pages/Vacancies.aspx"]], "pd": [], "people": null}, "CSIR-IMTECH Chandigarh": {"fac": [["Recruitment", "https://www.imtech.res.in/recruitment"]], "pd": [], "people": null}, "CSIR-IHBT Palampur": {"fac": [["Recruitment", "https://www.ihbt.res.in/en/other-links/recruitment"]], "pd": [], "people": null}, "CSIR-IIIM Jammu": {"fac": [["Permanent positions", "https://iiim.res.in/permanent-position/"]], "pd": [["Temporary positions", "https://iiim.res.in/temporary-position/"]], "people": null}, "CSIR-CFTRI Mysuru": {"fac": [["Regular positions", "https://cftri.res.in/recruitments/regular-positions"]], "pd": [["Project positions", "https://cftri.res.in/recruitments/project-positions"]], "people": null}, "CSIR-NIScPR New Delhi": {"fac": [["Jobs", "https://www.niscpr.res.in/jobs"]], "pd": [], "people": null}, "CSIR Madras Complex (CSIR-CMC)": {"fac": [["Careers", "https://www.csircmc.res.in/careers"]], "pd": [], "people": null}}, "units": {}};
+
+const cp = $("cp"); let cpHide = null, cpFor = null;
+const lnk = (l,u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(l)}</a></li>`;
+function cpHtml(b){
+  const r = INSTS[+b.dataset.r], u = CAREERS.units[b.dataset.u] || {}, ins = CAREERS.inst[r.n] || {fac:[],pd:[]};
+  let h = `<h4><span class="b ${b.dataset.t}">${b.dataset.t}</span><span>${b.dataset.n}<br><span class="note">${esc(r.n)} · ${TYPE[b.dataset.t].split(" ")[0]}</span></span></h4>`;
+  h += `<h5>Faculty / people</h5><ul>`;
+  if (b.dataset.t === "J") h += ins.people ? lnk("Institute faculty directory", ins.people) : `<li class="none">No faculty directory found</li>`;
+  else if (u.p) h += lnk("Faculty list", u.p);
+  else if (u.kgp) h += `<li><a href="${esc(b.dataset.u)}" target="_blank" rel="noopener noreferrer">Unit page</a> <span class="note">(choose “Faculty” in its Select People menu)</span></li>`;
+  else if (ins.people) h += `<li><a href="${esc(ins.people)}" target="_blank" rel="noopener noreferrer">Institute faculty directory</a> <span class="note">(no separate unit page)</span></li>`;
+  else h += `<li class="none">No separate faculty page found</li>`;
+  h += `</ul>`;
+  if (u.j && u.j.length) h += `<h5>This unit's openings</h5><ul>${u.j.map(x=>lnk(x[0],x[1])).join("")}</ul>`;
+  h += `<h5>${esc(r.n)}: recruitment (scientists, staff &amp; regular posts)</h5><ul>${ins.fac.length ? ins.fac.map(x=>lnk(x[0],x[1])).join("") : '<li class="none">Not found</li>'}</ul>`;
+  h += `<h5>${esc(r.n)}: postdoc / research / project positions</h5><ul>${ins.pd.length ? ins.pd.map(x=>lnk(x[0],x[1])).join("") : (ins.fac.length ? '<li class="none">Listed on the page above</li>' : '<li class="none">Not found</li>')}</ul>`;
+  if (ins.note) h += `<p class="note" style="margin:6px 0 0">${esc(ins.note)}</p>`;
+  return h;
+}
+function cpShow(b){
+  clearTimeout(cpHide); if (cpFor === b && cp.style.display === "block") return;
+  cpFor = b; cp.innerHTML = cpHtml(b); cp.style.display = "block";
+  const br = b.getBoundingClientRect(), w = cp.offsetWidth, hgt = cp.offsetHeight;
+  let x = br.left + scrollX, y = br.bottom + scrollY + 6;
+  x = Math.max(scrollX + 8, Math.min(x, scrollX + document.documentElement.clientWidth - w - 8));
+  if (br.bottom + hgt + 12 > innerHeight && br.top - hgt - 6 > 0) y = br.top + scrollY - hgt - 6;
+  cp.style.left = x + "px"; cp.style.top = y + "px";
+}
+function cpLater(){ clearTimeout(cpHide); cpHide = setTimeout(() => { cp.style.display = "none"; cpFor = null; }, 250); }
+document.addEventListener("mouseover", e => { const b = e.target.closest("#rows .b"); if (b) cpShow(b); else if (e.target.closest("#cp")) clearTimeout(cpHide); });
+document.addEventListener("mouseout", e => { if (e.target.closest("#rows .b, #cp") && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest("#cp, #rows .b"))) cpLater(); });
+document.addEventListener("focusin", e => { const b = e.target.closest("#rows .b"); if (b) cpShow(b); });
+document.addEventListener("click", e => { const b = e.target.closest("#rows .b"); if (b) { cpShow(b); e.stopPropagation(); } else if (!e.target.closest("#cp")) { cp.style.display = "none"; cpFor = null; } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { cp.style.display = "none"; cpFor = null; } });
+render();
+</script>
+</body>
+</html>

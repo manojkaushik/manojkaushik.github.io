@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Verified directory of CSE / IT and AI / ML / Data Science departments and research centres at 30 IIITs.">
+<title>IIIT Academic Units Directory · CSE / IT · AI / Data Science</title>
+<style>
+:root{--ink:#16233a;--muted:#5f6f86;--line:#e3e8ef;--bg:#f6f8fb;--head:#0f2a44;--blue:#17558a;
+--d:#1f6feb;--s:#8a3ffc;--c:#0f8a5f;--l:#b26a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--head);color:#fff;padding:14px 16px 12px}
+.wrap{max-width:1500px;margin:0 auto}
+h1{font-size:clamp(19px,2.6vw,25px);margin:0 0 3px;font-weight:700;letter-spacing:-.01em}
+.sub{margin:0;color:#c9d8e8;font-size:13px}
+main{padding:14px 12px 26px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.tools input,.tools select{font:inherit;padding:8px 10px;border:1px solid #c8d2df;border-radius:8px;background:#fff;color:var(--ink)}
+#q{flex:1 1 300px;min-width:200px}
+.count{margin-left:auto;color:var(--muted);font-size:12.5px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{font:inherit;font-size:12px;padding:4px 10px;border:1px solid #c8d2df;border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.info{position:relative;flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid #c8d2df;border-radius:8px;background:#fff;color:#b26a00;font-size:16px;cursor:help;user-select:none}
+.info:hover,.info:focus{border-color:var(--blue);outline:none}
+.pop{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:10;width:min(360px,88vw);padding:10px 12px;background:#fff;border:1px solid #c8d2df;border-radius:9px;box-shadow:0 8px 24px rgba(15,42,68,.18);font-size:12px;line-height:1.5;color:var(--muted);cursor:auto;text-align:left}
+.pop::before{content:"";position:absolute;right:0;left:0;top:-8px;height:8px}
+.info:hover .pop,.info:focus-within .pop{display:block}
+.pop>span{display:block;margin:0 0 5px}.pop>span:last-child{margin:0}
+.pop b{color:var(--ink);font-weight:600}
+.tablebox{background:#fff;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:960px}
+th,td{text-align:left;vertical-align:top;padding:7px 9px;border-bottom:1px solid var(--line)}
+thead th{position:sticky;top:0;z-index:3;box-shadow:0 1px 0 var(--line);background:#eef2f7;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#475569;white-space:nowrap}
+tbody tr:hover{background:#fafcff}
+td.iit{font-weight:650;white-space:normal;overflow-wrap:break-word;width:165px;min-width:165px;max-width:165px;position:sticky;left:0;background:#fff;z-index:1}
+tbody tr:hover td.iit{background:#fafcff}
+td.iit small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+td.iit .reg{display:inline-block;margin-top:2px;font-size:10.5px;font-weight:500;color:#475569;background:#eef2f7;border-radius:4px;padding:0 5px}
+.u{display:flex;align-items:flex-start;gap:5px;margin:0 0 4px;line-height:1.3}
+.u:last-child{margin-bottom:0}
+a{color:var(--blue);text-decoration:none;font-weight:550}
+a:hover{text-decoration:underline}
+a:focus-visible,.chip:focus-visible{outline:2px solid #f59e0b;outline-offset:1px}
+.b{flex:none;display:inline-grid;place-items:center;width:17px;height:17px;border-radius:4px;font-size:10px;font-weight:700;color:#fff;margin-top:1px}
+.b{cursor:help}.b:hover,.b:focus{outline:2px solid #f59e0b;outline-offset:1px}
+#cp{position:absolute;z-index:20;display:none;width:min(380px,92vw);padding:10px 12px;background:#fff;border:1px solid #c8d2df;border-radius:9px;box-shadow:0 10px 28px rgba(15,42,68,.22);font-size:12.5px;line-height:1.45}
+#cp h4{margin:0 0 6px;font-size:13px;color:var(--ink);display:flex;gap:6px;align-items:flex-start}
+#cp h5{margin:8px 0 3px;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+#cp ul{margin:0;padding:0 0 0 14px}#cp li{margin:1px 0}
+#cp .none{color:var(--muted);font-style:italic}
+.b.J{background:#c2410c;width:auto;padding:0 6px;margin-top:5px;display:inline-grid;font-size:10.5px}.b.D{background:var(--d)}.b.S{background:var(--s)}.b.C{background:var(--c)}.b.L{background:var(--l)}
+.note{font-size:11px;color:var(--muted);font-weight:400}
+.home{white-space:nowrap}
+mark{background:#fff1a8;color:inherit;padding:0}
+.t{display:inline-block;margin:2px 4px 0 0;font-size:10.5px;font-weight:600;border-radius:4px;padding:0 5px;color:#fff}
+.t1{background:#9a6700}.t2{background:#1f6feb}.t3{background:#0f8a5f}.t4{background:#6e7781}
+.nirf{display:block;font-size:11px;font-weight:500;color:#334155;margin-top:2px}
+tr.grp td{position:static;background:#dfe7f1;font-weight:700;font-size:12.5px;color:#0f2a44;padding:6px 10px;border-bottom:1px solid #c8d2df}
+tr.grp td span{font-weight:400;color:#475569;font-size:11.5px;margin-left:6px}
+.empty{text-align:center;padding:22px;color:var(--muted)}
+footer{padding:0 12px 26px;color:var(--muted);font-size:12px}
+footer .wrap{border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:760px){
+  header{padding:14px 12px}
+  .count{margin-left:0;flex:1}
+  table,thead,tbody,tr,td{display:block;min-width:0;width:100%}
+  thead{display:none}
+  tbody tr{border-bottom:6px solid var(--bg);padding:4px 0}
+  tr.grp td{position:static;font-size:13px}
+  td{border:0;padding:5px 10px}
+  td.iit{width:auto;min-width:0;max-width:none;position:static;font-size:15px;background:#f1f5fa}
+  td[data-l]:not(.iit)::before{content:attr(data-l);display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:2px}
+  td.blank{display:none}
+}
+@media print{.tools,.chips{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <nav id="site-nav"></nav><script src="header.js"></script>
+</div></header>
+
+<main class="wrap">
+  <div class="tools" role="search">
+    <input id="q" type="search" placeholder="Search IIIT, department, school, centre or area (e.g. AI, remote sensing, climate)…" aria-label="Search directory">
+    <select id="region" aria-label="Filter by region or state"></select>
+    <select id="group" aria-label="Group by">
+      <option value="tier">Group: prestige tier (NIRF)</option>
+      <option value="gen">Group: IIIT type</option>
+      <option value="region">Group: region</option>
+      <option value="">No grouping</option>
+    </select>
+    <select id="sort" aria-label="Sort">
+      <option value="nirf">Sort: NIRF rank</option>
+      <option value="az">Sort: A → Z</option>
+      <option value="za">Sort: Z → A</option>
+      <option value="region">Sort: by region</option>
+      <option value="state">Sort: by state</option>
+    </select>
+    <span class="count" id="count" aria-live="polite"></span>
+    <span class="info" tabindex="0" aria-label="Legend" title="">★<span class="legend pop" role="tooltip"><span><span class="b D">D</span> <b>Department</b>: degree-granting academic department</span>
+    <span><span class="b S">S</span> <b>School</b>: school or multi-discipline academic unit</span>
+    <span><span class="b C">C</span> <b>Centre</b>: research centre, centre of excellence, hub or academy</span>
+    <span><span class="b L">L</span> <b>Lab</b>: named research lab or group</span>
+    <span><b>Hover or tap a badge</b> to see that unit's faculty list, its own openings, and the IIIT's faculty and postdoc / project recruitment pages. The orange <b>Jobs</b> tag under each IIIT name shows the institute-wide links.</span>
+    <span>Blank cell: no matching unit, or none confirmed on the official website.</span>
+    <span><b>Prestige tier</b> from the official <a href="https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html" target="_blank" rel="noopener noreferrer">NIRF 2025 Engineering ranking</a>:
+      <span class="t t1">Tier 1</span>rank 1–50 <span class="t t2">Tier 2</span>51–100 <span class="t t3">Tier 3</span>bands 101–300 <span class="t t4">Tier 4</span>not in the 2025 Engineering list</span>
+    <span><b>Columns:</b> Information Technology departments are listed under CSE. Civil and environmental columns are left out because no IIIT has such a department.</span></span></span>
+    
+  </div>
+  <div class="chips" id="chips" aria-label="Filter by research area"></div>
+  <div class="tablebox">
+    <table>
+      <thead><tr>
+        <th>IIIT</th><th>Institute website</th><th>CSE / IT</th><th>AI / ML / Data Science</th>
+        <th>Other related centres &amp; labs</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden>No matching IIIT or academic unit. Try a broader term.</div>
+  </div>
+</main>
+
+<div id="cp" role="dialog" aria-label="Faculty and recruitment links"></div>
+<footer><div class="wrap">
+  Independent academic directory compiled using official IIIT websites. Department structures and webpages may change; users should consult the linked institute websites for the latest information.
+  <br><span style="font-size:11px">Links checked December 2026.</span>
+</div></footer>
+
+<script>
+/* Unit format: [type, name, url, extra search tags]
+   type: D = Department, S = School, C = Centre / CoE / Hub / Academy, L = Lab / research group */
+const IIITS = [
+ {n:"IIIT Hyderabad", gen:1, nirf:38, score:58.45, note:"Organised by research centres rather than departments.", city:"Hyderabad", state:"Telangana", region:"South", home:"https://www.iiit.ac.in/",
+  cse:[["C", "Centre for Security, Theory and Algorithmic Research (CSTAR)", "https://cstar.iiit.ac.in/", "theory cryptography security"],
+      ["C", "Software Engineering Research Center (SERC)", "https://serc.iiit.ac.in/"],
+      ["L", "Computer Systems Group", "http://csg.iiit.ac.in/"]],
+  ai:[["C", "Kohli Center on Intelligent Systems (KCIS)", "http://kcis.iiit.ac.in/", "ai"],
+      ["C", "Language Technologies Research Centre (LTRC)", "http://ltrc.iiit.ac.in/", "nlp language"],
+      ["L", "Machine Learning Lab", "https://mll.iiit.ac.in/"],
+      ["C", "iHub-Data (Technology Innovation Hub on data)", "https://ihub-data.iiit.ac.in/", "data"]],
+  other:[["C", "Robotics Research Center", "http://robotics.iiit.ac.in/"],
+      ["L", "Lab for Spatial Informatics", "https://lsi.iiit.ac.in/", "geospatial gis remote sensing"],
+      ["C", "Smart City Research Center", "https://smartcityresearch.iiit.ac.in/", "smart cities"],
+      ["C", "Cyber MANTHAN (cybersecurity research & innovation)", "https://cybermanthan.iiit.ac.in/", "cyber security"]]},
+ {n:"IIIT Delhi", gen:1, nirf:63, score:51.33, city:"New Delhi", state:"Delhi", region:"North", home:"https://www.iiitd.ac.in/",
+  cse:[["D", "Computer Science & Engineering", "https://cse.iiitd.ac.in/"]],
+  ai:[["C", "Infosys Centre for Artificial Intelligence", "https://cai.iiitd.ac.in/"]]},
+ {n:"IIIT Bangalore", gen:1, nirf:69, score:50.46, city:"Bengaluru", state:"Karnataka", region:"South", home:"https://www.iiitb.ac.in/",
+  cse:[["D", "Computer Science & Engineering", "https://cse.iiitb.ac.in/"]],
+  ai:[["D", "Data Science and Artificial Intelligence", "https://dsai.iiitb.ac.in/"],
+      ["C", "Machine Intelligence & Robotics CoE (MINRO)", "https://www.iiitb.ac.in/machine-intelligence-robotics-coe-minro", "robotics"],
+      ["C", "Cognitive Computing Centre of Excellence", "https://cognitive.iiitb.ac.in/"],
+      ["C", "Karnataka AI Hub", "https://ai-hub.iiitb.ac.in/"],
+      ["L", "Scalable Data Science and AI Lab (ScaDS)", "https://www.iiitb.ac.in/labs/scads-lab/scads-lab"]],
+  other:[["L", "Spatial Computing Lab (remote sensing, GIS)", "https://sclab.iiitb.ac.in/", "geospatial gis remote sensing"],
+      ["C", "E-Health Research Centre (EHRC)", "https://www.iiitb.ac.in/ehealth-research-centre-ehrc"],
+      ["C", "Centre for IT & Public Policy (CITAPP)", "https://www.iiitb.ac.in/centre-for-it-public-policy-citapp"]]},
+ {n:"ABV-IIITM Gwalior", gen:2, nirf:96, score:46.25, city:"Gwalior", state:"Madhya Pradesh", region:"Central", home:"https://www.iiitm.ac.in/",
+  cse:[["D", "Computer Science & Engineering", "https://www.iiitm.ac.in/departments/computer-science-engineering"],
+      ["D", "Information Technology", "https://www.iiitm.ac.in/departments/information-technology", "it"]],
+  other:[["L", "Robotics Lab", "https://www.iiitm.ac.in/robotics-lab"]]},
+ {n:"IIIT Allahabad", gen:2, nirf:null, score:null, band:"101–150", city:"Prayagraj", state:"Uttar Pradesh", region:"North", home:"https://www.iiita.ac.in/",
+  cse:[["D", "Information Technology", "https://www.iiita.ac.in/department-information-technology/home", "it computer science"]],
+  ai:[["C", "Center for Cognitive Computing (CCC)", "https://www.iiita.ac.in/center-cognitive-computing-ccc"]],
+  other:[["C", "Center for Intelligent Robotics (CIR)", "https://www.iiita.ac.in/center-intelligent-robotics-cir"]]},
+ {n:"IIITDM Jabalpur", gen:2, nirf:null, score:null, band:"101–150", city:"Jabalpur", state:"Madhya Pradesh", region:"Central", home:"https://www.iiitdmj.ac.in/",
+  cse:[["D", "Computer Science & Engineering", "https://cse.iiitdmj.ac.in/"]]},
+ {n:"IIITDM Kancheepuram", gen:2, nirf:null, score:null, band:"151–200", city:"Chennai", state:"Tamil Nadu", region:"South", home:"https://www.iiitdm.ac.in/",
+  cse:[["D", "Computer Science and Engineering", "https://www.iiitdm.ac.in/academics/departments/cse"]]},
+ {n:"IIITDM Kurnool", gen:2, nirf:null, score:null, city:"Kurnool", state:"Andhra Pradesh", region:"South", home:"https://iiitk.ac.in/",
+  cse:[["D", "Computer Science and Engineering", "https://iiitk.ac.in/Computer-Science-and-Engineering/page"]]},
+ {n:"IIIT Bhubaneswar", gen:1, nirf:null, score:null, city:"Bhubaneswar", state:"Odisha", region:"East", home:"https://www.iiit-bh.ac.in/",
+  cse:[["D", "Computer Science & Engineering", "https://www.iiit-bh.ac.in/department/department-of-computer-science/"]]},
+ {n:"IIIT Naya Raipur", gen:1, nirf:null, score:null, band:"201–300", note:"No department pages on the official website; research labs are listed.", city:"Nava Raipur", state:"Chhattisgarh", region:"Central", home:"https://www.iiitnr.ac.in/",
+  ai:[["L", "Artificial Intelligence and Deep Learning Lab", "https://www.iiitnr.ac.in/content/aidl"],
+      ["L", "Data Science Lab", "https://www.iiitnr.ac.in/content/data-science-lab"]]},
+ {n:"IIIT Guwahati", gen:3, nirf:null, score:null, band:"201–300", city:"Guwahati", state:"Assam", region:"Northeast", home:"https://www.iiitg.ac.in/",
+  cse:[["D", "Computer Science and Engineering", "https://www.iiitg.ac.in/department/cse"]]},
+ {n:"IIIT Sri City", gen:3, nirf:null, score:null, note:"No department pages on the official website; research centres and groups are listed.", city:"Sri City", state:"Andhra Pradesh", region:"South", home:"https://iiits.ac.in/",
+  ai:[["C", "Spatial Analytics & Machine Intelligence", "https://iiits.ac.in/research/research-centers/spatial-analytics-machine-intelligence/", "geospatial"],
+      ["L", "Secure Computing and Computer Vision Lab", "https://iiits.ac.in/research/research-centers/secure-computing-and-computer-vision-lab/", "vision security"]],
+  other:[["C", "Center for Smart Cities", "https://iiits.ac.in/research/research-centers/center-for-smart-cities/", "smart cities"],
+      ["L", "Geospatial and Environmental Modeling Group", "https://iiits.ac.in/research/research-groups/geospatial-and-environmental-modeling-group/", "geospatial gis remote sensing"],
+      ["L", "NextGen Cyber Security Research Group", "https://iiits.ac.in/research/research-groups/nextgen-cyber-security-research-group/", "cyber security"]]},
+ {n:"IIIT Vadodara", gen:3, nirf:null, score:null, city:"Gandhinagar", state:"Gujarat", region:"West", home:"https://iiitvadodara.ac.in/",
+  cse:[["D", "Computer Science and Engineering", "https://iiitvadodara.ac.in/page.php?slug=departments#cse"]]},
+ {n:"IIIT Kota", gen:3, nirf:null, score:null, city:"Kota", state:"Rajasthan", region:"West", home:"https://iiitkota.ac.in/",
+  cse:[["D", "Computer Science and Engineering", "https://iiitkota.ac.in/computer-science-eng"]],
+  ai:[["D", "Artificial Intelligence and Data Engineering", "https://iiitkota.ac.in/ai-de"]]},
+ {n:"IIIT Tiruchirappalli", gen:3, nirf:null, score:null, city:"Tiruchirappalli", state:"Tamil Nadu", region:"South", home:"https://iiitt.ac.in/",
+  cse:[["D", "Computer Science and Engineering", "https://iiitt.ac.in/departments/cse"]]},
+ {n:"IIIT Una", gen:3, nirf:null, score:null, note:"Its School of Computing pages were empty when checked (Dec 2026).", city:"Una", state:"Himachal Pradesh", region:"North", home:"https://iiitu.ac.in/"},
+ {n:"IIIT Sonepat", gen:3, nirf:null, score:null, note:"No department pages on the official website.", city:"Sonepat", state:"Haryana", region:"North", home:"https://iiitsonepat.ac.in/"},
+ {n:"IIIT Kalyani", gen:3, nirf:null, score:null, note:"No department pages on the official website.", city:"Kalyani", state:"West Bengal", region:"East", home:"https://iiitkalyani.ac.in/"},
+ {n:"IIIT Lucknow", gen:3, nirf:null, score:null, note:"No department pages on the official website.", city:"Lucknow", state:"Uttar Pradesh", region:"North", home:"https://iiitl.ac.in/",
+  ai:[["C", "Centre for Data Science and Artificial Intelligence (CDSAI)", "https://iiitl.ac.in/index.php/cdsai/"]]},
+ {n:"IIIT Dharwad", gen:3, nirf:null, score:null, note:"Both departments are tabs on one Departments page.", city:"Dharwad", state:"Karnataka", region:"South", home:"https://www.iiitdwd.ac.in/",
+  cse:[["D", "Computer Science and Engineering", "https://www.iiitdwd.ac.in/academics/departments/"]],
+  ai:[["D", "Data Science and Artificial Intelligence", "https://www.iiitdwd.ac.in/academics/departments/#dsai"]]},
+ {n:"IIIT Kottayam", gen:3, nirf:null, score:null, note:"No department pages on the official website (programme pages only).", city:"Kottayam", state:"Kerala", region:"South", home:"https://www.iiitkottayam.ac.in/",
+  ai:[["L", "QuDAIS Lab (quantum technology in AI systems)", "https://qudaislab.iiitkottayam.ac.in/", "quantum"]]},
+ {n:"IIIT Manipur", gen:3, nirf:null, score:null, city:"Imphal", state:"Manipur", region:"Northeast", home:"https://www.iiitmanipur.ac.in/",
+  cse:[["D", "Computer Science & Engineering", "https://www.iiitmanipur.ac.in/pages/academic/academicCSE.php"]]},
+ {n:"IIIT Nagpur", gen:3, nirf:null, score:null, city:"Nagpur", state:"Maharashtra", region:"West", home:"https://iiitn.ac.in/",
+  cse:[["D", "Computer Science & Engineering", "https://iiitn.ac.in/departments/cse"]]},
+ {n:"IIIT Pune", gen:3, nirf:null, score:null, city:"Pune", state:"Maharashtra", region:"West", home:"https://www.iiitp.ac.in/",
+  cse:[["D", "Computer Science and Engineering", "https://www.iiitp.ac.in/departments/cse"]]},
+ {n:"IIIT Ranchi", gen:3, nirf:null, score:null, city:"Ranchi", state:"Jharkhand", region:"East", home:"https://iiitranchi.ac.in/",
+  cse:[["D", "Computer Science & Engineering", "https://iiitranchi.ac.in/CSE.aspx"]]},
+ {n:"IIIT Bhopal", gen:3, nirf:null, score:null, city:"Bhopal", state:"Madhya Pradesh", region:"Central", home:"https://iiitbhopal.ac.in/",
+  cse:[["D", "Computer Science and Engineering", "https://iiitbhopal.ac.in/department/computer-science-and-engineering"],
+      ["D", "Information Technology", "https://iiitbhopal.ac.in/department/information-technology", "it"]]},
+ {n:"IIIT Bhagalpur", gen:3, nirf:null, score:null, city:"Bhagalpur", state:"Bihar", region:"East", home:"https://www.iiitbh.ac.in/",
+  cse:[["D", "Computer Science and Engineering", "https://www.iiitbh.ac.in/index.php/computer-science-and-engineering"]],
+  ai:[["L", "Artificial Intelligence Lab", "https://www.iiitbh.ac.in/ai-lab"]]},
+ {n:"IIIT Agartala", gen:3, nirf:null, score:null, city:"Agartala", state:"Tripura", region:"Northeast", home:"https://iiitagartala.ac.in/",
+  cse:[["D", "Computer Science & Engineering", "https://iiitagartala.ac.in/departments/cse"]]},
+ {n:"IIIT Raichur", gen:3, nirf:null, score:null, note:"No department pages on the official website.", city:"Raichur", state:"Karnataka", region:"South", home:"https://iiitr.ac.in/",
+  ai:[["C", "Centre of Excellence in Artificial Intelligence (ARIA CoE-AI)", "https://aria.iiitr.ac.in/coe-ai.html"]]},
+ {n:"IIIT Surat", gen:3, nirf:null, score:null, city:"Surat", state:"Gujarat", region:"West", home:"https://iiitsurat.ac.in/",
+  cse:[["D", "Computer Science and Engineering", "https://iiitsurat.ac.in/cse/about"]]}
+];
+
+/* Column definitions and baseline search tags per column */
+const COLS = [
+  {k:"cse",   l:"CSE / IT",                          tags:"cse computer science computing engineering"},
+  {k:"ai",    l:"AI / ML / Data Science",            tags:"ai ml artificial intelligence machine learning data science analytics"},
+  {k:"other", l:"Other related centres & labs",      tags:""}
+];
+const TYPE = {D:"department", S:"school", C:"centre center", L:"lab group", J:"institute"};
+
+/* Area quick filters: label -> regex tested against the row's searchable text */
+const AREAS = [
+  ["All", null],
+  ["AI / ML / DS", /\b(ai|ml|artificial intelligence|machine learning|data science|intelligent|intelligence)\b/],
+  ["Computer Science", /\b(cse|computer science|computing)\b/],
+  ["Information Technology", /information technology/],
+  ["Language & Vision", /language|vision|cognitive/],
+  ["Cyber security", /cyber|security/],
+  ["Geospatial / Smart cities", /geospatial|spatial|remote sensing|gis\b|smart cit/],
+  ["Robotics", /robot|autonomous/]
+];
+
+const TIERS = {1:"Tier 1 · NIRF rank 1–50", 2:"Tier 2 · NIRF rank 51–100", 3:"Tier 3 · NIRF rank bands 101–150 to 201–300", 4:"Tier 4 · not in the NIRF 2025 Engineering list"};
+const GENS = {1:["State & deemed-university IIITs","set up by state governments or as not-for-profit deemed universities"], 2:["Ministry of Education IIITs","fully centrally funded Institutes of National Importance"],
+              3:["PPP IIITs","public–private partnership IIITs under the IIIT (PPP) Act, 2017"]};
+const tierOf = r => r.nirf ? (r.nirf <= 50 ? 1 : 2) : r.band ? 3 : 4;
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let area = 0;
+
+/* Precompute searchable text for each row */
+IIITS.forEach(r => {
+  r.tier = tierOf(r);
+  let t = [r.n, r.city, r.state, r.region, "tier " + r.tier, GENS[r.gen][0], r.band ? "nirf band " + r.band : ""].join(" ");
+  COLS.forEach(c => (r[c.k]||[]).forEach(u => { t += " " + [u[1], u[3]||"", TYPE[u[0]], c.tags].join(" "); }));
+  r._t = t.toLowerCase();
+});
+
+/* Region / state filter options */
+(function(){
+  const regions = [...new Set(IIITS.map(r=>r.region))].sort();
+  const states = [...new Set(IIITS.map(r=>r.state))].sort();
+  $("region").innerHTML = '<option value="">All regions &amp; states</option>' +
+    '<optgroup label="Region">' + regions.map(x=>`<option value="r:${esc(x)}">${esc(x)}</option>`).join("") + '</optgroup>' +
+    '<optgroup label="State / UT">' + states.map(x=>`<option value="s:${esc(x)}">${esc(x)}</option>`).join("") + '</optgroup>';
+  $("chips").innerHTML = AREAS.map((a,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${i===0}">${esc(a[0])}</button>`).join("");
+})();
+
+function hl(text, terms){
+  let s = esc(text);
+  terms.forEach(t => { if (t.length > 1) s = s.replace(new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + ")","gi"), "<mark>$1</mark>"); });
+  return s;
+}
+function cell(list, terms, ri){
+  if (!list || !list.length) return "";
+  return list.map(u => `<div class="u"><span class="b ${u[0]}" tabindex="0" role="button" aria-label="Faculty and recruitment links for ${esc(u[1])}" data-r="${ri}" data-t="${u[0]}" data-n="${esc(u[1])}" data-u="${esc(u[2])}">${u[0]}</span><a href="${esc(u[2])}" target="_blank" rel="noopener noreferrer">${hl(u[1], terms)}</a></div>`).join("");
+}
+
+function render(){
+  const q = $("q").value.toLowerCase().trim();
+  const terms = q.split(/\s+/).filter(Boolean);
+  const rf = $("region").value;
+  const ar = AREAS[area][1];
+  let rows = IIITS.filter(r =>
+    terms.every(t => r._t.includes(t)) &&
+    (!rf || (rf.startsWith("r:") ? r.region === rf.slice(2) : r.state === rf.slice(2))) &&
+    (!ar || ar.test(r._t))
+  );
+  const s = $("sort").value;
+  const k = r => r.n.replace(/^[A-Z-]*IIIT[A-Z]*\s*/,"").replace(/[()]/g,"");
+  const nm = (a,b) => k(a).localeCompare(k(b), "en", {sensitivity:"base"});
+  const rk = r => r.nirf ?? (r.band ? 100 + parseInt(r.band) : 999);
+  const nr = (a,b) => rk(a) - rk(b) || nm(a,b);
+  const by = {nirf:nr, az:nm, za:(a,b)=>nm(b,a),
+              region:(a,b)=>a.region.localeCompare(b.region)||nm(a,b),
+              state:(a,b)=>a.state.localeCompare(b.state)||nm(a,b)};
+  rows.sort(by[s]);
+  const g = $("group").value;
+  const gkey = r => g === "tier" ? r.tier : g === "gen" ? r.gen : g === "region" ? r.region : "";
+  if (g) rows.sort((a,b) => { const x = gkey(a), y = gkey(b); return x < y ? -1 : x > y ? 1 : by[s](a,b); });
+  let last = null;
+  $("rows").innerHTML = rows.map(r => {
+    let head = "";
+    if (g && gkey(r) !== last) {
+      last = gkey(r);
+      const n = rows.filter(x => gkey(x) === last).length;
+      const label = g === "tier" ? TIERS[last] : g === "gen" ? `${GENS[last][0]}<span>${GENS[last][1]}</span>` : esc(last);
+      head = `<tr class="grp"><td colspan="7">${label}<span>${n} IIIT${n>1?"s":""}</span></td></tr>`;
+    }
+    const ri = IIITS.indexOf(r);
+    const tds = COLS.map(c => { const h = cell(r[c.k], terms, ri); return `<td data-l="${esc(c.l)}"${h?"":' class="blank"'}>${h}</td>`; }).join("");
+    const rank = r.nirf ? `NIRF 2025: #${r.nirf} (score ${r.score.toFixed(2)})` : r.band ? `NIRF 2025: rank band ${r.band}` : "NIRF 2025: not in Engineering list";
+    return head + `<tr><td class="iit" data-l="IIIT">${hl(r.n, terms)}<small>${hl(r.city + ", " + r.state, terms)}</small><span class="t t${r.tier}">Tier ${r.tier}</span><span class="reg">${esc(r.region)}</span><span class="nirf">${rank}</span><span class="b J" tabindex="0" role="button" aria-label="Faculty and recruitment links for ${esc(r.n)}" data-r="${ri}" data-t="J" data-n="Institute-wide faculty &amp; recruitment" data-u="">Jobs</span>${r.note ? `<small style="color:#b45309">${esc(r.note)}</small>` : ""}</td>` +
+           `<td data-l="Institute website" class="home"><div class="u"><a href="${esc(r.home)}" target="_blank" rel="noopener noreferrer">${esc(r.home.replace(/^https?:\/\//,"").replace(/\/$/,""))}</a></div></td>` + tds + `</tr>`;
+  }).join("");
+  $("count").textContent = `${rows.length} of ${IIITS.length} IIITs`;
+  $("empty").hidden = rows.length !== 0;
+}
+
+$("q").addEventListener("input", render);
+$("region").addEventListener("change", render);
+$("sort").addEventListener("change", render);
+$("group").addEventListener("change", render);
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  area = +b.dataset.i;
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+  render();
+});
+
+/* Faculty / people and recruitment pages, checked on the official sites (Dec 2026).
+   units: p = faculty/people page, j = the unit's own openings; kgp = list loads from the unit page's 'Select People' menu.
+   inst: fac = faculty recruitment, pd = postdoc / research / project positions. */
+const CAREERS = {"inst": {"IIIT Hyderabad": {"fac": [["Careers @ IIIT Hyderabad (faculty & all positions)", "https://www.iiit.ac.in/careers/"]], "pd": [], "people": "https://www.iiit.ac.in/faculty"}, "IIIT Delhi": {"fac": [["Tenure-track faculty recruitment", "https://iiitd.ac.in/careers/faculty"]], "pd": [["Teaching / postdoc fellow positions", "https://iiitd.ac.in/careers/tfpositions"], ["Project positions", "https://iiitd.ac.in/careers/pc"]], "people": "https://www.iiitd.ac.in/people/faculty"}, "IIIT Bangalore": {"fac": [["Careers @ IIIT Bangalore", "https://www.iiitb.ac.in/careers"]], "pd": [], "people": "https://www.iiitb.ac.in/faculty"}, "ABV-IIITM Gwalior": {"fac": [["Recruitments (faculty, JRF, project & intern posts)", "https://www.iiitm.ac.in/recruitments"]], "pd": [], "people": null}, "IIIT Allahabad": {"fac": [["Rolling advertisement: Assistant Professor", "https://www.iiita.ac.in/rolling-advertisement-post-assistant-professor"]], "pd": [["Homepage notices (JRF / RA project adverts)", "https://www.iiita.ac.in/"]], "people": "https://www.iiita.ac.in/faculty"}, "IIITDM Jabalpur": {"fac": [["Jobs @ IIITDMJ", "https://www.iiitdmj.ac.in/jobs.php"]], "pd": [["Project vacancies", "https://www.iiitdmj.ac.in/pv.php"]], "people": "http://faculty.iiitdmj.ac.in"}, "IIITDM Kancheepuram": {"fac": [["Faculty recruitment", "https://www.iiitdm.ac.in/recruitment/faculty-recruitment"]], "pd": [["Project positions", "https://www.iiitdm.ac.in/recruitment/project-positions"]], "people": "https://www.iiitdm.ac.in/people/faculty"}, "IIITDM Kurnool": {"fac": [["Regular faculty positions", "https://iiitk.ac.in/Regular-Faculty-Positions/page"], ["Career opportunities", "http://iiitk.ac.in/Career-Opportunities/page"]], "pd": [["Project recruitments", "https://iiitk.ac.in/Project-Recruitments/page"]], "people": null}, "IIIT Bhubaneswar": {"fac": [["Careers / job openings", "https://www.iiit-bh.ac.in/category/careers/"]], "pd": [], "people": "https://www.iiit-bh.ac.in/category/faculty/"}, "IIIT Naya Raipur": {"fac": [["Careers", "https://www.iiitnr.ac.in/content/careers"]], "pd": [], "people": null}, "IIIT Guwahati": {"fac": [["Recruitment", "https://www.iiitg.ac.in/recruitment-1"]], "pd": [], "people": "https://www.iiitg.ac.in/faculty"}, "IIIT Sri City": {"fac": [["Faculty recruitment", "https://iiits.ac.in/careersiiits/faculty/"]], "pd": [["JRF / SRF / project positions", "https://iiits.ac.in/careersiiits/jrf-srf-project-positions/"]], "people": "https://iiits.ac.in/people/regular-faculty/"}, "IIIT Vadodara": {"fac": [["Career: teaching positions", "https://iiitvadodara.ac.in/page.php?slug=teaching"]], "pd": [], "people": "https://iiitvadodara.ac.in/faculty/"}, "IIIT Kota": {"fac": [["Current openings", "https://iiitkota.ac.in/recruitment"]], "pd": [], "people": "https://iiitkota.ac.in/faculty"}, "IIIT Tiruchirappalli": {"fac": [["Homepage notices (faculty walk-ins, project staff adverts)", "https://iiitt.ac.in/"]], "pd": [], "people": null}, "IIIT Una": {"fac": [["Recruitment", "https://iiitu.ac.in/recruitment"]], "pd": [], "people": null}, "IIIT Sonepat": {"fac": [["Careers", "https://iiitsonepat.ac.in/jobs"]], "pd": [], "people": null}, "IIIT Kalyani": {"fac": [["Career", "https://iiitkalyani.ac.in/career"]], "pd": [], "people": "https://iiitkalyani.ac.in/faculty"}, "IIIT Lucknow": {"fac": [["Faculty positions", "https://iiitl.ac.in/index.php/faculty-positions/"]], "pd": [["Project vacancy", "https://iiitl.ac.in/index.php/project-vacancy/"]], "people": "https://iiitl.ac.in/index.php/faculty/"}, "IIIT Dharwad": {"fac": [["Careers", "https://www.iiitdwd.ac.in/careers/"]], "pd": [], "people": "https://www.iiitdwd.ac.in/academics/faculty/"}, "IIIT Kottayam": {"fac": [["Career", "https://www.iiitkottayam.ac.in/#!career"]], "pd": [], "people": "https://www.iiitkottayam.ac.in/#!faculty"}, "IIIT Manipur": {"fac": [["Recruitment", "https://www.iiitmanipur.ac.in/pages/recruitment/recruit.php"]], "pd": [], "people": null}, "IIIT Nagpur": {"fac": [["Recruitment", "https://iiitn.ac.in/recruitments"]], "pd": [], "people": "https://iiitn.ac.in/facultyandstaff"}, "IIIT Pune": {"fac": [["Careers (faculty, staff & JRF adverts)", "https://www.iiitp.ac.in/careers"]], "pd": [], "people": "https://www.iiitp.ac.in/people/faculty"}, "IIIT Ranchi": {"fac": [["Recruitments", "https://iiitranchi.ac.in/Recruitments.aspx"]], "pd": [], "people": "https://iiitranchi.ac.in/faculty.aspx"}, "IIIT Bhopal": {"fac": [["Faculty recruitment", "https://iiitbhopal.ac.in/quick-links/recruitment/faculty-recruitment"]], "pd": [["Research staff recruitment", "https://iiitbhopal.ac.in/quick-links/recruitment/research-staff-recruitment"]], "people": "https://iiitbhopal.ac.in/people/faculties/regular"}, "IIIT Bhagalpur": {"fac": [["Recruitments", "https://www.iiitbh.ac.in/recruitment"]], "pd": [], "people": null}, "IIIT Agartala": {"fac": [["Faculty recruitment", "https://iiitagartala.ac.in/pages/faculty-recruitment"]], "pd": [["Research staff recruitment", "https://iiitagartala.ac.in/pages/research-staff-recruitment"]], "people": "https://iiitagartala.ac.in/academics/faculty"}, "IIIT Raichur": {"fac": [["Careers", "https://iiitr.ac.in/careers"]], "pd": [], "people": null}, "IIIT Surat": {"fac": [["Career (faculty, non-faculty & JRF tabs)", "https://iiitsurat.ac.in/career"]], "pd": [], "people": null}}, "units": {"https://cse.iiitb.ac.in/": {"p": "https://cse.iiitb.ac.in/people/"}, "https://dsai.iiitb.ac.in/": {"p": "https://dsai.iiitb.ac.in/faculty/", "j": [["Career (faculty openings)", "https://dsai.iiitb.ac.in/career/"]]}, "https://www.iiitm.ac.in/departments/computer-science-engineering": {"p": "https://www.iiitm.ac.in/departments/computer-science-engineering#faculty"}, "https://iiitk.ac.in/Computer-Science-and-Engineering/page": {"p": "https://iiitk.ac.in/cse-faculty/page"}, "https://www.iiit-bh.ac.in/department/department-of-computer-science/": {"p": "https://www.iiit-bh.ac.in/department/department-of-computer-science/#Faculty"}, "https://www.iiitg.ac.in/department/cse": {"p": "https://www.iiitg.ac.in/department/cse/faculty-1"}, "https://www.iiitdwd.ac.in/academics/departments/": {"p": "https://www.iiitdwd.ac.in/academics/faculty/?department=cse"}, "https://www.iiitdwd.ac.in/academics/departments/#dsai": {"p": "https://www.iiitdwd.ac.in/academics/faculty/?department=dsai"}, "https://www.iiitbh.ac.in/index.php/computer-science-and-engineering": {"p": "https://www.iiitbh.ac.in/faccse"}, "https://iiitsurat.ac.in/cse/about": {"p": "https://iiitsurat.ac.in/cse/faculty"}, "http://robotics.iiit.ac.in/": {"j": [["Vacancies", "https://robotics.iiit.ac.in/vacancies/"]]}}};
+
+const cp = $("cp"); let cpHide = null, cpFor = null;
+const lnk = (l,u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(l)}</a></li>`;
+function cpHtml(b){
+  const r = IIITS[+b.dataset.r], u = CAREERS.units[b.dataset.u] || {}, ins = CAREERS.inst[r.n] || {fac:[],pd:[]};
+  let h = `<h4><span class="b ${b.dataset.t}">${b.dataset.t}</span><span>${b.dataset.n}<br><span class="note">${esc(r.n)} · ${TYPE[b.dataset.t].split(" ")[0]}</span></span></h4>`;
+  h += `<h5>Faculty / people</h5><ul>`;
+  if (b.dataset.t === "J") h += ins.people ? lnk("Institute faculty directory", ins.people) : `<li class="none">No faculty directory found</li>`;
+  else if (u.p) h += lnk("Faculty list", u.p);
+  else if (u.kgp) h += `<li><a href="${esc(b.dataset.u)}" target="_blank" rel="noopener noreferrer">Unit page</a> <span class="note">(choose “Faculty” in its Select People menu)</span></li>`;
+  else if (ins.people) h += `<li><a href="${esc(ins.people)}" target="_blank" rel="noopener noreferrer">Institute faculty directory</a> <span class="note">(no separate unit page)</span></li>`;
+  else h += `<li class="none">No separate faculty page found</li>`;
+  h += `</ul>`;
+  if (u.j && u.j.length) h += `<h5>This unit's openings</h5><ul>${u.j.map(x=>lnk(x[0],x[1])).join("")}</ul>`;
+  h += `<h5>${esc(r.n)}: faculty recruitment</h5><ul>${ins.fac.length ? ins.fac.map(x=>lnk(x[0],x[1])).join("") : '<li class="none">Not found</li>'}</ul>`;
+  h += `<h5>${esc(r.n)}: postdoc / research / project positions</h5><ul>${ins.pd.length ? ins.pd.map(x=>lnk(x[0],x[1])).join("") : (ins.fac.length ? '<li class="none">Listed on the page above</li>' : '<li class="none">Not found</li>')}</ul>`;
+  if (ins.note) h += `<p class="note" style="margin:6px 0 0">${esc(ins.note)}</p>`;
+  return h;
+}
+function cpShow(b){
+  clearTimeout(cpHide); if (cpFor === b && cp.style.display === "block") return;
+  cpFor = b; cp.innerHTML = cpHtml(b); cp.style.display = "block";
+  const br = b.getBoundingClientRect(), w = cp.offsetWidth, hgt = cp.offsetHeight;
+  let x = br.left + scrollX, y = br.bottom + scrollY + 6;
+  x = Math.max(scrollX + 8, Math.min(x, scrollX + document.documentElement.clientWidth - w - 8));
+  if (br.bottom + hgt + 12 > innerHeight && br.top - hgt - 6 > 0) y = br.top + scrollY - hgt - 6;
+  cp.style.left = x + "px"; cp.style.top = y + "px";
+}
+function cpLater(){ clearTimeout(cpHide); cpHide = setTimeout(() => { cp.style.display = "none"; cpFor = null; }, 250); }
+document.addEventListener("mouseover", e => { const b = e.target.closest("#rows .b"); if (b) cpShow(b); else if (e.target.closest("#cp")) clearTimeout(cpHide); });
+document.addEventListener("mouseout", e => { if (e.target.closest("#rows .b, #cp") && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest("#cp, #rows .b"))) cpLater(); });
+document.addEventListener("focusin", e => { const b = e.target.closest("#rows .b"); if (b) cpShow(b); });
+document.addEventListener("click", e => { const b = e.target.closest("#rows .b"); if (b) { cpShow(b); e.stopPropagation(); } else if (!e.target.closest("#cp")) { cp.style.display = "none"; cpFor = null; } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { cp.style.display = "none"; cpFor = null; } });
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Verified directory of Computer Science, AI/Data Science, Civil and Earth/Environmental departments at the central universities of India.">
+<title>Central Universities Directory · CS · AI/DS · Civil · Earth &amp; Environment</title>
+<style>
+:root{--ink:#16233a;--muted:#5f6f86;--line:#e3e8ef;--bg:#f6f8fb;--head:#0f2a44;--blue:#17558a;
+--d:#1f6feb;--s:#8a3ffc;--c:#0f8a5f;--l:#b26a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--head);color:#fff;padding:14px 16px 12px}
+.wrap{max-width:1500px;margin:0 auto}
+h1{font-size:clamp(19px,2.6vw,25px);margin:0 0 3px;font-weight:700;letter-spacing:-.01em}
+.sub{margin:0;color:#c9d8e8;font-size:13px}
+main{padding:14px 12px 26px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.tools input,.tools select{font:inherit;padding:8px 10px;border:1px solid #c8d2df;border-radius:8px;background:#fff;color:var(--ink)}
+#q{flex:1 1 300px;min-width:200px}
+.count{margin-left:auto;color:var(--muted);font-size:12.5px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{font:inherit;font-size:12px;padding:4px 10px;border:1px solid #c8d2df;border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.info{position:relative;flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid #c8d2df;border-radius:8px;background:#fff;color:#b26a00;font-size:16px;cursor:help;user-select:none}
+.info:hover,.info:focus{border-color:var(--blue);outline:none}
+.pop{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:10;width:min(360px,88vw);padding:10px 12px;background:#fff;border:1px solid #c8d2df;border-radius:9px;box-shadow:0 8px 24px rgba(15,42,68,.18);font-size:12px;line-height:1.5;color:var(--muted);cursor:auto;text-align:left}
+.pop::before{content:"";position:absolute;right:0;left:0;top:-8px;height:8px}
+.info:hover .pop,.info:focus-within .pop{display:block}
+.pop>span{display:block;margin:0 0 5px}.pop>span:last-child{margin:0}
+.pop b{color:var(--ink);font-weight:600}
+.tablebox{background:#fff;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:1180px}
+th,td{text-align:left;vertical-align:top;padding:7px 9px;border-bottom:1px solid var(--line)}
+thead th{position:sticky;top:0;z-index:3;box-shadow:0 1px 0 var(--line);background:#eef2f7;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#475569;white-space:nowrap}
+tbody tr:hover{background:#fafcff}
+td.iit{font-weight:650;white-space:normal;overflow-wrap:break-word;width:165px;min-width:165px;max-width:165px;position:sticky;left:0;background:#fff;z-index:1}
+tbody tr:hover td.iit{background:#fafcff}
+td.iit small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+td.iit .reg{display:inline-block;margin-top:2px;font-size:10.5px;font-weight:500;color:#475569;background:#eef2f7;border-radius:4px;padding:0 5px}
+.u{display:flex;align-items:flex-start;gap:5px;margin:0 0 4px;line-height:1.3}
+.u:last-child{margin-bottom:0}
+a{color:var(--blue);text-decoration:none;font-weight:550}
+a:hover{text-decoration:underline}
+a:focus-visible,.chip:focus-visible{outline:2px solid #f59e0b;outline-offset:1px}
+.b{flex:none;display:inline-grid;place-items:center;width:17px;height:17px;border-radius:4px;font-size:10px;font-weight:700;color:#fff;margin-top:1px}
+.b{cursor:help}.b:hover,.b:focus{outline:2px solid #f59e0b;outline-offset:1px}
+#cp{position:absolute;z-index:20;display:none;width:min(380px,92vw);padding:10px 12px;background:#fff;border:1px solid #c8d2df;border-radius:9px;box-shadow:0 10px 28px rgba(15,42,68,.22);font-size:12.5px;line-height:1.45}
+#cp h4{margin:0 0 6px;font-size:13px;color:var(--ink);display:flex;gap:6px;align-items:flex-start}
+#cp h5{margin:8px 0 3px;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+#cp ul{margin:0;padding:0 0 0 14px}#cp li{margin:1px 0}
+#cp .none{color:var(--muted);font-style:italic}
+.b.J{background:#c2410c;width:auto;padding:0 6px;margin-top:5px;display:inline-grid;font-size:10.5px}.b.D{background:var(--d)}.b.S{background:var(--s)}.b.C{background:var(--c)}.b.L{background:var(--l)}
+.note{font-size:11px;color:var(--muted);font-weight:400}
+.home{white-space:nowrap}
+mark{background:#fff1a8;color:inherit;padding:0}
+.t{display:inline-block;margin:2px 4px 0 0;font-size:10.5px;font-weight:600;border-radius:4px;padding:0 5px;color:#fff}
+.t1{background:#9a6700}.t2{background:#1f6feb}.t3{background:#0f8a5f}.t4{background:#6e7781}
+.nirf{display:block;font-size:11px;font-weight:500;color:#334155;margin-top:2px}
+tr.grp td{position:static;background:#dfe7f1;font-weight:700;font-size:12.5px;color:#0f2a44;padding:6px 10px;border-bottom:1px solid #c8d2df}
+tr.grp td span{font-weight:400;color:#475569;font-size:11.5px;margin-left:6px}
+.empty{text-align:center;padding:22px;color:var(--muted)}
+footer{padding:0 12px 26px;color:var(--muted);font-size:12px}
+footer .wrap{border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:760px){
+  header{padding:14px 12px}
+  .count{margin-left:0;flex:1}
+  table,thead,tbody,tr,td{display:block;min-width:0;width:100%}
+  thead{display:none}
+  tbody tr{border-bottom:6px solid var(--bg);padding:4px 0}
+  tr.grp td{position:static;font-size:13px}
+  td{border:0;padding:5px 10px}
+  td.iit{width:auto;min-width:0;max-width:none;position:static;font-size:15px;background:#f1f5fa}
+  td[data-l]:not(.iit)::before{content:attr(data-l);display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:2px}
+  td.blank{display:none}
+}
+@media print{.tools,.chips{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <nav id="site-nav"></nav><script src="header.js"></script>
+</div></header>
+
+<main class="wrap">
+  <div class="tools" role="search">
+    <input id="q" type="search" placeholder="Search university, department, school, centre or area (e.g. AI, remote sensing, climate)…" aria-label="Search directory">
+    <select id="region" aria-label="Filter by region or state"></select>
+    <select id="group" aria-label="Group by">
+      <option value="tier">Group: NIRF tier</option>
+      <option value="gen" selected>Group: university type</option>
+      <option value="region">Group: region</option>
+      <option value="">No grouping</option>
+    </select>
+    <select id="sort" aria-label="Sort">
+      <option value="nirf">Sort: NIRF rank</option>
+      <option value="az">Sort: A → Z</option>
+      <option value="za">Sort: Z → A</option>
+      <option value="region">Sort: by region</option>
+      <option value="state">Sort: by state</option>
+    </select>
+    <span class="count" id="count" aria-live="polite"></span>
+    <span class="info" tabindex="0" aria-label="Legend" title="">★<span class="legend pop" role="tooltip"><span><span class="b D">D</span> <b>Department</b>: degree-granting academic department</span>
+    <span><span class="b S">S</span> <b>School</b>: school or multi-discipline academic unit</span>
+    <span><span class="b C">C</span> <b>Centre</b>: research centre, centre of excellence, hub or academy</span>
+    <span><span class="b L">L</span> <b>Lab</b>: named research lab or group</span>
+    <span><b>Hover or tap a badge</b> to see that unit's faculty list, its own openings, and the university's faculty and postdoc / project recruitment pages. The orange <b>Jobs</b> tag under each name shows the university-wide links.</span>
+    <span>Blank cell: no matching unit, or none confirmed on the official website.</span>
+    <span><b>NIRF tier</b> from the official <a href="https://www.nirfindia.org/Rankings/2025/UniversityRanking.html" target="_blank" rel="noopener noreferrer">NIRF 2025 University ranking</a>:
+      <span class="t t1">Tier 1</span>rank 1–20 <span class="t t2">Tier 2</span>21–100 <span class="t t3">Tier 3</span>bands 101–200 <span class="t t4">Tier 4</span>not ranked</span>
+    <span><b>Columns:</b> IT and Computer Applications departments are under Computer Science. Geology, earth and environmental science are under Earth &amp; Environmental; remote sensing, GIS and disaster departments are under Other. Plain geography departments are not listed.</span></span></span>
+    
+  </div>
+  <div class="chips" id="chips" aria-label="Filter by research area"></div>
+  <div class="tablebox">
+    <table>
+      <thead><tr>
+        <th>University</th><th>University website</th><th>Computer Science / IT</th><th>AI / ML / Data Science</th>
+        <th>Other related departments</th><th>Civil Engineering</th><th>Earth &amp; Environmental</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden>No matching university or academic unit. Try a broader term.</div>
+  </div>
+</main>
+
+<div id="cp" role="dialog" aria-label="Faculty and recruitment links"></div>
+<footer><div class="wrap">
+  Independent academic directory compiled using official university websites. Department structures and webpages may change; users should consult the linked institute websites for the latest information.
+  <br><span style="font-size:11px">Links checked December 2026.</span>
+</div></footer>
+
+<script>
+/* Unit format: [type, name, url, extra search tags]
+   type: D = Department, S = School, C = Centre / CoE / Hub / Academy, L = Lab / research group */
+const INSTS = [
+ {n:"University of Delhi", gen:1, nirf:5, score:67.38, lst:"University", city:"New Delhi", state:"Delhi", region:"North", home:"https://www.du.ac.in/",
+  cse:[["D", "Department of Computer Science", "https://www.du.ac.in/index.php?page=department-of-computer-science"],
+      ["D", "Department of Computer Engineering (Faculty of Technology)", "https://www.du.ac.in/index.php?page=department-of-computer-engineering"]],
+  env:[["D", "Department of Environmental Studies", "https://www.du.ac.in/index.php?page=department-of-environmental-studies", "environment"],
+      ["D", "Department of Geology", "https://www.du.ac.in/index.php?page=department-of-geology", "earth geology"]]},
+ {n:"JNU New Delhi", gen:1, nirf:2, score:71.0, lst:"University", city:"New Delhi", state:"Delhi", region:"North", home:"https://www.jnu.ac.in/",
+  cse:[["S", "School of Computer & Systems Sciences (SC&SS)", "https://www.jnu.ac.in/scss"],
+      ["S", "School of Engineering", "http://soe.jnu.ac.in/"]],
+  other:[["S", "School of Computational & Integrative Sciences (SCIS)", "https://www.jnu.ac.in/scis", "computational"],
+      ["C", "Special Centre for Disaster Research", "https://jnu.ac.in/scdr", "disaster"]],
+  env:[["S", "School of Environmental Sciences", "https://www.jnu.ac.in/ses", "environment earth climate"]]},
+ {n:"Jamia Millia Islamia", gen:1, nirf:4, score:69.1, lst:"University", city:"New Delhi", state:"Delhi", region:"North", home:"https://www.jmi.ac.in/",
+  cse:[["D", "Department of Computer Science", "https://www.jmi.ac.in/computerscience"],
+      ["D", "Department of Computer Engineering", "https://www.jmi.ac.in/computerengg"]],
+  civil:[["D", "Department of Civil Engineering", "https://www.jmi.ac.in/civil"]],
+  env:[["D", "Department of Environmental Science", "https://www.jmi.ac.in/des", "environment"]]},
+ {n:"IGNOU New Delhi", gen:1, nirf:null, score:null, note:"Open university; SOCIS also runs the M.Sc. AI & ML and Data Science programmes.", city:"New Delhi", state:"Delhi", region:"North", home:"https://www.ignou.ac.in/",
+  cse:[["S", "School of Computer and Information Sciences (SOCIS)", "https://www.ignou.ac.in/pages/35", "ai data science"]]},
+ {n:"University of Hyderabad", gen:1, nirf:18, score:61.83, lst:"University", city:"Hyderabad", state:"Telangana", region:"South", home:"https://uohyd.ac.in/",
+  cse:[["S", "School of Computer and Information Sciences (SCIS)", "https://scis.uohyd.ac.in/"]],
+  env:[["C", "Centre for Earth, Ocean and Atmospheric Sciences (CEOAS)", "https://www.uohyd.ac.in/centres/ceoas/", "earth ocean atmosphere climate"]]},
+ {n:"BHU Varanasi", gen:1, nirf:6, score:67.28, lst:"University", note:"IIT (BHU) Varanasi is a separate institute and is listed on the IIT page.", city:"Varanasi", state:"Uttar Pradesh", region:"North", home:"https://www.bhu.ac.in/",
+  cse:[["D", "Department of Computer Science", "https://www.bhu.ac.in/Site/UnitHomeTemplate/1_8_1146"]],
+  env:[["S", "Institute of Environment & Sustainable Development", "https://www.bhu.ac.in/Site/UnitHomeTemplate/1_179_1088_Main-Site-Institutes-and-Faculties", "environment sustainability"],
+      ["D", "Department of Geology", "https://www.bhu.ac.in/Site/UnitHomeTemplate/1_153_1137", "earth geology"],
+      ["D", "Department of Geophysics", "https://www.bhu.ac.in/Site/UnitHomeTemplate/1_154_434", "earth geophysics atmosphere"]]},
+ {n:"AMU Aligarh", gen:1, nirf:10, score:65.35, lst:"University", city:"Aligarh", state:"Uttar Pradesh", region:"North", home:"https://www.amu.ac.in/",
+  cse:[["D", "Department of Computer Science", "https://www.amu.ac.in/department/computer-science"],
+      ["D", "Department of Computer Engineering", "https://www.amu.ac.in/department/computer-engineering"]],
+  other:[["D", "Interdisciplinary Department of Remote Sensing and GIS Applications", "https://www.amu.ac.in/department/interdisciplinary-department-of-remote-sensing-and-gis-applications", "remote sensing gis geospatial"]],
+  civil:[["D", "Department of Civil Engineering", "https://www.amu.ac.in/department/civil-engineering"]],
+  env:[["D", "Department of Geology", "https://www.amu.ac.in/department/geology", "earth geology"]]},
+ {n:"University of Allahabad", gen:1, nirf:null, score:null, city:"Prayagraj", state:"Uttar Pradesh", region:"North", home:"https://www.allduniv.ac.in/",
+  cse:[["C", "Centre of Computer Education and Training", "https://www.allduniv.ac.in/centre-institute/centre-of-computer-education"]],
+  env:[["D", "Earth and Planetary Sciences", "https://allduniv.ac.in/faculties/earth-and-planetary-science", "earth geology planetary"],
+      ["C", "Centre of Atmospheric and Ocean Studies", "https://allduniv.ac.in/centre-institute/centre-of-atmospheric-and-ocean-studies", "atmosphere ocean climate"],
+      ["C", "Centre of Environmental Science", "https://allduniv.ac.in/centre-institute/centre-of-environmental-science", "environment"]]},
+ {n:"BBAU Lucknow", gen:1, nirf:null, score:null, city:"Lucknow", state:"Uttar Pradesh", region:"North", home:"https://bbau.ac.in/",
+  cse:[["D", "Department of Computer Science", "https://bbau.ac.in/departments/computer-science"],
+      ["D", "Department of Computer Science & Engineering", "https://bbau.ac.in/departments/computer-science-and-engineering"],
+      ["D", "Department of Computer Science (Amethi campus)", "https://bbau.ac.in/departments/computer-science-amethi"]],
+  civil:[["D", "Department of Civil Engineering", "https://bbau.ac.in/departments/civil-engineering"]],
+  env:[["D", "Department of Environmental Science", "https://bbau.ac.in/departments/environmental-science", "environment"],
+      ["D", "Department of Geology", "https://bbau.ac.in/departments/geology", "earth geology"]]},
+ {n:"Visva-Bharati", gen:1, nirf:null, score:null, band:"151–200", lst:"University", city:"Santiniketan", state:"West Bengal", region:"East", home:"https://www.visvabharati.ac.in/",
+  cse:[["D", "Department of Computer & System Sciences", "https://www.visvabharati.ac.in/home/css/"]],
+  env:[["D", "Department of Environmental Studies", "https://www.visvabharati.ac.in/home/env/", "environment"]]},
+ {n:"Pondicherry University", gen:1, nirf:null, score:null, band:"101–150", lst:"University", city:"Puducherry", state:"Puducherry", region:"South", home:"https://www.pondiuni.edu.in/",
+  cse:[["D", "Department of Computer Science", "https://www.pondiuni.edu.in/department/department-of-computer-science/"],
+      ["D", "Department of Computer Science (Karaikal campus)", "https://www.pondiuni.edu.in/department/department-of-computer-science-karaikal-campus/"]],
+  other:[["D", "Department of Coastal Disaster Management", "https://www.pondiuni.edu.in/department/department-of-coastal-disaster-management/", "disaster coastal"]],
+  env:[["D", "Department of Earth Sciences", "https://www.pondiuni.edu.in/department/department-of-earth-sciences/", "earth geology"],
+      ["D", "Department of Ecology and Environmental Sciences", "https://www.pondiuni.edu.in/department/department-of-ecology-and-environmental-sciences/", "environment ecology"],
+      ["C", "Centre for Pollution Control and Environmental Engineering", "https://www.pondiuni.edu.in/department/centre-for-pollution-control-and-environmental-engineering/", "environment"],
+      ["C", "Centre for Sustainability and Climate Studies", "https://www.pondiuni.edu.in/department/centre-for-sustainability-and-climate-studies/", "climate sustainability"]]},
+ {n:"MANUU Hyderabad", gen:1, nirf:null, score:null, band:"101–150", lst:"University", city:"Hyderabad", state:"Telangana", region:"South", home:"https://manuu.edu.in/",
+  cse:[["D", "Department of Computer Science and Engineering", "https://manuu.edu.in/University/SOET/CSE/Profile"],
+      ["D", "Department of Information Technology", "https://manuu.edu.in/University/SOET/IT/Profile"],
+      ["D", "Department of Computer Science and Information Technology", "https://manuu.edu.in/University/SCSIT/CSIT/Profile"]],
+  civil:[["D", "Department of Civil Engineering", "https://manuu.edu.in/University/SOET/CE/Profile"]]},
+ {n:"Tezpur University", gen:2, nirf:79, score:49.31, lst:"University", city:"Tezpur", state:"Assam", region:"Northeast", home:"https://www.tezu.ernet.in/",
+  cse:[["D", "Department of Computer Science and Engineering", "https://www.tezu.ernet.in/dcompsc/"]],
+  civil:[["D", "Department of Civil Engineering", "https://www.tezu.ernet.in/dcivil/"]],
+  env:[["D", "Department of Environmental Science", "https://www.tezu.ernet.in/denvsc/", "environment"]]},
+ {n:"Assam University", gen:2, nirf:97, score:47.28, lst:"University", city:"Silchar", state:"Assam", region:"Northeast", home:"https://www.aus.ac.in/",
+  cse:[["D", "Department of Computer Science", "https://www.aus.ac.in/computer-science-department/"],
+      ["D", "Department of Computer Science and Engineering", "https://www.aus.ac.in/tssot-cse/"]],
+  env:[["D", "Department of Earth Science", "https://www.aus.ac.in/earth-sciences-department/home", "earth geology"],
+      ["D", "Department of Ecology and Environmental Science", "https://www.aus.ac.in/ecology-and-environmental-science/home", "environment ecology"]]},
+ {n:"NEHU Shillong", gen:2, nirf:null, score:null, band:"151–200", lst:"University", city:"Shillong", state:"Meghalaya", region:"Northeast", home:"https://nehu.ac.in/",
+  cse:[["D", "Department of Information Technology", "https://nehu.ac.in/department/display/Information-Technology-Department"],
+      ["D", "Department of Computer Applications (Tura campus)", "https://nehu.ac.in/department/display/Computer-Applications-Department-Tura-Campus"]],
+  env:[["D", "Department of Environmental Studies", "https://nehu.ac.in/department/display/Environmental-Studies-Department", "environment"],
+      ["D", "Department of Geology", "https://nehu.ac.in/department/display/Geology-Department", "earth geology"]]},
+ {n:"Manipur University", gen:2, nirf:null, score:null, band:"101–150", lst:"University", note:"Website showed “Server is under maintenance” when checked (Dec 2026), so its Computer Science, Earth Science and Environmental Science departments are not linked.", city:"Imphal", state:"Manipur", region:"Northeast", home:"https://www.manipuruniv.ac.in/"},
+ {n:"Mizoram University", gen:2, nirf:82, score:49.21, lst:"University", city:"Aizawl", state:"Mizoram", region:"Northeast", home:"https://mzu.edu.in/",
+  cse:[["D", "Department of Information Technology", "https://mzu.edu.in/department-of-information-technology/"],
+      ["D", "Department of Computer Engineering", "https://mzu.edu.in/department-of-computer-engineering/"],
+      ["D", "Department of Mathematics and Computer Science", "https://mzu.edu.in/department-of-mathematics-and-computer-science/"]],
+  civil:[["D", "Department of Civil Engineering", "https://mzu.edu.in/department-of-civil-engineering-department/"]],
+  env:[["D", "Department of Environmental Science", "https://mzu.edu.in/environmental-science/", "environment"],
+      ["D", "Department of Geology", "https://mzu.edu.in/department-of-geology/", "earth geology"]]},
+ {n:"Nagaland University", gen:2, nirf:null, score:null, band:"151–200", lst:"University", city:"Lumami", state:"Nagaland", region:"Northeast", home:"https://nagalanduniversity.ac.in/",
+  cse:[["D", "Department of Computer Science and Engineering", "https://kohima.nagalanduniversity.ac.in/cse.html"],
+      ["D", "Department of Information Technology", "https://kohima.nagalanduniversity.ac.in/it"]],
+  env:[["D", "Department of Environmental Science", "https://lumami.nagalanduniversity.ac.in/evs", "environment"],
+      ["D", "Department of Geology", "https://kohima.nagalanduniversity.ac.in/geology", "earth geology"]]},
+ {n:"Rajiv Gandhi University", gen:2, nirf:null, score:null, band:"151–200", lst:"University", city:"Itanagar", state:"Arunachal Pradesh", region:"Northeast", home:"https://rgu.ac.in/",
+  cse:[["D", "Department of Computer Science & Engineering", "https://rgu.ac.in/department/department-of-computer-science-engineering"]],
+  env:[["S", "Faculty of Environmental Sciences", "https://rgu.ac.in/faculty/faculty-environmental-sciences", "environment"],
+      ["D", "Department of Geology", "https://rgu.ac.in/department/department-of-geology", "earth geology"]]},
+ {n:"Sikkim University", gen:2, nirf:null, score:null, city:"Gangtok", state:"Sikkim", region:"Northeast", home:"https://cus.ac.in/",
+  cse:[["D", "Department of Computer Applications", "https://cus.ac.in/index.php/en/schools-e/physical-sciences/computer-applications-dept"]],
+  env:[["D", "Department of Geology", "https://cus.ac.in/index.php/en/schools-e/physical-sciences/geology-dept", "earth geology"]]},
+ {n:"Tripura University", gen:2, nirf:null, score:null, city:"Agartala", state:"Tripura", region:"Northeast", home:"https://tripurauniv.ac.in/",
+  cse:[["D", "Department of Computer Science & Engineering", "https://tripurauniv.ac.in/site/index.php/en/computer-science-engineering-home-en"],
+      ["D", "Department of Information Technology", "https://tripurauniv.ac.in/site/index.php/en/information-technology-home-en"]]},
+ {n:"Dr Harisingh Gour University", gen:3, nirf:null, score:null, city:"Sagar", state:"Madhya Pradesh", region:"Central", home:"https://dhsgsu.edu.in/",
+  cse:[["D", "Department of Computer Science & Applications", "https://dhsgsu.edu.in/index.php/departments01/computer-science-application"]],
+  env:[["D", "Department of Applied Geology", "https://dhsgsu.edu.in/index.php/departments01/applied-geology", "earth geology"],
+      ["D", "Department of Environmental Sciences", "https://dhsgsu.edu.in/index.php/en/departments01/environmental-sciences", "environment"]]},
+ {n:"Guru Ghasidas University", gen:3, nirf:null, score:null, city:"Bilaspur", state:"Chhattisgarh", region:"Central", home:"https://www.ggu.ac.in/",
+  cse:[["D", "Department of Computer Science & Engineering", "https://ggu.ac.in/department/cse"],
+      ["D", "Department of Computer Science & Information Technology", "https://ggu.ac.in/department/csit"],
+      ["D", "Department of Information Technology", "https://ggu.ac.in/department/it", "ai"]],
+  civil:[["D", "Department of Civil Engineering", "https://ggu.ac.in/department/civil"]],
+  env:[["D", "Department of Forestry, Wildlife & Environmental Science", "https://ggu.ac.in/department/forestry", "environment"]]},
+ {n:"HNB Garhwal University", gen:3, nirf:null, score:null, city:"Srinagar (Garhwal)", state:"Uttarakhand", region:"North", home:"https://www.hnbgu.ac.in/",
+  cse:[["D", "Department of Computer Science & Engineering", "https://www.hnbgu.ac.in/school/engtechnology/computechnology/srinagar/about-department"]],
+  other:[["D", "Department of Remote Sensing & GIS", "https://www.hnbgu.ac.in/school/earth-science/rsg/srinagar/about-department", "remote sensing gis geospatial"]],
+  env:[["D", "Department of Geology", "https://www.hnbgu.ac.in/school/earth-science/geology/srinagar/about-department", "earth geology"]]},
+ {n:"CU Haryana", gen:3, nirf:null, score:null, city:"Mahendergarh", state:"Haryana", region:"North", home:"https://cuh.ac.in/",
+  cse:[["D", "Department of Computer Science & Engineering", "https://cuh.ac.in/department.aspx?departmentid=63"],
+      ["D", "Department of Computer Science & Information Technology", "https://cuh.ac.in/department.aspx?departmentid=10"]],
+  civil:[["D", "Department of Civil Engineering", "https://cuh.ac.in/department.aspx?departmentid=72"]],
+  env:[["D", "Department of Environmental Studies", "https://cuh.ac.in/department.aspx?departmentid=3073", "environment"]]},
+ {n:"CU Himachal Pradesh", gen:3, nirf:null, score:null, city:"Dharamshala", state:"Himachal Pradesh", region:"North", home:"https://www.cuhimachal.ac.in/",
+  cse:[["S", "School of Mathematics, Computers & Information Science", "https://www.cuhimachal.ac.in/index.php/SMCIS/dean"]],
+  env:[["S", "School of Earth & Environmental Sciences", "https://www.cuhimachal.ac.in/index.php/SEES/dean", "earth environment geology"]]},
+ {n:"CU Jammu", gen:3, nirf:null, score:null, city:"Samba (Jammu)", state:"Jammu & Kashmir", region:"North", home:"https://www.cujammu.ac.in/",
+  cse:[["D", "Department of Computer Science and Engineering", "https://www.cujammu.ac.in/department/departmentHome/SENGG/CSE/"],
+      ["D", "Department of Computer Science and Information Technology", "https://www.cujammu.ac.in/department/departmentHome/SBAAS/CSIT/"]],
+  env:[["D", "Department of Environmental Sciences", "https://www.cujammu.ac.in/department/departmentHome/SLFS/EVS/", "environment"]]},
+ {n:"CU Kashmir", gen:3, nirf:null, score:null, city:"Ganderbal", state:"Jammu & Kashmir", region:"North", home:"https://www.cukashmir.ac.in/",
+  cse:[["D", "Department of Information Technology", "https://cukashmir.ac.in/#/departmentList;id=7022529F-5494-4B1E-9A76-EB211C56019A"]],
+  civil:[["D", "Department of Civil Engineering", "https://cukashmir.ac.in/#/departmentList;id=FD39FEA5-5F9D-4586-A77B-DD7EEF2630F2"]]},
+ {n:"CU Punjab", gen:3, nirf:77, score:49.53, lst:"University", city:"Bathinda", state:"Punjab", region:"North", home:"https://www.cup.edu.in/",
+  cse:[["D", "Department of Computer Science and Technology", "https://www.cup.edu.in/eng_tech.php/centre_cst.php"]],
+  ai:[["D", "Department of Artificial Intelligence and Machine Learning", "https://www.cup.edu.in/eng_tech.php/Depat_AI_ML"]],
+  env:[["D", "Department of Environmental Science and Technology", "https://www.cup.edu.in/evs_sciences.php/centre_evst.php", "environment"],
+      ["D", "Department of Geology", "https://www.cup.edu.in/evs_sciences.php/centre_geology.php", "earth geology"]]},
+ {n:"CU Rajasthan", gen:3, nirf:89, score:48.47, lst:"University", city:"Kishangarh (Ajmer)", state:"Rajasthan", region:"North", home:"https://www.curaj.ac.in/",
+  cse:[["D", "Department of Computer Science & Engineering", "https://www.curaj.ac.in/departments/department-computer-science-and-engineering"],
+      ["D", "Department of Computer Science", "https://www.curaj.ac.in/departments/department-computer-science"]],
+  ai:[["D", "Department of Data Science & Analytics", "https://www.curaj.ac.in/departments/department-data-science-analytics"]],
+  env:[["D", "Department of Atmospheric Science", "https://www.curaj.ac.in/departments/department-atmospheric-science", "atmosphere climate"],
+      ["D", "Department of Environmental Science", "https://www.curaj.ac.in/departments/department-environmental-science", "environment"]]},
+ {n:"CU Gujarat", gen:3, nirf:null, score:null, note:"No computer science or civil engineering department.", city:"Gandhinagar", state:"Gujarat", region:"West", home:"https://www.cug.ac.in/",
+  env:[["S", "School of Environment and Sustainable Development", "https://www.cug.ac.in/sesd.php", "environment sustainability"]]},
+ {n:"CU Jharkhand", gen:3, nirf:null, score:null, city:"Ranchi", state:"Jharkhand", region:"East", home:"https://cuj.ac.in/",
+  cse:[["D", "Department of Computer Science & Engineering", "https://cuj.ac.in/DCSE/CS&Edepartment.php"]],
+  other:[["D", "Department of Geoinformatics", "https://cuj.ac.in/DOGI/DOGI.php", "remote sensing gis geospatial geoinformatics"]],
+  civil:[["D", "Department of Civil Engineering", "https://cuj.ac.in/DOCivil/DOcivil.php", "water transport"]],
+  env:[["D", "Department of Environmental Sciences", "https://cuj.ac.in/DES/DOE&S.php", "environment"],
+      ["D", "Department of Geology", "http://cuj.ac.in/DOGeology/DOGELO.php", "earth geology"]]},
+ {n:"CU Odisha", gen:3, nirf:null, score:null, city:"Koraput", state:"Odisha", region:"East", home:"https://cuo.ac.in/",
+  cse:[["D", "Department of Computer Science", "https://cuo.ac.in/Academic_Departments_home.asp?pgid=4&subid=1&department_id=11"]]},
+ {n:"CU South Bihar", gen:3, nirf:null, score:null, band:"151–200", lst:"University", city:"Gaya", state:"Bihar", region:"East", home:"https://www.cusb.ac.in/",
+  cse:[["D", "Department of Computer Science", "https://www.cusb.ac.in/index.php?option=com_content&view=article&id=57&Itemid=172"]],
+  env:[["D", "Department of Environmental Sciences", "https://www.cusb.ac.in/index.php?option=com_content&view=article&id=131&Itemid=145", "environment"],
+      ["D", "Department of Geology", "https://www.cusb.ac.in/index.php?option=com_content&view=article&id=32&Itemid=142", "earth geology"]]},
+ {n:"CU Karnataka", gen:3, nirf:null, score:null, band:"151–200", lst:"University", city:"Kalaburagi", state:"Karnataka", region:"South", home:"https://www.cuk.ac.in/",
+  cse:[["D", "Department of Computer Science and Engineering", "https://www.cuk.ac.in/departments/computer-sciences"]],
+  env:[["S", "School of Earth Sciences", "https://www.cuk.ac.in/schools/school-of-earth-sciences", "earth"],
+      ["D", "Department of Geology", "https://www.cuk.ac.in/departments/department-of-geology", "earth geology"]]},
+ {n:"CU Kerala", gen:3, nirf:null, score:null, band:"101–150", lst:"University", city:"Kasaragod", state:"Kerala", region:"South", home:"https://www.cukerala.ac.in/",
+  cse:[["D", "Department of Computer Science", "https://schools.cukerala.ac.in/Dept/Dept_ComputerScience"]],
+  env:[["D", "Department of Environmental Science", "https://schools.cukerala.ac.in/Dept/Dept_EnvironmentalScience", "environment"],
+      ["D", "Department of Geology", "https://schools.cukerala.ac.in/Dept/Dept_Geology", "earth geology"]]},
+ {n:"CU Tamil Nadu", gen:3, nirf:83, score:49.13, lst:"University", city:"Thiruvarur", state:"Tamil Nadu", region:"South", home:"https://cutn.ac.in/",
+  cse:[["D", "Department of Computer Science", "https://cutn.ac.in/department-of-computer-science/"]],
+  env:[["S", "School of Earth Sciences", "https://cutn.ac.in/school-of-earth-sciences-2/", "earth"],
+      ["D", "Department of Geology", "https://cutn.ac.in/department-of-geology/", "earth geology"]]},
+ {n:"IGNTU Amarkantak", gen:4, nirf:null, score:null, city:"Amarkantak", state:"Madhya Pradesh", region:"Central", home:"https://igntu.ac.in/",
+  cse:[["S", "Faculty of Computronics", "https://igntu.ac.in/departments/Fac_CS"]],
+  env:[["S", "Faculty of Earth Science", "https://igntu.ac.in/departments/Fac_ES", "earth geology"]]},
+ {n:"MGCU Motihari", gen:4, nirf:null, score:null, city:"Motihari", state:"Bihar", region:"East", home:"https://www.mgcub.ac.in/",
+  cse:[["D", "Department of Computer Science and Information Technology", "https://www.mgcub.ac.in/academics/department-computer-science"]]},
+ {n:"CU Andhra Pradesh", gen:4, nirf:null, score:null, city:"Anantapur", state:"Andhra Pradesh", region:"South", home:"https://cuap.ac.in/",
+  ai:[["D", "Department of Computer Science & Artificial Intelligence (AI & DS)", "https://cuap.ac.in/artificial-intelligence-and-data-science/"]],
+  other:[["D", "Department of Geography & Geoinformatics", "https://cuap.ac.in/geography/", "geoinformatics gis geospatial remote sensing"]]},
+ {n:"CTU Andhra Pradesh", gen:4, nirf:null, score:null, city:"Vizianagaram", state:"Andhra Pradesh", region:"South", home:"https://www.ctuap.ac.in/",
+  cse:[["D", "Department of Computer Science", "https://www.ctuap.ac.in/department-of-computer-science/"]],
+  env:[["D", "Department of Geology", "https://www.ctuap.ac.in/department-of-geology/", "earth geology"]]},
+ {n:"SSCTU Telangana", gen:4, nirf:null, score:null, city:"Mulugu", state:"Telangana", region:"South", home:"https://ssctu.ac.in/",
+  cse:[["D", "Department of Computer Science Engineering & Artificial Intelligence", "https://ssctu.ac.in/csai/", "ai"]],
+  ai:[["D", "Department of Computer Science and Data Analytics", "https://ssctu.ac.in/csda/", "data science"]]},
+ {n:"Gati Shakti Vishwavidyalaya", gen:4, nirf:null, score:null, note:"Transport-focused university; its B.Tech AI & Data Science and Civil (Rail) programmes have programme pages but no separate department pages.", city:"Vadodara", state:"Gujarat", region:"West", home:"https://gsv.ac.in/"}
+];
+
+/* Column definitions and baseline search tags per column */
+const COLS = [
+  {k:"cse",   l:"Computer Science / IT",            tags:"cse computer science computing engineering"},
+  {k:"ai",    l:"AI / ML / Data Science",            tags:"ai ml artificial intelligence machine learning data science analytics"},
+  {k:"other", l:"Other related departments",   tags:""},
+  {k:"civil", l:"Civil Engineering",                 tags:"civil engineering infrastructure"},
+  {k:"env",   l:"Earth & Environmental",    tags:"environmental environment sustainability"}
+];
+const TYPE = {D:"department unit division", S:"school", C:"centre center", L:"lab group", J:"university"};
+
+/* Area quick filters: label -> regex tested against the row's searchable text */
+const AREAS = [
+  ["All", null],
+  ["AI / ML / DS", /\b(ai|ml|artificial intelligence|machine learning|data science|data analytics|analytics)\b/],
+  ["Computer Science", /\b(cse|computer science|computing|computer|computronics)\b/],
+  ["Information Technology", /information technology|\bit\b/],
+  ["Civil", /\bcivil\b/],
+  ["Earth & Geology", /\bearth\b|geolog|geophys|planetary/],
+  ["Environment", /environment|ecolog|sustainab|forestry/],
+  ["Atmosphere & Climate", /climat|atmospher|ocean/],
+  ["Remote sensing / GIS", /remote sensing|geospatial|geoinformatic|gis\b/],
+  ["Disaster", /disaster/]
+];
+
+const TIERS = {1:"Tier 1 · NIRF 2025 University rank 1–20", 2:"Tier 2 · NIRF 2025 University rank 21–100", 3:"Tier 3 · NIRF 2025 University bands 101–200", 4:"Tier 4 · not ranked in NIRF 2025 Universities"};
+const GENS = {1:["Established central universities","older central universities outside the north-east: DU, JNU, JMI, BHU, AMU, UoH and others"],
+              2:["North-eastern central universities","Assam, Meghalaya, Manipur, Mizoram, Nagaland, Arunachal, Sikkim and Tripura"],
+              3:["Central Universities Act 2009","the state-named central universities and three universities made central in 2009"],
+              4:["Newer central & tribal universities","tribal universities and others set up from 2007 onward"]};
+const tierOf = r => r.nirf ? (r.nirf <= 20 ? 1 : 2) : r.band ? 3 : 4;
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let area = 0;
+
+/* Precompute searchable text for each row */
+INSTS.forEach(r => {
+  r.tier = tierOf(r);
+  let t = [r.n, r.city, r.state, r.region, "tier " + r.tier, GENS[r.gen][0], r.band ? "nirf band " + r.band : ""].join(" ");
+  COLS.forEach(c => (r[c.k]||[]).forEach(u => { t += " " + [u[1], u[3]||"", TYPE[u[0]], c.tags].join(" "); }));
+  r._t = t.toLowerCase();
+});
+
+/* Region / state filter options */
+(function(){
+  const regions = [...new Set(INSTS.map(r=>r.region))].sort();
+  const states = [...new Set(INSTS.map(r=>r.state))].sort();
+  $("region").innerHTML = '<option value="">All regions &amp; states</option>' +
+    '<optgroup label="Region">' + regions.map(x=>`<option value="r:${esc(x)}">${esc(x)}</option>`).join("") + '</optgroup>' +
+    '<optgroup label="State / UT">' + states.map(x=>`<option value="s:${esc(x)}">${esc(x)}</option>`).join("") + '</optgroup>';
+  $("chips").innerHTML = AREAS.map((a,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${i===0}">${esc(a[0])}</button>`).join("");
+})();
+
+function hl(text, terms){
+  let s = esc(text);
+  terms.forEach(t => { if (t.length > 1) s = s.replace(new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + ")","gi"), "<mark>$1</mark>"); });
+  return s;
+}
+function cell(list, terms, ri){
+  if (!list || !list.length) return "";
+  return list.map(u => `<div class="u"><span class="b ${u[0]}" tabindex="0" role="button" aria-label="Faculty and recruitment links for ${esc(u[1])}" data-r="${ri}" data-t="${u[0]}" data-n="${esc(u[1])}" data-u="${esc(u[2])}">${u[0]}</span><a href="${esc(u[2])}" target="_blank" rel="noopener noreferrer">${hl(u[1], terms)}</a></div>`).join("");
+}
+
+function render(){
+  const q = $("q").value.toLowerCase().trim();
+  const terms = q.split(/\s+/).filter(Boolean);
+  const rf = $("region").value;
+  const ar = AREAS[area][1];
+  let rows = INSTS.filter(r =>
+    terms.every(t => r._t.includes(t)) &&
+    (!rf || (rf.startsWith("r:") ? r.region === rf.slice(2) : r.state === rf.slice(2))) &&
+    (!ar || ar.test(r._t))
+  );
+  const s = $("sort").value;
+  const k = r => r.n.replace(/[()]/g,"");
+  const nm = (a,b) => k(a).localeCompare(k(b), "en", {sensitivity:"base"});
+  const rk = r => r.nirf ?? (r.band ? 100 + parseInt(r.band) : 999);
+  const nr = (a,b) => rk(a) - rk(b) || nm(a,b);
+  const by = {nirf:nr, az:nm, za:(a,b)=>nm(b,a),
+              region:(a,b)=>a.region.localeCompare(b.region)||nm(a,b),
+              state:(a,b)=>a.state.localeCompare(b.state)||nm(a,b)};
+  rows.sort(by[s]);
+  const g = $("group").value;
+  const gkey = r => g === "tier" ? r.tier : g === "gen" ? r.gen : g === "region" ? r.region : "";
+  if (g) rows.sort((a,b) => { const x = gkey(a), y = gkey(b); return x < y ? -1 : x > y ? 1 : by[s](a,b); });
+  let last = null;
+  $("rows").innerHTML = rows.map(r => {
+    let head = "";
+    if (g && gkey(r) !== last) {
+      last = gkey(r);
+      const n = rows.filter(x => gkey(x) === last).length;
+      const label = g === "tier" ? TIERS[last] : g === "gen" ? `${GENS[last][0]}<span>${GENS[last][1]}</span>` : esc(last);
+      head = `<tr class="grp"><td colspan="7">${label}<span>${n} universit${n>1?"ies":"y"}</span></td></tr>`;
+    }
+    const ri = INSTS.indexOf(r);
+    const tds = COLS.map(c => { const h = cell(r[c.k], terms, ri); return `<td data-l="${esc(c.l)}"${h?"":' class="blank"'}>${h}</td>`; }).join("");
+    const rank = r.nirf ? `NIRF 2025 ${r.lst}: #${r.nirf} (score ${r.score.toFixed(2)})` : r.band ? `NIRF 2025 ${r.lst}: band ${r.band}` : "NIRF 2025: not ranked";
+    return head + `<tr><td class="iit" data-l="University">${hl(r.n, terms)}<small>${hl(r.city + ", " + r.state, terms)}</small><span class="t t${r.tier}">Tier ${r.tier}</span><span class="reg">${esc(r.region)}</span><span class="nirf">${rank}</span><span class="b J" tabindex="0" role="button" aria-label="Faculty and recruitment links for ${esc(r.n)}" data-r="${ri}" data-t="J" data-n="University-wide faculty &amp; recruitment" data-u="">Jobs</span>${r.note ? `<small style="color:#b45309">${esc(r.note)}</small>` : ""}</td>` +
+           `<td data-l="Institute website" class="home"><div class="u"><a href="${esc(r.home)}" target="_blank" rel="noopener noreferrer">${esc(r.home.replace(/^https?:\/\//,"").replace(/\/$/,""))}</a></div></td>` + tds + `</tr>`;
+  }).join("");
+  $("count").textContent = `${rows.length} of ${INSTS.length} universities`;
+  $("empty").hidden = rows.length !== 0;
+}
+
+$("q").addEventListener("input", render);
+$("region").addEventListener("change", render);
+$("sort").addEventListener("change", render);
+$("group").addEventListener("change", render);
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  area = +b.dataset.i;
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+  render();
+});
+
+/* Faculty / people and recruitment pages, checked on the official sites (Dec 2026).
+   units: p = faculty/people page, j = the unit's own openings; kgp = list loads from the unit page's 'Select People' menu.
+   inst: fac = faculty recruitment, pd = postdoc / research / project positions. */
+const CAREERS = {"inst": {"University of Delhi": {"fac": [["Jobs & opportunities", "https://www.du.ac.in/index.php?page=work-with-du"]], "pd": [], "people": null}, "JNU New Delhi": {"fac": [["Recruitment @ JNU", "https://www.jnu.ac.in/career"]], "pd": [], "people": "https://www.jnu.ac.in/faculty-search"}, "Jamia Millia Islamia": {"fac": [["Careers@JMI", "https://www.jmi.ac.in/BULLETIN-BOARD/Jobs/Careers@JMI"]], "pd": [], "people": "https://www.jmi.ac.in/Faculty-Dashboard/All-Faculty"}, "IGNOU New Delhi": {"fac": [["Jobs at IGNOU", "https://www.ignou.ac.in/announcement/Career?nav=5"]], "pd": [], "people": null}, "University of Hyderabad": {"fac": [["Careers @ UoH", "https://uohyd.ac.in/careers-uoh/"]], "pd": [], "people": "https://uohyd.ac.in/contact/faculty-contacts"}, "BHU Varanasi": {"fac": [["Recruitment and Assessment Cell", "https://www.bhu.ac.in/Site/UnitHomeTemplate/1_3355_6217_Main-Site-Recruitment-and-Assessment-Cell"]], "pd": [["Project and temporary vacancies", "https://www.bhu.ac.in/site/tempvacancy/1_2_16"]], "people": null}, "AMU Aligarh": {"fac": [["AMU careers portal", "https://careers.amuonline.ac.in/"]], "pd": [], "people": null}, "University of Allahabad": {"fac": [["Recruitment", "https://www.allduniv.ac.in/about-uoa/recruitment"]], "pd": [], "people": null}, "BBAU Lucknow": {"fac": [["Teaching positions", "https://bbau.ac.in/career/teaching/"]], "pd": [], "people": "https://bbau.ac.in/faculty"}, "Visva-Bharati": {"fac": [["Recruitment / all careers", "https://www.visvabharati.ac.in/home/all-careers/"]], "pd": [], "people": null}, "Pondicherry University": {"fac": [["Recruitment portal", "https://recruitment.pondiuni.edu.in/"], ["Recruitment cell", "https://www.pondiuni.edu.in/department/recruitment-cell/"]], "pd": [], "people": null}, "MANUU Hyderabad": {"fac": [["Employment notifications", "https://manuu.edu.in/notifications/Employment"]], "pd": [], "people": "https://manuu.edu.in/University/Peoples"}, "Tezpur University": {"fac": [["Recruitments", "https://www.tezu.ernet.in/other/jobs.htm"]], "pd": [], "people": "https://luit.tezu.ernet.in/tuexpertise/"}, "Assam University": {"fac": [["Employment notifications (faculty, project & guest posts)", "https://www.aus.ac.in/employment-notification/"]], "pd": [], "people": null}, "NEHU Shillong": {"fac": [["Recruitment", "https://nehu.ac.in/vacancy"]], "pd": [["Project vacancies", "https://nehu.ac.in/projectVacancy"]], "people": "https://nehu.ac.in/fdirectory"}, "Manipur University": {"fac": [["Online recruitment portal (faculty)", "https://manipurunivrec.samarth.edu.in/"]], "pd": [["Recruitment notices (incl. JRF & project posts)", "https://www.manipuruniv.ac.in/recruitment"]], "people": null}, "Mizoram University": {"fac": [["Job openings", "https://mzu.edu.in/employment-news/"]], "pd": [], "people": null}, "Nagaland University": {"fac": [["Advertisements (faculty, JRF & project posts)", "https://nagalanduniversity.ac.in/archive/category/3"]], "pd": [], "people": null}, "Rajiv Gandhi University": {"fac": [["Recruitments", "https://rgu.ac.in/recruitments"]], "pd": [], "people": null}, "Sikkim University": {"fac": [], "pd": [], "people": null}, "Tripura University": {"fac": [["Employment news", "https://tripurauniv.ac.in/site/index.php/en/employment-news-en"]], "pd": [], "people": "https://tripurauniv.ac.in/site/index.php/en/teaching-faculty-list-en"}, "Dr Harisingh Gour University": {"fac": [["Job openings / recruitment", "https://dhsgsu.edu.in/index.php/en/recruitment"]], "pd": [], "people": null}, "Guru Ghasidas University": {"fac": [["Teaching recruitment", "https://ggu.ac.in/recruitment/teaching"]], "pd": [["Project fellow / JRF / SRF / others", "https://ggu.ac.in/recruitment/project-fellow-jrf-srf-others"]], "people": null}, "HNB Garhwal University": {"fac": [["Appointments / recruitment", "https://www.hnbgu.ac.in/appointment"]], "pd": [], "people": null}, "CU Haryana": {"fac": [["Recruitments", "https://cuh.ac.in/cuh-jobs.aspx"]], "pd": [], "people": null}, "CU Himachal Pradesh": {"fac": [["Job opportunities", "https://www.cuhimachal.ac.in/index.php/job"]], "pd": [], "people": "https://www.cuhimachal.ac.in/index.php/Home/faculty_corner"}, "CU Jammu": {"fac": [["Job opportunities", "https://www.cujammu.ac.in/en/viewAllJobs/"]], "pd": [], "people": null}, "CU Kashmir": {"fac": [["Careers@CUK", "https://www.cukashmir.ac.in/#/administration;id=93CD984A-C791-441D-9CA6-5AD0F4070E7D"]], "pd": [], "people": null}, "CU Punjab": {"fac": [["Jobs at CUP", "https://www.cup.edu.in/jobs-cup.php"]], "pd": [], "people": null}, "CU Rajasthan": {"fac": [["Recruitments", "https://www.curaj.ac.in/acts/recruitments"]], "pd": [], "people": null}, "CU Gujarat": {"fac": [["Career opportunities", "https://www.cug.ac.in/career.php"]], "pd": [], "people": null}, "CU Jharkhand": {"fac": [["Careers", "https://cuj.ac.in/careers.php"]], "pd": [], "people": null}, "CU Odisha": {"fac": [["Recruitment", "https://cuo.ac.in/notification_Recruitment.asp?pgid=8&subid=7"]], "pd": [], "people": null}, "CU South Bihar": {"fac": [["Recruitment", "https://www.cusb.ac.in/index.php?option=com_content&view=category&id=48&Itemid=587"]], "pd": [], "people": null}, "CU Karnataka": {"fac": [], "pd": [], "people": "https://www.cuk.ac.in/faculty"}, "CU Kerala": {"fac": [["Career opportunities", "https://www.cukerala.ac.in/Notifications/CUK_CareerOpportunities"]], "pd": [["Project and ad hoc vacancies", "https://www.cukerala.ac.in/Notifications/CUK_AdHocVacancies"]], "people": "https://www.cukerala.ac.in/Academics/Academics_CUK_FacultyDirectory"}, "CU Tamil Nadu": {"fac": [["Careers", "https://cutn.ac.in/careers/"]], "pd": [], "people": "https://cutn.ac.in/faculty-members/"}, "IGNTU Amarkantak": {"fac": [["Recruitment", "https://www.igntu.ac.in/page/Recruitment"]], "pd": [], "people": null}, "MGCU Motihari": {"fac": [["Recruitment", "https://www.mgcub.ac.in/recruitment"]], "pd": [], "people": null}, "CU Andhra Pradesh": {"fac": [["Permanent recruitment", "https://cuap.ac.in/recruitment/"]], "pd": [["Temporary / project vacancies", "https://cuap.ac.in/vacancy-details/"]], "people": null}, "CTU Andhra Pradesh": {"fac": [["Recruitment", "https://www.ctuap.ac.in/category/recruitment/"]], "pd": [], "people": "https://www.ctuap.ac.in/faculty-members-of-the-university/"}, "SSCTU Telangana": {"fac": [], "pd": [], "people": null}, "Gati Shakti Vishwavidyalaya": {"fac": [["Careers", "https://gsv.ac.in/careers"]], "pd": [], "people": "https://gsv.ac.in/faculty"}}, "units": {}};
+
+const cp = $("cp"); let cpHide = null, cpFor = null;
+const lnk = (l,u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(l)}</a></li>`;
+function cpHtml(b){
+  const r = INSTS[+b.dataset.r], u = CAREERS.units[b.dataset.u] || {}, ins = CAREERS.inst[r.n] || {fac:[],pd:[]};
+  let h = `<h4><span class="b ${b.dataset.t}">${b.dataset.t}</span><span>${b.dataset.n}<br><span class="note">${esc(r.n)} · ${TYPE[b.dataset.t].split(" ")[0]}</span></span></h4>`;
+  h += `<h5>Faculty / people</h5><ul>`;
+  if (b.dataset.t === "J") h += ins.people ? lnk("University faculty directory", ins.people) : `<li class="none">No faculty directory found</li>`;
+  else if (u.p) h += lnk("Faculty list", u.p);
+  else if (u.kgp) h += `<li><a href="${esc(b.dataset.u)}" target="_blank" rel="noopener noreferrer">Unit page</a> <span class="note">(choose “Faculty” in its Select People menu)</span></li>`;
+  else if (ins.people) h += `<li><a href="${esc(ins.people)}" target="_blank" rel="noopener noreferrer">University faculty directory</a> <span class="note">(no separate unit page)</span></li>`;
+  else h += `<li class="none">No separate faculty page found</li>`;
+  h += `</ul>`;
+  if (u.j && u.j.length) h += `<h5>This unit's openings</h5><ul>${u.j.map(x=>lnk(x[0],x[1])).join("")}</ul>`;
+  h += `<h5>${esc(r.n)}: faculty recruitment</h5><ul>${ins.fac.length ? ins.fac.map(x=>lnk(x[0],x[1])).join("") : '<li class="none">Not found</li>'}</ul>`;
+  h += `<h5>${esc(r.n)}: postdoc / research / project positions</h5><ul>${ins.pd.length ? ins.pd.map(x=>lnk(x[0],x[1])).join("") : (ins.fac.length ? '<li class="none">Listed on the page above</li>' : '<li class="none">Not found</li>')}</ul>`;
+  if (ins.note) h += `<p class="note" style="margin:6px 0 0">${esc(ins.note)}</p>`;
+  return h;
+}
+function cpShow(b){
+  clearTimeout(cpHide); if (cpFor === b && cp.style.display === "block") return;
+  cpFor = b; cp.innerHTML = cpHtml(b); cp.style.display = "block";
+  const br = b.getBoundingClientRect(), w = cp.offsetWidth, hgt = cp.offsetHeight;
+  let x = br.left + scrollX, y = br.bottom + scrollY + 6;
+  x = Math.max(scrollX + 8, Math.min(x, scrollX + document.documentElement.clientWidth - w - 8));
+  if (br.bottom + hgt + 12 > innerHeight && br.top - hgt - 6 > 0) y = br.top + scrollY - hgt - 6;
+  cp.style.left = x + "px"; cp.style.top = y + "px";
+}
+function cpLater(){ clearTimeout(cpHide); cpHide = setTimeout(() => { cp.style.display = "none"; cpFor = null; }, 250); }
+document.addEventListener("mouseover", e => { const b = e.target.closest("#rows .b"); if (b) cpShow(b); else if (e.target.closest("#cp")) clearTimeout(cpHide); });
+document.addEventListener("mouseout", e => { if (e.target.closest("#rows .b, #cp") && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest("#cp, #rows .b"))) cpLater(); });
+document.addEventListener("focusin", e => { const b = e.target.closest("#rows .b"); if (b) cpShow(b); });
+document.addEventListener("click", e => { const b = e.target.closest("#rows .b"); if (b) { cpShow(b); e.stopPropagation(); } else if (!e.target.closest("#cp")) { cp.style.display = "none"; cpFor = null; } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { cp.style.display = "none"; cpFor = null; } });
+render();
+</script>
+</body>
+</html>

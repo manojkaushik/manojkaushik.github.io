@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Verified directory of CSE, AI/ML/Data Science, Civil and Environmental departments and centres across all 31 NITs.">
+<title>NIT Academic Units Directory · CSE · AI/DS · Civil · Environmental</title>
+<style>
+:root{--ink:#16233a;--muted:#5f6f86;--line:#e3e8ef;--bg:#f6f8fb;--head:#0f2a44;--blue:#17558a;
+--d:#1f6feb;--s:#8a3ffc;--c:#0f8a5f;--l:#b26a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--head);color:#fff;padding:14px 16px 12px}
+.wrap{max-width:1500px;margin:0 auto}
+h1{font-size:clamp(19px,2.6vw,25px);margin:0 0 3px;font-weight:700;letter-spacing:-.01em}
+.sub{margin:0;color:#c9d8e8;font-size:13px}
+main{padding:14px 12px 26px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.tools input,.tools select{font:inherit;padding:8px 10px;border:1px solid #c8d2df;border-radius:8px;background:#fff;color:var(--ink)}
+#q{flex:1 1 300px;min-width:200px}
+.count{margin-left:auto;color:var(--muted);font-size:12.5px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{font:inherit;font-size:12px;padding:4px 10px;border:1px solid #c8d2df;border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.info{position:relative;flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid #c8d2df;border-radius:8px;background:#fff;color:#b26a00;font-size:16px;cursor:help;user-select:none}
+.info:hover,.info:focus{border-color:var(--blue);outline:none}
+.pop{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:10;width:min(360px,88vw);padding:10px 12px;background:#fff;border:1px solid #c8d2df;border-radius:9px;box-shadow:0 8px 24px rgba(15,42,68,.18);font-size:12px;line-height:1.5;color:var(--muted);cursor:auto;text-align:left}
+.pop::before{content:"";position:absolute;right:0;left:0;top:-8px;height:8px}
+.info:hover .pop,.info:focus-within .pop{display:block}
+.pop>span{display:block;margin:0 0 5px}.pop>span:last-child{margin:0}
+.pop b{color:var(--ink);font-weight:600}
+.tablebox{background:#fff;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:1180px}
+th,td{text-align:left;vertical-align:top;padding:7px 9px;border-bottom:1px solid var(--line)}
+thead th{position:sticky;top:0;z-index:3;box-shadow:0 1px 0 var(--line);background:#eef2f7;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#475569;white-space:nowrap}
+tbody tr:hover{background:#fafcff}
+td.iit{font-weight:650;white-space:normal;overflow-wrap:break-word;width:165px;min-width:165px;max-width:165px;position:sticky;left:0;background:#fff;z-index:1}
+tbody tr:hover td.iit{background:#fafcff}
+td.iit small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+td.iit .reg{display:inline-block;margin-top:2px;font-size:10.5px;font-weight:500;color:#475569;background:#eef2f7;border-radius:4px;padding:0 5px}
+.u{display:flex;align-items:flex-start;gap:5px;margin:0 0 4px;line-height:1.3}
+.u:last-child{margin-bottom:0}
+a{color:var(--blue);text-decoration:none;font-weight:550}
+a:hover{text-decoration:underline}
+a:focus-visible,.chip:focus-visible{outline:2px solid #f59e0b;outline-offset:1px}
+.b{flex:none;display:inline-grid;place-items:center;width:17px;height:17px;border-radius:4px;font-size:10px;font-weight:700;color:#fff;margin-top:1px}
+.b{cursor:help}.b:hover,.b:focus{outline:2px solid #f59e0b;outline-offset:1px}
+#cp{position:absolute;z-index:20;display:none;width:min(380px,92vw);padding:10px 12px;background:#fff;border:1px solid #c8d2df;border-radius:9px;box-shadow:0 10px 28px rgba(15,42,68,.22);font-size:12.5px;line-height:1.45}
+#cp h4{margin:0 0 6px;font-size:13px;color:var(--ink);display:flex;gap:6px;align-items:flex-start}
+#cp h5{margin:8px 0 3px;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+#cp ul{margin:0;padding:0 0 0 14px}#cp li{margin:1px 0}
+#cp .none{color:var(--muted);font-style:italic}
+.b.D{background:var(--d)}.b.S{background:var(--s)}.b.C{background:var(--c)}.b.L{background:var(--l)}
+.note{font-size:11px;color:var(--muted);font-weight:400}
+.home{white-space:nowrap}
+mark{background:#fff1a8;color:inherit;padding:0}
+.t{display:inline-block;margin:2px 4px 0 0;font-size:10.5px;font-weight:600;border-radius:4px;padding:0 5px;color:#fff}
+.t1{background:#9a6700}.t2{background:#1f6feb}.t3{background:#0f8a5f}.t4{background:#6e7781}
+.nirf{display:block;font-size:11px;font-weight:500;color:#334155;margin-top:2px}
+tr.grp td{position:static;background:#dfe7f1;font-weight:700;font-size:12.5px;color:#0f2a44;padding:6px 10px;border-bottom:1px solid #c8d2df}
+tr.grp td span{font-weight:400;color:#475569;font-size:11.5px;margin-left:6px}
+.empty{text-align:center;padding:22px;color:var(--muted)}
+footer{padding:0 12px 26px;color:var(--muted);font-size:12px}
+footer .wrap{border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:760px){
+  header{padding:14px 12px}
+  .count{margin-left:0;flex:1}
+  table,thead,tbody,tr,td{display:block;min-width:0;width:100%}
+  thead{display:none}
+  tbody tr{border-bottom:6px solid var(--bg);padding:4px 0}
+  tr.grp td{position:static;font-size:13px}
+  td{border:0;padding:5px 10px}
+  td.iit{width:auto;min-width:0;max-width:none;position:static;font-size:15px;background:#f1f5fa}
+  td[data-l]:not(.iit)::before{content:attr(data-l);display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:2px}
+  td.blank{display:none}
+}
+@media print{.tools,.chips{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <nav id="site-nav"></nav><script src="header.js"></script>
+</div></header>
+
+<main class="wrap">
+  <div class="tools" role="search">
+    <input id="q" type="search" placeholder="Search NIT, department, school, centre or area (e.g. AI, remote sensing, climate)…" aria-label="Search directory">
+    <select id="region" aria-label="Filter by region or state"></select>
+    <select id="group" aria-label="Group by">
+      <option value="tier">Group: prestige tier (NIRF)</option>
+      <option value="gen">Group: NIT generation</option>
+      <option value="region">Group: region</option>
+      <option value="">No grouping</option>
+    </select>
+    <select id="sort" aria-label="Sort">
+      <option value="nirf">Sort: NIRF rank</option>
+      <option value="az">Sort: A → Z</option>
+      <option value="za">Sort: Z → A</option>
+      <option value="region">Sort: by region</option>
+      <option value="state">Sort: by state</option>
+    </select>
+    <span class="count" id="count" aria-live="polite"></span>
+    <span class="info" tabindex="0" aria-label="Legend" title="">★<span class="legend pop" role="tooltip"><span><span class="b D">D</span> <b>Department</b>: degree-granting academic department</span>
+    <span><span class="b S">S</span> <b>School</b>: school or multi-discipline academic unit</span>
+    <span><span class="b C">C</span> <b>Centre</b>: research centre, centre of excellence, hub or academy</span>
+    <span><span class="b L">L</span> <b>Lab</b>: named research lab or group</span>
+    <span><b>Hover or tap a badge</b> to see that unit's faculty list, its own openings, and the NIT's faculty and postdoc / project recruitment pages.</span>
+    <span>Blank cell: no matching unit, or none confirmed on the official website.</span>
+    <span><b>Prestige tier</b> from the official <a href="https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html" target="_blank" rel="noopener noreferrer">NIRF 2025 Engineering ranking</a>:
+      <span class="t t1">Tier 1</span>rank 1–30 <span class="t t2">Tier 2</span>31–60 <span class="t t3">Tier 3</span>61–100 <span class="t t4">Tier 4</span>bands 101–300</span>
+    <span><b>Columns:</b> Information Technology and Computer Applications departments are listed under CSE.</span></span></span>
+    
+  </div>
+  <div class="chips" id="chips" aria-label="Filter by research area"></div>
+  <div class="tablebox">
+    <table>
+      <thead><tr>
+        <th>NIT</th><th>Institute website</th><th>CSE / Computer Science</th><th>AI / ML / Data Science</th>
+        <th>Other related schools &amp; centres</th><th>Civil Engineering</th><th>Environmental Engg. / Sciences</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden>No matching NIT or academic unit. Try a broader term.</div>
+  </div>
+</main>
+
+<div id="cp" role="dialog" aria-label="Faculty and recruitment links"></div>
+<footer><div class="wrap">
+  Independent academic directory compiled using official NIT websites. Department structures and webpages may change; users should consult the linked institute websites for the latest information.
+  <br><span style="font-size:11px">Links checked December 2026.</span>
+</div></footer>
+
+<script>
+/* Unit format: [type, name, url, extra search tags]
+   type: D = Department, S = School, C = Centre / CoE / Hub / Academy, L = Lab / research group */
+const NITS = [
+ {n:"NIT Tiruchirappalli", est:1964, gen:1, nirf:9, score:68.14, city:"Tiruchirappalli", state:"Tamil Nadu", region:"South", home:"https://www.nitt.edu/",
+  cse:[["D", "Computer Science and Engineering", "https://www.nitt.edu/academics/departments/cse", "algorithms systems networks security"],
+        ["D", "Computer Applications", "https://www.nitt.edu/academics/departments/ca", "MCA software data"]],
+  civil:[["D", "Civil Engineering", "https://www.nitt.edu/academics/departments/civil", "structures geotechnical transportation water"]],
+  env:[["D", "Energy and Environment", "https://www.nitt.edu/home/academics/departments/dee/", "energy environment pollution sustainability"]]},
+ {n:"NIT Rourkela", est:1961, gen:1, nirf:13, score:66.62, city:"Rourkela", state:"Odisha", region:"East", home:"https://www.nitrkl.ac.in/",
+  cse:[["D", "Computer Science and Engineering", "https://www.nitrkl.ac.in/CS/", "algorithms systems security"]],
+  ai:[["C", "Centre for Computer Vision & Pattern Recognition", "https://www.nitrkl.ac.in/Academic/CVPR/", "computer vision pattern recognition machine learning"]],
+  other:[["C", "Centre for Industrial Electronics & Robotics", "https://www.nitrkl.ac.in/Academic/CIER/", "robotics automation"]],
+  civil:[["D", "Civil Engineering", "https://www.nitrkl.ac.in/CE/", "structures geotechnical transportation water environmental"]]},
+ {n:"NIT Karnataka, Surathkal", est:1960, gen:1, nirf:17, score:64.59, city:"Mangaluru", state:"Karnataka", region:"South", home:"https://www.nitk.ac.in/",
+  cse:[["D", "Computer Science and Engineering", "http://cse.nitk.ac.in/", "algorithms systems security"],
+        ["D", "Information Technology (incl. B.Tech AI)", "http://infotech.nitk.ac.in/", "information technology artificial intelligence data"]],
+  ai:[["D", "Mathematical & Computational Sciences (Computational & Data Science)", "http://macs.nitk.ac.in/", "data science computational mathematics"]],
+  other:[["C", "Centre for Disaster Management", "https://www.nitk.ac.in/centre_for_disaster_management", "disaster risk"],
+        ["C", "Centre for System Design", "http://csd.nitk.ac.in/", "embedded systems design"]],
+  civil:[["D", "Civil Engineering", "http://civil.nitk.ac.in/", "structures geotechnical transportation environmental remote sensing"]],
+  env:[["D", "Water Resources & Ocean Engineering", "http://appmech.nitk.ac.in/", "water resources hydrology ocean coastal"],
+        ["C", "Centre for Sustainable Development", "https://www.nitk.ac.in/center-for-sustainable-development", "sustainability"]]},
+ {n:"NIT Calicut", est:1961, gen:1, nirf:21, score:63.05, city:"Kozhikode", state:"Kerala", region:"South", home:"https://nitc.ac.in/",
+  cse:[["D", "Computer Science & Engineering", "https://nitc.ac.in/department/computer-science-amp-engineering", "algorithms systems security"]],
+  ai:[["C", "Centre of Excellence in Artificial Intelligence", "https://nitc.ac.in/multidiscilplinary-centres/centre-of-excellence-in-artificial-intelligence", "artificial intelligence machine learning"]],
+  other:[["C", "Centre for Space Science and Technology (CSST)", "https://nitc.ac.in/multidiscilplinary-centres/centre-for-space-science-and-technology-csst", "space remote sensing"],
+        ["C", "Centre of Excellence in Urban Planning and Design", "https://nitc.ac.in/multidiscilplinary-centres/centre-of-excellence-in-urban-planning-and-design-coeupd", "urban planning smart cities"]],
+  civil:[["D", "Civil Engineering", "https://nitc.ac.in/department/civil-engineering", "structures geotechnical transportation water environmental"]],
+  env:[["C", "Centre for Climate Resilience and Disaster Management (C-CRDM)", "https://nitc.ac.in/multidiscilplinary-centres/centre-for-climate-resilience-and-disaster-management-c-crdm", "climate disaster resilience"],
+        ["C", "Centre for River Basin Management (CRBM)", "https://nitc.ac.in/multidiscilplinary-centres/centre-for-river-basin-management-crbm", "river basin water hydrology"],
+        ["C", "Centre for Sustainable Technologies", "https://nitc.ac.in/multidiscilplinary-centres/centre-for-sustainable-technologies", "sustainability"]]},
+ {n:"NIT Warangal", est:1959, gen:1, nirf:28, score:61.05, city:"Warangal", state:"Telangana", region:"South", home:"https://www.nitw.ac.in/",
+  cse:[["D", "Computer Science and Engineering", "https://www.nitw.ac.in/cse", "algorithms systems security"]],
+  ai:[["D", "Computational & Data Science", "https://www.nitw.ac.in/cds", "data science computational machine learning"]],
+  civil:[["D", "Civil Engineering", "https://www.nitw.ac.in/ce", "structures geotechnical transportation water environmental"]]},
+ {n:"MNIT Jaipur", est:1963, gen:1, nirf:42, score:57.45, city:"Jaipur", state:"Rajasthan", region:"West", home:"https://www.mnit.ac.in/",
+  cse:[["D", "Computer Science and Engineering", "https://www.mnit.ac.in/dept_cse/", "algorithms systems security"]],
+  ai:[["D", "Artificial Intelligence & Data Engineering", "https://www.mnit.ac.in/dept_aide/", "artificial intelligence data engineering machine learning"]],
+  other:[["C", "Centre for Cyber Security", "https://www.mnit.ac.in/ccs/", "cyber security"],
+        ["C", "National Centre for Disaster Mitigation & Management", "https://www.mnit.ac.in/ncdmm/", "disaster risk"]],
+  civil:[["D", "Civil Engineering", "https://www.mnit.ac.in/dept_civil/", "structures geotechnical transportation water environmental"]],
+  env:[["C", "Centre for Energy & Environment", "https://www.mnit.ac.in/cee/", "energy environment"]]},
+ {n:"VNIT Nagpur", est:1960, gen:1, nirf:44, score:56.58, city:"Nagpur", state:"Maharashtra", region:"West", home:"https://vnit.ac.in/",
+  cse:[["D", "Computer Science & Engineering", "https://vnit.ac.in/computer-science-engineering", "algorithms systems security"]],
+  civil:[["D", "Civil Engineering", "https://vnit.ac.in/civil-engineering", "structures geotechnical transportation water environmental"]]},
+ {n:"NIT Durgapur", est:1960, gen:1, nirf:49, score:55.94, city:"Durgapur", state:"West Bengal", region:"East", home:"https://nitdgp.ac.in/",
+  cse:[["D", "Computer Science & Engineering", "https://nitdgp.ac.in/department/computer-science-engineering", "algorithms systems security"]],
+  civil:[["D", "Civil Engineering", "https://nitdgp.ac.in/department/civil-engineering", "structures geotechnical transportation water"]],
+  env:[["D", "Earth and Environmental Studies", "https://nitdgp.ac.in/department/earth-and-environmental-studies", "earth science environment geology"]]},
+ {n:"NIT Silchar", est:1967, gen:1, nirf:50, score:55.91, city:"Silchar", state:"Assam", region:"Northeast", home:"https://www.nits.ac.in/",
+  cse:[["D", "Computer Science & Engineering", "https://cs.nits.ac.in/", "algorithms systems security"]],
+  civil:[["D", "Civil Engineering", "https://ce.nits.ac.in/", "structures geotechnical transportation water environmental"]]},
+ {n:"NIT Patna", est:1886, gen:2, nirf:53, score:53.89, asnit:2004, city:"Patna", state:"Bihar", region:"East", home:"https://www.nitp.ac.in/",
+  cse:[["D", "Computer Science and Engineering", "https://www.nitp.ac.in/Department/CSE", "algorithms systems security"]],
+  civil:[["D", "Civil Engineering", "https://www.nitp.ac.in/Department/CE", "structures geotechnical transportation water environmental"]]},
+ {n:"NIT Jalandhar", est:1987, gen:1, nirf:55, score:53.38, city:"Jalandhar", state:"Punjab", region:"North", home:"https://www.nitj.ac.in/",
+  cse:[["D", "Computer Science and Engineering", "https://departments.nitj.ac.in/dept/cse/home", "algorithms systems security"],
+        ["D", "Information Technology", "https://departments.nitj.ac.in/dept/it/home", "information technology data"]],
+  ai:[["C", "Center for Artificial Intelligence", "https://www.nitj.ac.in/template/index.html?id=648c0c4afc4802c2c299bddb?category=newpage", "artificial intelligence machine learning"]],
+  other:[["C", "Centre of Excellence in Cybersecurity", "https://nitj.ac.in/admin/CoE_C.html", "cyber security"]],
+  civil:[["D", "Civil Engineering", "https://departments.nitj.ac.in/dept/ce/home", "structures geotechnical transportation water environmental"]],
+  env:[["C", "Center for Energy and Environment", "https://departments.nitj.ac.in/dept/cee/Home", "energy environment"]]},
+ {n:"MNNIT Allahabad", est:1961, gen:1, nirf:62, score:52.15, city:"Prayagraj", state:"Uttar Pradesh", region:"North", home:"https://www.mnnit.ac.in/",
+  cse:[["D", "Computer Science & Engineering", "https://www.mnnit.ac.in/department/engineering/csed", "algorithms systems security"]],
+  other:[["C", "Regional Centre for Geodesy", "https://www.mnnit.ac.in/rcg-mnnit/Home.html", "geodesy geospatial GNSS remote sensing"]],
+  civil:[["D", "Civil Engineering", "https://www.mnnit.ac.in/department/engineering/ce", "structures geotechnical transportation water environmental"]]},
+ {n:"NIT Delhi", est:2010, gen:3, nirf:65, score:50.79, city:"Delhi", state:"Delhi", region:"North", home:"https://nitdelhi.ac.in/",
+  cse:[["D", "Computer Science & Engineering (incl. AI & Data Science programmes)", "https://cse.nitdelhi.ac.in/", "algorithms artificial intelligence data science"]],
+  civil:[["D", "Civil Engineering", "https://ce.nitdelhi.ac.in/", "structures geotechnical transportation"]]},
+ {n:"SVNIT Surat", est:1961, gen:1, nirf:66, score:50.77, city:"Surat", state:"Gujarat", region:"West", home:"https://www.svnit.ac.in/",
+  cse:[["D", "Computer Science and Engineering", "https://www.svnit.ac.in/web/department/computer/", "algorithms systems security"]],
+  ai:[["D", "Artificial Intelligence", "https://www.svnit.ac.in/web/department/ai/", "artificial intelligence machine learning data science"]],
+  civil:[["D", "Civil Engineering", "https://www.svnit.ac.in/web/department/civil/", "structures geotechnical transportation water environmental"]]},
+ {n:"NIT Srinagar", est:1960, gen:1, nirf:73, score:50.23, city:"Srinagar", state:"Jammu & Kashmir", region:"North", home:"https://nitsri.ac.in/",
+  cse:[["D", "Computer Science & Engineering", "https://nitsri.ac.in/Department/Deptindex.aspx?page=a&ItemID=cs&nDeptID=cs", "algorithms systems security"],
+        ["D", "Information Technology", "https://nitsri.ac.in/Department/Deptindex.aspx?page=a&ItemID=s&nDeptID=i", "information technology data"]],
+  civil:[["D", "Civil Engineering", "https://nitsri.ac.in/Department/Deptindex.aspx?page=a&ItemID=q&nDeptID=c", "structures geotechnical transportation water"]],
+  env:[["C", "Water Resources Centre", "https://nitsri.ac.in/Centre/Deptindex.aspx?page=a&ItemID=caass&nCentreID=m", "water resources hydrology"]]},
+ {n:"MANIT Bhopal", est:1960, gen:1, nirf:81, score:48.26, city:"Bhopal", state:"Madhya Pradesh", region:"Central", home:"https://www.manit.ac.in/",
+  cse:[["D", "Computer Science & Engineering", "https://www.manit.ac.in/computer-science-engineering-department-0", "algorithms systems security"],
+        ["D", "Computer Applications", "https://www.manit.ac.in/content/computer-applications-department", "MCA software data"]],
+  ai:[["C", "Centre of Artificial Intelligence", "https://www.manit.ac.in/node/5391/", "artificial intelligence machine learning"]],
+  other:[["C", "Regional Centre for Geodesy", "https://www.manit.ac.in/content/regional-centre-geodesy", "geodesy geospatial GNSS remote sensing"]],
+  civil:[["D", "Civil Engineering", "https://www.manit.ac.in/civil-engineering-department", "structures geotechnical transportation water environmental"]],
+  env:[["C", "Centre of Excellence in Water Management", "https://www.manit.ac.in/node/5388/", "water management hydrology"]]},
+ {n:"NIT Jamshedpur", est:1960, gen:1, nirf:82, score:48.25, city:"Jamshedpur", state:"Jharkhand", region:"East", home:"https://www.nitjsr.ac.in/",
+  cse:[["D", "Computer Science and Engineering", "https://www.nitjsr.ac.in/departments/cs", "algorithms systems security"]],
+  civil:[["D", "Civil Engineering", "https://www.nitjsr.ac.in/departments/civil", "structures geotechnical transportation water"]]},
+ {n:"NIT Meghalaya", est:2010, gen:3, nirf:83, score:48.21, city:"Shillong", state:"Meghalaya", region:"Northeast", home:"https://www.nitm.ac.in/",
+  cse:[["D", "Computer Science & Engineering", "https://www.nitm.ac.in/department.php?dept=computer-science-and-engineering", "algorithms systems"]],
+  other:[["C", "Centre for Robotics and Mechatronics", "https://www.nitm.ac.in/department.php?dept=center-for-robotics-and-mechtronics", "robotics mechatronics"]],
+  civil:[["D", "Civil Engineering", "https://www.nitm.ac.in/department.php?dept=civil-engineering", "structures geotechnical transportation"]]},
+ {n:"NIT Kurukshetra", est:1963, gen:1, nirf:85, score:47.98, city:"Kurukshetra", state:"Haryana", region:"North", home:"https://nitkkr.ac.in/",
+  cse:[["D", "Computer Engineering", "https://nitkkr.ac.in/computer-engg/", "algorithms systems security"]],
+  civil:[["D", "Civil Engineering", "https://nitkkr.ac.in/civil-engg/", "structures geotechnical transportation water environmental"]]},
+ {n:"NIT Raipur", est:1956, gen:2, nirf:86, score:47.59, asnit:2005, city:"Raipur", state:"Chhattisgarh", region:"Central", home:"https://www.nitrr.ac.in/",
+  cse:[["D", "Computer Science & Engineering", "https://www.nitrr.ac.in/aboutcse.php", "algorithms systems security"],
+        ["D", "Information Technology", "https://www.nitrr.ac.in/aboutit.php", "information technology data"],
+        ["D", "Computer Applications", "https://www.nitrr.ac.in/aboutmca.php", "MCA software"]],
+  other:[["D", "Applied Geology", "https://www.nitrr.ac.in/aboutgeology.php", "geology earth science remote sensing"]],
+  civil:[["D", "Civil Engineering", "https://www.nitrr.ac.in/aboutcivil.php", "structures geotechnical transportation water"]]},
+ {n:"NIT Hamirpur", est:1986, gen:1, nirf:97, score:46.1, city:"Hamirpur", state:"Himachal Pradesh", region:"North", home:"https://nith.ac.in/",
+  cse:[["D", "Computer Science & Engineering", "https://nith.ac.in/computer-science-engineering", "algorithms systems security"]],
+  civil:[["D", "Civil Engineering", "https://nith.ac.in/Departments/topic/130", "structures geotechnical transportation water"]]},
+ {n:"NIT Puducherry", est:2010, gen:3, nirf:99, score:45.83, city:"Karaikal", state:"Puducherry", region:"South", home:"https://www.nitpy.ac.in/",
+  cse:[["D", "Computer Science and Engineering", "https://research.nitpy.ac.in/department_page/Computer%20Science%20&%20Engineering/", "algorithms systems"]],
+  civil:[["D", "Civil Engineering", "https://research.nitpy.ac.in/department_page/Civil%20Engineering/", "structures geotechnical"]]},
+ {n:"NIT Agartala", est:1965, gen:2, nirf:null, score:null, band:"101–150", asnit:2006, city:"Agartala", state:"Tripura", region:"Northeast", home:"https://www.nita.ac.in/",
+  cse:[["D", "Computer Science and Engineering", "https://www.nita.ac.in/Department/Deptindex.aspx?page=a&ItemID=mi&nDeptID=caasa", "algorithms systems"]],
+  civil:[["D", "Civil Engineering", "https://www.nita.ac.in/Department/Deptindex.aspx?page=a&ItemID=kq&nDeptID=caaqm", "structures geotechnical transportation water"]]},
+ {n:"NIT Arunachal Pradesh", est:2010, gen:3, nirf:null, score:null, band:"101–150", city:"Jote (Papum Pare)", state:"Arunachal Pradesh", region:"Northeast", home:"https://www.nitap.ac.in/",
+  cse:[["D", "Computer Science & Engineering", "https://www.nitap.ac.in/departments/CSE/", "algorithms systems"]],
+  civil:[["D", "Civil Engineering", "https://www.nitap.ac.in/departments/CE/", "structures geotechnical"]]},
+ {n:"NIT Goa", est:2010, gen:3, nirf:null, score:null, band:"101–150", city:"Cuncolim", state:"Goa", region:"West", home:"https://www.nitgoa.ac.in/",
+  cse:[["D", "Computer Science & Engineering", "https://www.nitgoa.ac.in/academics/ComputerScience.html", "algorithms systems"]],
+  civil:[["D", "Civil Engineering", "https://www.nitgoa.ac.in/academics/Civil.html", "structures geotechnical"]]},
+ {n:"NIT Mizoram", est:2010, gen:3, nirf:null, score:null, band:"101–150", city:"Aizawl", state:"Mizoram", region:"Northeast", home:"https://www.nitmz.ac.in/",
+  cse:[["D", "Computer Science & Engineering", "https://nitmz.ac.in/department/computer-science-engineering/", "algorithms systems"]],
+  civil:[["D", "Civil Engineering", "https://nitmz.ac.in/department/civil-engineering/", "structures geotechnical"]]},
+ {n:"NIT Nagaland", est:2009, gen:3, nirf:null, score:null, band:"101–150", city:"Chumukedima (Dimapur)", state:"Nagaland", region:"Northeast", home:"https://www.nitnagaland.ac.in/",
+  cse:[["D", "Computer Science and Engineering", "https://www.nitnagaland.ac.in/index.php/departments/computer-science-and-engineering", "algorithms systems"]],
+  civil:[["D", "Civil Engineering", "https://www.nitnagaland.ac.in/index.php/departments/civil-engineering", "structures geotechnical"]]},
+ {n:"NIT Manipur", est:2010, gen:3, nirf:null, score:null, band:"151–200", note:"Website unreachable when checked (Dec 2026); unit links not verified.", city:"Imphal", state:"Manipur", region:"Northeast", home:"https://www.nitmanipur.ac.in/",},
+ {n:"NIT Sikkim", est:2010, gen:3, nirf:null, score:null, band:"151–200", city:"Ravangla (South Sikkim)", state:"Sikkim", region:"Northeast", home:"https://nitsikkim.ac.in/",
+  cse:[["D", "Computer Science & Engineering", "https://cse.nitsikkim.ac.in/", "algorithms systems"]],
+  civil:[["D", "Civil Engineering", "https://ce.nitsikkim.ac.in/", "structures geotechnical"]]},
+ {n:"NIT Uttarakhand", est:2009, gen:3, nirf:null, score:null, band:"151–200", city:"Srinagar (Garhwal)", state:"Uttarakhand", region:"North", home:"https://nituk.ac.in/",
+  cse:[["D", "Computer Science & Engineering", "https://nituk.ac.in/computer-science-engineering", "algorithms systems"]],
+  civil:[["D", "Civil Engineering", "https://nituk.ac.in/civil-engineering", "structures geotechnical"]]},
+ {n:"NIT Andhra Pradesh", est:2015, gen:4, nirf:null, score:null, band:"201–300", city:"Tadepalligudem", state:"Andhra Pradesh", region:"South", home:"https://www.nitandhra.ac.in/main/",
+  cse:[["D", "Computer Science & Engineering", "https://nitandhra.ac.in/dept/cse/", "algorithms systems"]],
+  civil:[["D", "Civil Engineering", "https://nitandhra.ac.in/dept/civil/", "structures geotechnical"]]}
+];
+
+/* Column definitions and baseline search tags per column */
+const COLS = [
+  {k:"cse",   l:"CSE / Computer Science",            tags:"cse computer science computing engineering"},
+  {k:"ai",    l:"AI / ML / Data Science",            tags:"ai ml artificial intelligence machine learning data science analytics"},
+  {k:"other", l:"Other related schools & centres",   tags:""},
+  {k:"civil", l:"Civil Engineering",                 tags:"civil engineering infrastructure"},
+  {k:"env",   l:"Environmental Engg. / Sciences",    tags:"environmental environment sustainability"}
+];
+const TYPE = {D:"department", S:"school", C:"centre center", L:"lab group"};
+
+/* Area quick filters: label -> regex tested against the row's searchable text */
+const AREAS = [
+  ["All", null],
+  ["AI / ML / DS", /\b(ai|ml|artificial intelligence|machine learning|data science|intelligent)\b/],
+  ["Computer Science", /\b(cse|computer science|computing)\b/],
+  ["Civil", /\bcivil\b|infrastructure/],
+  ["Environmental", /environment/],
+  ["Remote sensing / Geospatial", /remote sensing|geospatial|geodesy|gis\b/],
+  ["Earth & Climate", /\bearth\b|climat|geolog|geophys|atmospher|ocean/],
+  ["Water", /\bwater|hydrolog|river/],
+  ["Sustainability", /sustainab/],
+  ["Robotics", /robot|mechatron|autonomous|drone/]
+];
+
+const TIERS = {1:"Tier 1 · NIRF rank 1–30", 2:"Tier 2 · NIRF rank 31–60", 3:"Tier 3 · NIRF rank 61–100", 4:"Tier 4 · NIRF rank bands 101–150 to 201–300"};
+const GENS = {1:["Former Regional Engineering Colleges","the 17 RECs, upgraded to NITs in 2002–03"], 2:["Converted to NIT","existing colleges given NIT status in 2004–06"],
+              3:["New NITs (2009–10)","established in states / UTs without an NIT"], 4:["Newest NIT","established 2015"]};
+const tierOf = r => r.nirf == null ? 4 : r.nirf <= 30 ? 1 : r.nirf <= 60 ? 2 : r.nirf <= 100 ? 3 : 4;
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let area = 0;
+
+/* Precompute searchable text for each row */
+NITS.forEach(r => {
+  r.tier = tierOf(r);
+  let t = [r.n, r.city, r.state, r.region, "tier " + r.tier, GENS[r.gen][0], r.band ? "nirf band " + r.band : ""].join(" ");
+  COLS.forEach(c => (r[c.k]||[]).forEach(u => { t += " " + [u[1], u[3]||"", TYPE[u[0]], c.tags].join(" "); }));
+  r._t = t.toLowerCase();
+});
+
+/* Region / state filter options */
+(function(){
+  const regions = [...new Set(NITS.map(r=>r.region))].sort();
+  const states = [...new Set(NITS.map(r=>r.state))].sort();
+  $("region").innerHTML = '<option value="">All regions &amp; states</option>' +
+    '<optgroup label="Region">' + regions.map(x=>`<option value="r:${esc(x)}">${esc(x)}</option>`).join("") + '</optgroup>' +
+    '<optgroup label="State / UT">' + states.map(x=>`<option value="s:${esc(x)}">${esc(x)}</option>`).join("") + '</optgroup>';
+  $("chips").innerHTML = AREAS.map((a,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${i===0}">${esc(a[0])}</button>`).join("");
+})();
+
+function hl(text, terms){
+  let s = esc(text);
+  terms.forEach(t => { if (t.length > 1) s = s.replace(new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + ")","gi"), "<mark>$1</mark>"); });
+  return s;
+}
+function cell(list, terms, ri){
+  if (!list || !list.length) return "";
+  return list.map(u => `<div class="u"><span class="b ${u[0]}" tabindex="0" role="button" aria-label="Faculty and recruitment links for ${esc(u[1])}" data-r="${ri}" data-t="${u[0]}" data-n="${esc(u[1])}" data-u="${esc(u[2])}">${u[0]}</span><a href="${esc(u[2])}" target="_blank" rel="noopener noreferrer">${hl(u[1], terms)}</a></div>`).join("");
+}
+
+function render(){
+  const q = $("q").value.toLowerCase().trim();
+  const terms = q.split(/\s+/).filter(Boolean);
+  const rf = $("region").value;
+  const ar = AREAS[area][1];
+  let rows = NITS.filter(r =>
+    terms.every(t => r._t.includes(t)) &&
+    (!rf || (rf.startsWith("r:") ? r.region === rf.slice(2) : r.state === rf.slice(2))) &&
+    (!ar || ar.test(r._t))
+  );
+  const s = $("sort").value;
+  const k = r => r.n.replace(/^[A-Z]*NIT\s*/,"").replace(/[()]/g,"");
+  const nm = (a,b) => k(a).localeCompare(k(b), "en", {sensitivity:"base"});
+  const nr = (a,b) => (a.nirf ?? 999) - (b.nirf ?? 999) || nm(a,b);
+  const by = {nirf:nr, az:nm, za:(a,b)=>nm(b,a),
+              region:(a,b)=>a.region.localeCompare(b.region)||nm(a,b),
+              state:(a,b)=>a.state.localeCompare(b.state)||nm(a,b)};
+  rows.sort(by[s]);
+  const g = $("group").value;
+  const gkey = r => g === "tier" ? r.tier : g === "gen" ? r.gen : g === "region" ? r.region : "";
+  if (g) rows.sort((a,b) => { const x = gkey(a), y = gkey(b); return x < y ? -1 : x > y ? 1 : by[s](a,b); });
+  let last = null;
+  $("rows").innerHTML = rows.map(r => {
+    let head = "";
+    if (g && gkey(r) !== last) {
+      last = gkey(r);
+      const n = rows.filter(x => gkey(x) === last).length;
+      const label = g === "tier" ? TIERS[last] : g === "gen" ? `${GENS[last][0]}<span>${GENS[last][1]}</span>` : esc(last);
+      head = `<tr class="grp"><td colspan="7">${label}<span>${n} NIT${n>1?"s":""}</span></td></tr>`;
+    }
+    const ri = NITS.indexOf(r);
+    const tds = COLS.map(c => { const h = cell(r[c.k], terms, ri); return `<td data-l="${esc(c.l)}"${h?"":' class="blank"'}>${h}</td>`; }).join("");
+    const rank = r.nirf ? `NIRF 2025: #${r.nirf} (score ${r.score.toFixed(2)})` : r.band ? `NIRF 2025: rank band ${r.band}` : "NIRF 2025: not ranked";
+    return head + `<tr><td class="iit" data-l="NIT">${hl(r.n, terms)}<small>${hl(r.city + ", " + r.state, terms)}</small><span class="t t${r.tier}">Tier ${r.tier}</span><span class="reg">${esc(r.region)}</span><span class="nirf">${rank}</span>${r.note ? `<small style="color:#b45309">${esc(r.note)}</small>` : ""}</td>` +
+           `<td data-l="Institute website" class="home"><div class="u"><a href="${esc(r.home)}" target="_blank" rel="noopener noreferrer">${esc(r.home.replace(/^https?:\/\//,"").replace(/\/$/,""))}</a></div></td>` + tds + `</tr>`;
+  }).join("");
+  $("count").textContent = `${rows.length} of ${NITS.length} NITs`;
+  $("empty").hidden = rows.length !== 0;
+}
+
+$("q").addEventListener("input", render);
+$("region").addEventListener("change", render);
+$("sort").addEventListener("change", render);
+$("group").addEventListener("change", render);
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  area = +b.dataset.i;
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+  render();
+});
+
+/* Faculty / people and recruitment pages, checked on the official sites (Dec 2026).
+   units: p = faculty/people page, j = the unit's own openings; kgp = list loads from the unit page's 'Select People' menu.
+   inst: fac = faculty recruitment, pd = postdoc / research / project positions. */
+const CAREERS = {"inst": {"NIT Tiruchirappalli": {"fac": [["Faculty recruitment 2026", "https://www.nitt.edu/home/other/jobs/faculty_recruitment_2026/"]], "pd": [["Job opportunities & careers (all, incl. project posts)", "https://www.nitt.edu/other/jobs"]]}, "NIT Rourkela": {"fac": [["Faculty positions", "https://www.nitrkl.ac.in/Career/Faculty/"]], "pd": [["Career @ NIT Rourkela (all openings)", "https://www.nitrkl.ac.in/Career/"]]}, "NIT Karnataka, Surathkal": {"fac": [["Faculty recruitment 2026", "https://www.nitk.ac.in/faculty-recruitment-2026"]], "pd": [["Homepage notices (JRF / project / PDF adverts)", "https://www.nitk.ac.in/"]]}, "NIT Calicut": {"fac": [["Recruitments", "https://nitc.ac.in/recruitments"]], "pd": [["Vacancies of research / project staff", "https://nitc.ac.in/contract-adhoc-recruitment-project-staff"]]}, "NIT Warangal": {"fac": [["Careers @ NITW (faculty & all positions)", "https://nitw.ac.in/Careers/"]], "pd": []}, "MNIT Jaipur": {"fac": [["Recruitment @ MNIT (teaching & all)", "https://www.mnit.ac.in/quick_links/recruitment"]], "pd": []}, "VNIT Nagpur": {"fac": [["Faculty recruitment", "https://vnit.ac.in/recruitment/faculty-recruitment"]], "pd": [["JRF / SRF / project recruitment", "https://vnit.ac.in/recruitment/jrf-srf-recruitment"]]}, "NIT Durgapur": {"fac": [["Careers (faculty & all positions)", "https://nitdgp.ac.in/p/careers"]], "pd": []}, "NIT Silchar": {"fac": [["Recruitment notices (all)", "https://www.nits.ac.in/recruitment-view-all"]], "pd": []}, "NIT Patna": {"fac": [["Jobs@NITP", "https://www.nitp.ac.in/Others/recruitment"]], "pd": []}, "NIT Jalandhar": {"fac": [["Jobs@NITJ (faculty, contract & research tabs)", "https://www.nitj.ac.in/research/jobs.html"]], "pd": []}, "MNNIT Allahabad": {"fac": [["Jobs @ MNNIT", "https://www.mnnit.ac.in/jobs-mnnit"]], "pd": []}, "NIT Delhi": {"fac": [], "pd": [["Post-doctoral fellowship programme", "https://nitdelhi.ac.in/academics/programs?type=pdf"]]}, "SVNIT Surat": {"fac": [["Recruitment (all positions)", "https://www.svnit.ac.in/web/jobs.php"]], "pd": []}, "NIT Srinagar": {"fac": [["Jobs@NIT Srinagar", "https://nitsri.ac.in/Pages/JobsMain.aspx"]], "pd": []}, "MANIT Bhopal": {"fac": [["Faculty positions", "https://www.manit.ac.in/content/faculty-positions"]], "pd": [["Careers (all positions)", "https://www.manit.ac.in/content/careers"]]}, "NIT Jamshedpur": {"fac": [["Recruitments", "https://www.nitjsr.ac.in/Recruitments"]], "pd": []}, "NIT Meghalaya": {"fac": [["Faculty recruitment portal", "https://faculty.recruitment.nitm.ac.in"]], "pd": [["Recruitment notices", "https://www.nitm.ac.in/news.php?n=recruitment"]]}, "NIT Kurukshetra": {"fac": [["Jobs@NIT KKR", "https://nitkkr.ac.in/jobs-nit-kkr/"]], "pd": []}, "NIT Raipur": {"fac": [["Recruitment / advertisements", "https://www.nitrr.ac.in/advertisement.php"]], "pd": []}, "NIT Hamirpur": {"fac": [["Advertisement & recruitments", "https://nith.ac.in/advertisement-recruitments"]], "pd": []}, "NIT Puducherry": {"fac": [["Opportunities (teaching & project posts)", "https://www.nitpy.ac.in/Opportunities"]], "pd": []}, "NIT Agartala": {"fac": [["Recruitment", "https://www.nita.ac.in/UserPanel/Minutes_Others.aspx?file=Recruitment"]], "pd": []}, "NIT Arunachal Pradesh": {"fac": [["Recruitment notices", "https://www.nitap.ac.in/notices/?type=RECRUITMENT"]], "pd": []}, "NIT Goa": {"fac": [["Faculty recruitment", "https://www.nitgoa.ac.in/faculty_recruitment.html"]], "pd": [["Recruitment (other positions)", "https://www.nitgoa.ac.in/recruitment.html"]]}, "NIT Mizoram": {"fac": [["Recruitment notices", "https://nitmz.ac.in/category/recruitment/"]], "pd": []}, "NIT Nagaland": {"fac": [], "pd": [["Visvesvaraya PhD & PDF advertisements", "https://www.nitnagaland.ac.in/index.php/phdapp"]]}, "NIT Manipur": {"fac": [], "pd": [], "note": "Institute website was unreachable when checked (Dec 2026)."}, "NIT Sikkim": {"fac": [["Job opportunities", "https://nitsikkim.ac.in/institute/job_oppurtunities.php"]], "pd": [["Research vacancies", "https://nitsikkim.ac.in/institute/job_oppurtunities.php?type=research"]]}, "NIT Uttarakhand": {"fac": [["Recruitments", "https://www.nituk.ac.in/recruitments"]], "pd": []}, "NIT Andhra Pradesh": {"fac": [["Careers (faculty & all positions)", "https://www.nitandhra.ac.in/main/careers.php"]], "pd": []}}, "units": {"https://www.nitt.edu/academics/departments/cse": {"p": "https://www.nitt.edu/home/academics/departments/cse/faculty/"}, "https://www.nitt.edu/academics/departments/ca": {"p": "https://www.nitt.edu/home/academics/departments/ca/facultymca/"}, "https://www.nitt.edu/academics/departments/civil": {"p": "https://www.nitt.edu/home/academics/departments/civil/faculty/"}, "https://www.nitt.edu/home/academics/departments/dee/": {"p": "https://www.nitt.edu/home/academics/departments/dee/people/"}, "https://www.nitrkl.ac.in/CS/": {"p": "https://www.nitrkl.ac.in/CS/Faculty/"}, "https://www.nitrkl.ac.in/CE/": {"p": "https://www.nitrkl.ac.in/CE/Faculty/"}, "http://cse.nitk.ac.in/": {"p": "https://cse.nitk.ac.in/people"}, "http://infotech.nitk.ac.in/": {"p": "https://infotech.nitk.ac.in/faculty"}, "http://macs.nitk.ac.in/": {"p": "https://macs.nitk.ac.in/people"}, "http://civil.nitk.ac.in/": {"p": "https://civil.nitk.ac.in/people"}, "http://appmech.nitk.ac.in/": {"p": "https://appmech.nitk.ac.in/faculty"}, "http://csd.nitk.ac.in/": {"p": "https://csd.nitk.ac.in/team?type=faculty"}, "https://www.mnit.ac.in/dept_cse/": {"p": "https://www.mnit.ac.in/dept_cse/people.php"}, "https://www.mnit.ac.in/dept_aide/": {"p": "https://www.mnit.ac.in/dept_aide/people.php"}, "https://www.mnit.ac.in/dept_civil/": {"p": "https://www.mnit.ac.in/dept_civil/people.php"}, "https://www.mnit.ac.in/cee/": {"p": "https://www.mnit.ac.in/cee/people.php"}, "https://www.mnit.ac.in/ncdmm/": {"p": "https://www.mnit.ac.in/ncdmm/people.php"}, "https://nitdgp.ac.in/department/computer-science-engineering": {"p": "https://nitdgp.ac.in/department/computer-science-engineering/faculty-1"}, "https://nitdgp.ac.in/department/civil-engineering": {"p": "https://nitdgp.ac.in/department/civil-engineering/faculty-3"}, "https://nitdgp.ac.in/department/earth-and-environmental-studies": {"p": "https://nitdgp.ac.in/department/earth-and-environmental-studies/faculty-8"}, "https://cs.nits.ac.in/": {"p": "https://cs.nits.ac.in/computer-science-and-engineering-people/computer-science-and-engineering-faculty"}, "https://ce.nits.ac.in/": {"p": "https://ce.nits.ac.in/people/faculty"}, "https://www.nitp.ac.in/Department/CSE": {"p": "https://www.nitp.ac.in/Department/CSE/faculty"}, "https://www.nitp.ac.in/Department/CE": {"p": "https://www.nitp.ac.in/Department/CE/faculty"}, "https://departments.nitj.ac.in/dept/cse/home": {"p": "https://departments.nitj.ac.in/dept/cse/Faculty"}, "https://departments.nitj.ac.in/dept/it/home": {"p": "https://departments.nitj.ac.in/dept/it/Faculty"}, "https://departments.nitj.ac.in/dept/ce/home": {"p": "https://departments.nitj.ac.in/dept/ce/Faculty"}, "https://departments.nitj.ac.in/dept/cee/Home": {"p": "https://departments.nitj.ac.in/dept/cee/Faculty"}, "https://www.mnnit.ac.in/department/engineering/ce": {"p": "https://www.mnnit.ac.in/department/engineering/ce/cefp"}, "https://www.mnnit.ac.in/rcg-mnnit/Home.html": {"p": "https://www.mnnit.ac.in/rcg-mnnit/People.html"}, "https://cse.nitdelhi.ac.in/": {"p": "https://cse.nitdelhi.ac.in/faculty"}, "https://ce.nitdelhi.ac.in/": {"p": "https://ce.nitdelhi.ac.in/faculty"}, "https://www.svnit.ac.in/web/department/computer/": {"p": "https://www.svnit.ac.in/web/department/computer/faculty.php"}, "https://www.svnit.ac.in/web/department/ai/": {"p": "https://www.svnit.ac.in/web/department/ai/faculty.php"}, "https://www.svnit.ac.in/web/department/civil/": {"p": "https://www.svnit.ac.in/web/department/civil/faculty.php"}, "https://nitsri.ac.in/Department/Deptindex.aspx?page=a&ItemID=cs&nDeptID=cs": {"p": "https://nitsri.ac.in/Pages/FacultyList.aspx?nDeptID=cs"}, "https://nitsri.ac.in/Department/Deptindex.aspx?page=a&ItemID=s&nDeptID=i": {"p": "https://nitsri.ac.in/Pages/FacultyList.aspx?nDeptID=i"}, "https://nitsri.ac.in/Department/Deptindex.aspx?page=a&ItemID=q&nDeptID=c": {"p": "https://nitsri.ac.in/Pages/FacultyList.aspx?nDeptID=c"}, "https://nitsri.ac.in/Centre/Deptindex.aspx?page=a&ItemID=caass&nCentreID=m": {"p": "https://nitsri.ac.in/Centre/DisplayDeptPage.aspx?page=cce&ItemID=cem&nCentreID=m"}, "https://www.manit.ac.in/content/regional-centre-geodesy": {"p": "https://www.manit.ac.in/content/rcg-people"}, "https://www.nitm.ac.in/department.php?dept=computer-science-and-engineering": {"p": "https://www.nitm.ac.in/department_faculties.php?dept=computer-science-and-engineering"}, "https://www.nitm.ac.in/department.php?dept=civil-engineering": {"p": "https://www.nitm.ac.in/department_faculties.php?dept=civil-engineering"}, "https://www.nitm.ac.in/department.php?dept=center-for-robotics-and-mechtronics": {"p": "https://www.nitm.ac.in/department_faculties.php?dept=center-for-robotics-and-mechtronics"}, "https://nitkkr.ac.in/computer-engg/": {"p": "https://nitkkr.ac.in/faculty/"}, "https://nitkkr.ac.in/civil-engg/": {"p": "https://nitkkr.ac.in/faculty-2/"}, "https://research.nitpy.ac.in/department_page/Computer%20Science%20&%20Engineering/": {"p": "https://research.nitpy.ac.in/department_page/Computer%20Science%20&%20Engineering/?tab=people"}, "https://research.nitpy.ac.in/department_page/Civil%20Engineering/": {"p": "https://research.nitpy.ac.in/department_page/Civil%20Engineering/?tab=people"}, "https://www.nitap.ac.in/departments/CSE/": {"p": "https://www.nitap.ac.in/departments/CSE/?tab=People"}, "https://www.nitap.ac.in/departments/CE/": {"p": "https://www.nitap.ac.in/departments/CE/?tab=People"}, "https://www.nitgoa.ac.in/academics/Civil.html": {"p": "https://nitgoa.ac.in/People/frontend/Cve.html"}, "https://nitmz.ac.in/department/computer-science-engineering/": {"p": "https://nitmz.ac.in/department/computer-science-engineering/faculty/"}, "https://nitmz.ac.in/department/civil-engineering/": {"p": "https://nitmz.ac.in/department/civil-engineering/faculty/"}, "https://www.nitnagaland.ac.in/index.php/departments/computer-science-and-engineering": {"p": "https://www.nitnagaland.ac.in/index.php/cse-people/cse-faculty"}, "https://www.nitnagaland.ac.in/index.php/departments/civil-engineering": {"p": "https://www.nitnagaland.ac.in/index.php/civil-people/civil-faculty"}, "https://cse.nitsikkim.ac.in/": {"p": "https://cse.nitsikkim.ac.in/people.php"}, "https://ce.nitsikkim.ac.in/": {"p": "https://ce.nitsikkim.ac.in/people.php"}, "https://nituk.ac.in/computer-science-engineering": {"p": "https://nituk.ac.in/computer-science-engineering/peoples"}, "https://nituk.ac.in/civil-engineering": {"p": "https://nituk.ac.in/civil-engineering/peoples"}, "https://nitandhra.ac.in/dept/cse/": {"p": "https://nitandhra.ac.in/dept/cse/faculty"}, "https://nitandhra.ac.in/dept/civil/": {"p": "https://nitandhra.ac.in/dept/civil/faculty"}, "https://nitc.ac.in/department/computer-science-amp-engineering": {"p": "https://nitc.ac.in/department/computer-science-amp-engineering/faculty-and-staff/faculty"}, "https://nitc.ac.in/department/civil-engineering": {"p": "https://nitc.ac.in/department/civil-engineering/faculty-and-staff/faculty"}, "https://nitc.ac.in/multidiscilplinary-centres/centre-of-excellence-in-artificial-intelligence": {"p": "https://nitc.ac.in/multidiscilplinary-centres/centre-of-excellence-in-artificial-intelligence/faculty-and-staff/faculty"}, "https://nitc.ac.in/multidiscilplinary-centres/centre-for-climate-resilience-and-disaster-management-c-crdm": {"p": "https://nitc.ac.in/multidiscilplinary-centres/centre-for-climate-resilience-and-disaster-management-c-crdm/faculty-and-staff/faculty"}, "https://nitc.ac.in/multidiscilplinary-centres/centre-for-river-basin-management-crbm": {"p": "https://nitc.ac.in/multidiscilplinary-centres/centre-for-river-basin-management-crbm/faculty-and-staff/faculty"}, "https://nitc.ac.in/multidiscilplinary-centres/centre-for-space-science-and-technology-csst": {"p": "https://nitc.ac.in/multidiscilplinary-centres/centre-for-space-science-and-technology-csst/faculty-and-staff/faculty"}, "https://nitc.ac.in/multidiscilplinary-centres/centre-for-sustainable-technologies": {"p": "https://nitc.ac.in/multidiscilplinary-centres/centre-for-sustainable-technologies/faculty-and-staff/faculty"}, "https://nitc.ac.in/multidiscilplinary-centres/centre-of-excellence-in-urban-planning-and-design-coeupd": {"p": "https://nitc.ac.in/multidiscilplinary-centres/centre-of-excellence-in-urban-planning-and-design-coeupd/faculty-and-staff/faculty"}}};
+
+const cp = $("cp"); let cpHide = null, cpFor = null;
+const lnk = (l,u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(l)}</a></li>`;
+function cpHtml(b){
+  const r = NITS[+b.dataset.r], u = CAREERS.units[b.dataset.u] || {}, ins = CAREERS.inst[r.n] || {fac:[],pd:[]};
+  let h = `<h4><span class="b ${b.dataset.t}">${b.dataset.t}</span><span>${b.dataset.n}<br><span class="note">${esc(r.n)} · ${TYPE[b.dataset.t].split(" ")[0]}</span></span></h4>`;
+  h += `<h5>Faculty / people</h5><ul>`;
+  if (u.p) h += lnk("Faculty list", u.p);
+  else if (u.kgp) h += `<li><a href="${esc(b.dataset.u)}" target="_blank" rel="noopener noreferrer">Unit page</a> <span class="note">(choose “Faculty” in its Select People menu)</span></li>`;
+  else h += `<li class="none">No separate faculty page found</li>`;
+  h += `</ul>`;
+  if (u.j && u.j.length) h += `<h5>This unit's openings</h5><ul>${u.j.map(x=>lnk(x[0],x[1])).join("")}</ul>`;
+  h += `<h5>${esc(r.n)}: faculty recruitment</h5><ul>${ins.fac.length ? ins.fac.map(x=>lnk(x[0],x[1])).join("") : '<li class="none">Not found</li>'}</ul>`;
+  h += `<h5>${esc(r.n)}: postdoc / research / project positions</h5><ul>${ins.pd.length ? ins.pd.map(x=>lnk(x[0],x[1])).join("") : (ins.fac.length ? '<li class="none">Listed on the page above</li>' : '<li class="none">Not found</li>')}</ul>`;
+  if (ins.note) h += `<p class="note" style="margin:6px 0 0">${esc(ins.note)}</p>`;
+  return h;
+}
+function cpShow(b){
+  clearTimeout(cpHide); if (cpFor === b && cp.style.display === "block") return;
+  cpFor = b; cp.innerHTML = cpHtml(b); cp.style.display = "block";
+  const br = b.getBoundingClientRect(), w = cp.offsetWidth, hgt = cp.offsetHeight;
+  let x = br.left + scrollX, y = br.bottom + scrollY + 6;
+  x = Math.max(scrollX + 8, Math.min(x, scrollX + document.documentElement.clientWidth - w - 8));
+  if (br.bottom + hgt + 12 > innerHeight && br.top - hgt - 6 > 0) y = br.top + scrollY - hgt - 6;
+  cp.style.left = x + "px"; cp.style.top = y + "px";
+}
+function cpLater(){ clearTimeout(cpHide); cpHide = setTimeout(() => { cp.style.display = "none"; cpFor = null; }, 250); }
+document.addEventListener("mouseover", e => { const b = e.target.closest("#rows .b"); if (b) cpShow(b); else if (e.target.closest("#cp")) clearTimeout(cpHide); });
+document.addEventListener("mouseout", e => { if (e.target.closest("#rows .b, #cp") && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest("#cp, #rows .b"))) cpLater(); });
+document.addEventListener("focusin", e => { const b = e.target.closest("#rows .b"); if (b) cpShow(b); });
+document.addEventListener("click", e => { const b = e.target.closest("#rows .b"); if (b) { cpShow(b); e.stopPropagation(); } else if (!e.target.closest("#cp")) { cp.style.display = "none"; cpFor = null; } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { cp.style.display = "none"; cpFor = null; } });
+render();
+</script>
+</body>
+</html>

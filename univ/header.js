@@ -9,7 +9,8 @@
     ["Other_Research_Institutes.html", "Other Research Institutes"],
     ["CUs.html", "CUs"],
     ["CSIR_Labs.html", "CSIR Labs"],
-    ["jobs.html", "Jobs"]
+    ["jobs.html", "Jobs"],
+    ["postdocs.html", "PostDocs"]
   ];
 
   const css = `
